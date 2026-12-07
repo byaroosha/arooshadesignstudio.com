@@ -70,44 +70,34 @@ main{flex:1;min-height:0;position:relative}
 .req-h h1{font-size:13px;margin:0}
 .share-row{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:12px}.share-row p{margin:0}.share-row .small{margin-top:4px;color:var(--mute)}.share-row .btn:disabled{opacity:.45;cursor:default}
 .req-wrap.one{grid-template-columns:minmax(0,760px)}
-.req-wrap.talk{grid-template-columns:minmax(0,720px) 360px}
-.req-main{min-width:0}
-.pers{display:grid;gap:12px}
-.pers-empty{margin:0;color:var(--mute);font-size:12px}
-.pcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--card)}
-.pcard-h{display:flex;align-items:center;gap:10px}
-.pcard-h input{flex:1}
-.av{width:20px;height:20px;border-radius:50%;background:#d9d9d9;color:#111;display:inline-grid;place-items:center;font-size:9px;flex:none;letter-spacing:.02em;font-style:normal}
-.pcard-h .av{width:34px;height:34px;font-size:11px}
-.pcard-a{display:flex;gap:8px;justify-content:flex-end}
-.pers-add{justify-self:start}
-#ptalk{position:sticky;top:24px;align-self:start;height:calc(100vh - 120px);min-height:440px;display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden}
-.pt-h{padding:16px 16px 10px;display:grid;gap:10px}
-.pt-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.pt-top h3{font-size:13px;font-weight:400;margin:0}
-.pt-top button{background:none;border:0;color:var(--mute);font-size:11px;cursor:pointer;text-decoration:underline;padding:0}
-.pt-h>p{margin:0;font-size:11px;color:var(--mute)}
-.pt-with{display:flex;flex-wrap:wrap;gap:4px}
-.pt-with button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px 2px 2px;font-size:11px;display:inline-flex;align-items:center;gap:6px;min-height:26px;cursor:pointer;color:var(--ink);max-width:100%}
-.pt-with button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pt-with button.all{padding-left:10px}
-.pt-with button.on{background:var(--band);color:#fff;border-color:var(--band)}
-.ptm{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:8px;padding:2px}
-.ptm button{border:0;background:none;border-radius:6px;min-height:26px;font-size:11px;color:var(--mute);cursor:pointer}
-.ptm button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
-#pt-msgs{flex:1;min-height:0;overflow:auto;padding:4px 16px 12px;display:flex;flex-direction:column;gap:10px}
-#ptalk .msg.a{background:var(--card)}
-#ptalk .intro{background:var(--card)}
+.rbox{display:grid;gap:8px;align-content:start;min-width:0}
+.rbox h4{font-size:12px;font-weight:400;margin:0}
+.drop{position:relative;display:block;border:1.5px dashed #c9c9c9;border-radius:10px;padding:18px 12px;text-align:center;font-size:12px;color:var(--mute);background:var(--card);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop u{text-underline-offset:2px}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rlist li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;background:var(--card)}
+.rl-r{display:flex;align-items:center;gap:10px}
+.rl-i{flex:1;min-width:0;display:grid;gap:1px}
+.rl-n{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-a{display:flex;gap:2px;flex:none}
+.rl-a button{background:none;border:0;padding:4px 6px;font-size:11px;color:var(--mute);cursor:pointer;border-radius:5px}
+.rl-a button:hover{color:var(--ink);background:var(--panel)}
+.rl-pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--panel);border-radius:6px;padding:8px}
+.rpaste summary{font-size:11px;color:var(--mute);cursor:pointer;width:max-content}
+.rpaste[open]{display:grid;gap:6px}
+.rpaste[open] summary{margin-bottom:2px}
+.rpaste .btn{justify-self:start}
+.rs-err{margin:0;font-size:11px;color:var(--acc)}
+.cmode{display:grid;gap:6px;padding:10px 14px 0}
+.cmode-b{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--panel);border-radius:8px;padding:2px}
+.cmode-b button{border:0;background:none;border-radius:6px;min-height:26px;font-size:11px;color:var(--mute);cursor:pointer}
+.cmode-b button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(0 0 0/.06)}
+.cmode p{margin:0;font-size:11px;color:var(--mute)}
 .msg .who{display:block;font-size:10px;color:var(--mute);margin-bottom:3px}
 .msg-act{margin-top:6px}
 .msg-act button{background:none;border:0;padding:0;font-size:11px;color:var(--mute);text-decoration:underline;cursor:pointer}
-.pt-sugg{display:flex;flex-wrap:wrap;gap:4px;padding:0 16px 10px}
-.pt-sugg:empty{display:none}
-.pt-sugg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:11px;min-height:26px;cursor:pointer;color:var(--ink);text-align:left}
-.pt-f{border-top:1px solid var(--line);padding:10px 12px 12px;display:grid;gap:8px}
-.pt-f textarea{background:var(--card);resize:none}
-.pt-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
-.pt-row>div{display:flex;gap:6px}
 .req-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sec .btn.danger{margin-top:6px}
 .req-h p{margin:8px 0 0;font-size:13px}
@@ -379,7 +369,7 @@ button.tkrow:hover{background:var(--panel)}
 body[data-view=projects] .proj,body[data-view=projects] .present{visibility:hidden}
 body[data-view=projects] .tabs{visibility:hidden}
 @media(max-width:1280px){.bname{display:none}.proj select{max-width:170px}.tabs a{padding:8px 11px}.tabs a small{display:none}}
-@media(max-width:1100px){.req-wrap,.req-wrap.talk{grid-template-columns:minmax(0,1fr)}#ready{position:static}#ptalk{position:static;height:auto;min-height:0}#pt-msgs{max-height:60vh;min-height:180px}.ed{grid-template-columns:240px minmax(0,1fr) 290px}}
+@media(max-width:1100px){.req-wrap{grid-template-columns:minmax(0,1fr)}#ready{position:static}.ed{grid-template-columns:240px minmax(0,1fr) 290px}}
 @media(max-width:900px){
  main{overflow:auto}
  .view{height:auto;min-height:100%}
@@ -411,15 +401,13 @@ body[data-view=projects] .tabs{visibility:hidden}
 </header>
 <main>
   <section id="v-profile" class="view scroll-v" hidden><div class="req-wrap"><form id="pff" novalidate></form><aside id="ready"></aside></div></section>
-  <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap talk"><div class="req-main"><form id="reqf" novalidate></form></div>
-   <aside id="ptalk" aria-label="Talk it through"><div class="pt-h"><div class="pt-top"><h3>Talk it through</h3><button type="button" data-pzclear>Clear conversation</button></div><p>Share an idea or the reasoning behind it. Claude answers with your personas in mind.</p><div class="pt-with" id="pt-with" role="group" aria-label="Talk with"></div><div class="ptm" role="group" aria-label="How Claude answers"><button type="button" data-pzm="partner">Design partner</button><button type="button" data-pzm="voice">In their voice</button></div></div>
-    <div id="pt-msgs" aria-live="polite"></div><div class="pt-sugg" id="pt-sugg"></div>
-    <form class="pt-f" id="pt-f"><textarea id="pt-in" rows="3" placeholder="e.g. I want to hide the waitlist in a menu so the schedule looks cleaner" aria-label="Message"></textarea><div class="pt-row"><span class="small" id="pt-note"></span><div><button type="button" class="btn ghost sm" data-pzstop hidden>Stop</button><button class="btn acc sm" id="pt-send">Send</button></div></div></form></aside></div></section>
+  <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap one"><form id="reqf" novalidate></form></div></section>
   <section id="v-design" class="view ed" hidden>
     <aside class="lp">
       <div class="ptabs" role="tablist"><button data-lt="layers" role="tab">Layers</button><button data-lt="tokens" role="tab">Tokens</button><button data-lt="claude" role="tab">Claude</button></div>
       <div class="pane" id="p-layers"></div>
       <div class="pane" id="p-claude" hidden>
+        <div class="cmode"><div class="cmode-b" role="group" aria-label="Chat mode"><button type="button" data-cmode="design">Design</button><button type="button" data-cmode="discuss">Discuss</button></div><p id="cmode-h"></p></div>
         <div id="msgs" aria-live="polite"></div>
         <div class="sugg" id="sugg"></div>
         <form class="cf" id="cf">
@@ -499,7 +487,7 @@ const KEYS=['name','summary','problem','goals','users','stories','scope','rules'
 const DEFCATS=['Accessibility','Design system','Visual UI','Engineering','Business','Product','Stakeholder','Compliance'];
 const NTYPES=['Note','UX Insight','Decision Made','Stakeholder Comment','UI Tip','Research Question','Technical Question','Annotation'];
 const ME='You';
-function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)'},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[],personas:[],ptalk:{}}}
+function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)'},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[],research:[]}}
 function sampleProject(){
  const p=blank(),now=Date.now();p.id='demo_classes';p.name='Class booking (sample)';p.sample=true;
  p.req={name:p.name,summary:'Members find a fitness class and book a spot in under a minute, or join the waitlist when it is full.',platform:'Mobile app (iOS & Android)',
@@ -545,8 +533,29 @@ function sampleProject(){
   {id:rid('c'),f:'sched',x:340,y:250,text:'Add a filter for class type (yoga, cycling, strength)?',ts:now-18e6,done:false,cat:'Business',author:'Leo, Ops',seen:false,replies:[]},
   {id:rid('c'),f:'det',x:196,y:780,text:'Button label contrast on orange is about 3:1. Check it against WCAG AA.',ts:now-5e6,done:false,cat:'Accessibility',author:ME,seen:true,replies:[]},
   {id:rid('c'),f:'conf',x:340,y:330,text:'Ops approved this cancellation copy.',ts:now-1.1e8,done:true,cat:'Compliance',author:'Leo, Ops',seen:true,replies:[]}];
- p.personas=[{id:'ps_maya',name:'Maya Chen',about:'34, product manager. Books the same spin and yoga classes every week, usually on the train.',goals:'Lock in her regular classes in seconds\nKnow straight away whether she got a spot',pains:'Popular classes are full before she can call\nHaving to keep checking whether a waitlist spot opened',habits:'iPhone, one hand, on a crowded commute\nBooks on Sunday evening for the week ahead'},
- {id:'ps_daniel',name:'Daniel Okafor',about:'52, new member. Joined to get fit again after a knee injury.',goals:'Find classes that suit a beginner\nUnderstand what a class involves before he books',pains:'Names like “HIIT” and “Spin 45” mean nothing to him\nWorried about turning up to a class that is too intense',habits:'Android phone with large text\nBrowses at home in the evening and takes his time'}];
+ p.research=[{id:'rs_personas',kind:'persona',name:'Member personas.md',size:1180,ts:now-9e7,trunc:false,text:`Maya Chen, 34, product manager
+Regular member. Books the same spin and yoga classes every week, usually on the train.
+Goals: lock in her regular classes in seconds; know straight away whether she got a spot.
+Frustrations: popular classes are full before she can call; having to keep checking whether a waitlist spot opened.
+Habits: iPhone, one hand, on a crowded commute. Books on Sunday evening for the week ahead.
+
+Daniel Okafor, 52, new member
+Joined to get fit again after a knee injury.
+Goals: find classes that suit a beginner; understand what a class involves before he books.
+Frustrations: names like "HIIT" and "Spin 45" mean nothing to him; worried about turning up to a class that is too intense.
+Habits: Android phone with large text. Browses at home in the evening and takes his time.`},
+ {id:'rs_test1',kind:'testing',name:'Usability test round 1.md',size:980,ts:now-5e7,trunc:false,text:`Moderated usability test, round 1. 6 members (4 regulars, 2 new), 30 minutes each, prototype v1.
+
+Findings
+1. 5 of 6 booked a class in under a minute. Both new members took longest: class names did not tell them how intense a class is.
+2. 4 of 6 did not notice the waitlist button on full classes. Two thought full classes had been hidden.
+3. All 4 regulars asked to rebook last week's classes in one tap.
+4. Both new members looked for a beginner filter and did not find one.
+5. Everyone wanted to see the 2-hour free cancellation rule before booking, not after.
+
+Quotes
+"I just want my Tuesday spin, same as always." (regular)
+"What does HIIT 45 actually involve?" (new member)`}];
  p.notes='';p.dnotes=[{id:rid('n'),f:null,type:'Decision Made',text:'Waitlist offers expire if not accepted within 30 minutes (agreed with Ops).',ts:now-7e7},
   {id:rid('n'),f:null,type:'Note',text:'Design the waitlist screens next.',ts:now-6e7},
   {id:rid('n'),f:'sched',x:200,y:280,type:'UX Insight',text:'In interviews, regulars scan by time first, then coach. Keep time as the first thing on each card.',ts:now-5e7},
@@ -634,7 +643,7 @@ function demoProjects(){const H=36e5,now=Date.now(),LINE='#e5e7eb',SURF='#f3f4f6
    ...BTN('Pay $140.00',744,A,'demo_shop_bag')]}]})]}
 
 
-const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',pt:{with:'all',mode:'partner'},pbusy:false,pctl:null,editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
+const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',cmode:'design',rsBusy:null,rsErr:null,rsOpen:null,editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const D=()=>P().design;
 const F=id=>D().frames.find(f=>f.id===id);
@@ -695,8 +704,13 @@ const ST={mode:'pending',db:null,uid:null,q:Promise.resolve()};
 function setSave(t){$('#save').textContent=t}
 const valid=p=>p&&typeof p.id==='string'&&p.req&&p.design&&Array.isArray(p.design.frames);
 const PSTR=(v,n)=>typeof v==='string'?v.slice(0,n):'';
-function sanPers(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').slice(0,20).map(x=>({id:String(x.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('ps'),name:PSTR(x.name,120),about:PSTR(x.about,300),goals:PSTR(x.goals,3000),pains:PSTR(x.pains,3000),habits:PSTR(x.habits,3000)}))}
-function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];p.personas=sanPers(p.personas);p.ptalk=p.ptalk&&typeof p.ptalk==='object'&&!Array.isArray(p.ptalk)?p.ptalk:{};if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
+const RS_PER=30000,RS_TOTAL=90000,RS_FILES=10,RS_KIND={persona:'Personas',testing:'User testing'};
+const wordsOf=t=>(String(t).match(/\S+/g)||[]).length;
+function sanRes(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&RS_KIND[x.kind]&&typeof x.text==='string').slice(0,RS_FILES*2).map(x=>({id:String(x.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('rs'),kind:x.kind,name:PSTR(x.name,120)||'Untitled',text:x.text.slice(0,RS_PER),trunc:!!x.trunc||x.text.length>RS_PER,size:Math.max(0,+x.size||0),ts:+x.ts||Date.now()}))}
+function migratePersonas(p){const a=Array.isArray(p.personas)?p.personas.filter(x=>x&&typeof x==='object'):[];delete p.personas;delete p.ptalk;
+ const t=a.map(x=>[PSTR(x.name,120)||'Unnamed persona',PSTR(x.about,300),x.goals?'Goals:\n'+PSTR(x.goals,3000):'',x.pains?'Frustrations:\n'+PSTR(x.pains,3000):'',x.habits?'Habits and context:\n'+PSTR(x.habits,3000):''].filter(Boolean).join('\n')).join('\n\n').trim();
+ if(t&&!p.research.some(r=>r.id==='rs_written'))p.research.unshift({id:'rs_written',kind:'persona',name:'Personas written in the app',text:t.slice(0,RS_PER),trunc:false,size:t.length,ts:Date.now()})}
+function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];p.research=sanRes(p.research);migratePersonas(p);if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
 async function initStore(){const[db,user]=await Promise.all([cap('db'),cap('user')]);let id=null;try{id=user?await user.id():null}catch(e){}
  if(db&&id){ST.db=db;ST.uid=id;const t=setTimeout(()=>setSave('Can’t reach your saved projects yet'),10000);
   try{const snap=await db.collection('data/users/'+id).get();clearTimeout(t);ST.mode='db';const docs=snap.docs.map(d=>d.data());docs.forEach(x=>{if(x&&Array.isArray(x.favs))x.favs.forEach(k=>{if(typeof k==='string')S.favs.add(k)});if(x&&Array.isArray(x.hide))x.hide.forEach(k=>{if(typeof k==='string')S.hide.add(k)})});return docs}catch(e){clearTimeout(t)}}
@@ -719,7 +733,7 @@ function saveFavs(){const a=[...S.favs].slice(-300),h=[...S.hide].slice(-100);tr
 function thumbFrames(p){const fs=p.design.frames;if(!fs.length)return[];const st=fs.find(f=>f.id===p.design.start)||fs[0];return[st,...fs.filter(f=>f!==st)].slice(0,3)}
 function galItem(p){return{id:p.id,name:String(p.name||'Untitled project').slice(0,120),updated:p.updated,screens:p.design.frames.length,summary:String(p.req.summary||'').slice(0,240),thumb:thumbFrames(p).map(f=>({w:f.w,h:f.h,fill:f.fill,layers:f.layers.slice(0,80)}))}}
 async function syncGallery(ids){if(ST.mode!=='db')return;const c=ST.db.collection('gallery/'+ST.uid+'/p');
- for(const id of ids||[]){const p=S.projects.find(x=>x.id===id);try{if(p&&p.shared&&!p.sample){const b=cleanP(p);delete b.chat;delete b.ptalk;b.owner=ST.uid;await c.doc(id).set(b)}else await c.doc(id).delete()}catch(e){}}
+ for(const id of ids||[]){const p=S.projects.find(x=>x.id===id);try{if(p&&p.shared&&!p.sample){const b=cleanP(p);delete b.chat;b.owner=ST.uid;await c.doc(id).set(b)}else await c.doc(id).delete()}catch(e){}}
  const items=S.projects.filter(p=>p.shared&&!p.sample&&!p.ext).sort((a,b)=>b.updated-a.updated).slice(0,40).map(galItem);let js=JSON.stringify(items);
  while(js.length>200000&&items.some(i=>i.thumb.length)){const i=items.slice().reverse().find(i=>i.thumb.length);i.thumb=[];js=JSON.stringify(items)}
  try{await ST.db.doc('gallery/'+ST.uid).set({owner:ST.uid,items,updated:Date.now()})}catch(e){}}
@@ -732,7 +746,7 @@ async function loadOthers(force){if(ST.mode!=='db'){S.others=ST.mode==='pending'
   const u=await cap('user');if(u&&u.profiles&&out.length){try{const ps=await u.profiles([...new Set(out.map(o=>o.uid))]);Object.keys(ps||{}).forEach(k=>{S.names[k]=ps[k]&&ps[k].name||''})}catch(e){}}
  }catch(e){clearTimeout(t);if(S.others==='loading')S.others='error'}renderProjects()}
 async function fetchShared(o){if(ST.mode!=='db')return null;try{const snap=await ST.db.collection('gallery/'+o.uid+'/p').doc(o.id).get();const x=snap&&(typeof snap.data==='function'?snap.data():snap);if(!x||!x.design||!Array.isArray(x.design.frames))return null;
- const frames=x.design.frames.slice(0,60).map(r=>{const f=sanFrame(r);if(f){f.x=num(r.x);f.y=num(r.y)}return f}).filter(Boolean),p=normalize({id:rid('p'),name:String(x.name||o.name).slice(0,120),updated:+x.updated||Date.now(),req:x.req&&typeof x.req==='object'?x.req:{},design:{frames,start:frames.some(f=>f.id===x.design.start)?x.design.start:frames[0]&&frames[0].id},chat:[],comments:[],cats:x.cats,personas:x.personas,dnotes:Array.isArray(x.dnotes)?x.dnotes.slice(0,200).filter(n=>n&&typeof n.text==='string').map(n=>({id:rid('n'),f:frames.some(f=>f.id===n.f)?n.f:null,type:NTYPES.includes(n.type)?n.type:'Note',text:n.text.slice(0,4000),ts:+n.ts||Date.now()})):[]});
+ const frames=x.design.frames.slice(0,60).map(r=>{const f=sanFrame(r);if(f){f.x=num(r.x);f.y=num(r.y)}return f}).filter(Boolean),p=normalize({id:rid('p'),name:String(x.name||o.name).slice(0,120),updated:+x.updated||Date.now(),req:x.req&&typeof x.req==='object'?x.req:{},design:{frames,start:frames.some(f=>f.id===x.design.start)?x.design.start:frames[0]&&frames[0].id},chat:[],comments:[],cats:x.cats,research:x.research,dnotes:Array.isArray(x.dnotes)?x.dnotes.slice(0,200).filter(n=>n&&typeof n.text==='string').map(n=>({id:rid('n'),f:frames.some(f=>f.id===n.f)?n.f:null,type:NTYPES.includes(n.type)?n.type:'Note',text:n.text.slice(0,4000),ts:+n.ts||Date.now()})):[]});
  Object.keys(p.req).forEach(k=>{p.req[k]=String(p.req[k]??'').slice(0,4000)});if(x.tokens&&typeof x.tokens==='object')p.tokens=clone(x.tokens);return p}catch(e){return null}}
 function thumbHTML(fs){if(!fs||!fs.length)return'<span class="pj-none">No screens yet</span>';const W=200,H=136,g=8,tw=fs.reduce((a,f)=>a+f.w,0),s=Math.min(H/Math.max(...fs.map(f=>f.h)),(W-g*(fs.length-1))/tw);return fs.map(f=>frameStatic(f,s)).join('')}
 function pjList(){const mine=S.pj.tab==='mine',q=S.pj.q.trim().toLowerCase();
@@ -1079,14 +1093,16 @@ Layer: {"id","type","name","x","y","w","h", ...type fields, "link"?}. x and y ar
 
 Design with care: an 8px grid; 16 to 24px side margins on mobile; a clear type scale such as 13/15/17/22/30; one primary colour reserved for primary actions; real, specific copy that fits the product, never lorem ipsum; tap targets at least 44px; a status bar at the top of mobile frames; strong contrast. Keep every frame in one visual system: the same colours, type and component styles. Buttons are a rect plus a centred text layer. Under 60 layers per frame. Create at most 5 frames per reply; if more are needed, make the most important ones and say what comes next. Respect the business rules and scope.
 
-DESIGN TOKENS, when given, are the designer's design system and win over your own taste: use only their colours, text styles and corner radii, and use the spacing tokens for gaps and margins. On every layer that uses a token, name it in "tok" with the exact token name ("fill" and "stroke" for colour tokens on shapes, "color" for a text colour, "text" for a text style, "r" for a radius), and still give the raw values. Tokens keep the design linked to the system. When the designer names a frame or layer, or quotes a comment, change only what that needs and keep the rest.`;
-const pname=x=>x.name.trim()||'Unnamed persona';
-const pini=x=>(x.name.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase();
-function persCtx(p){return p.personas.map(x=>`- ${pname(x)}${x.about.trim()?': '+x.about.trim():''}\n  Goals: ${lines(x.goals).join('; ')||'not written'}\n  Frustrations: ${lines(x.pains).join('; ')||'not written'}\n  Habits and context: ${lines(x.habits).join('; ')||'not written'}`).join('\n')||'(none written yet)'}
+DESIGN TOKENS, when given, are the designer's design system and win over your own taste: use only their colours, text styles and corner radii, and use the spacing tokens for gaps and margins. On every layer that uses a token, name it in "tok" with the exact token name ("fill" and "stroke" for colour tokens on shapes, "color" for a text colour, "text" for a text style, "r" for a radius), and still give the raw values. Tokens keep the design linked to the system. When the designer names a frame or layer, or quotes a comment, change only what that needs and keep the rest.
+
+PERSONAS AND USER TESTING, when given, are the designer's research. Design for those people, fix the problems the testing found, and when a persona or finding drives a change, name it in reply.`;
+function resCtx(p,max){const r=p.research;if(!r.length)return'(none uploaded)';const per=Math.max(1500,Math.floor(max/r.length));
+ return r.map(x=>`--- ${RS_KIND[x.kind]} file: ${x.name}${x.text.length>per||x.trunc?' (excerpt)':''} ---\n${x.text.slice(0,per)}`).join('\n\n')}
+function screensCtx(p,max){return p.design.frames.map(f=>`- ${f.name} (${f.id}): ${f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(l=>String(l.text).replace(/\s+/g,' ')).join(' | ')}`).join('\n').slice(0,max)||'(none yet)'}
 function context(p){const req={};Object.keys(FL).forEach(k=>{if(String(p.req[k]||'').trim())req[FL[k].label]=p.req[k]});
  const d=p.design,des={start:d.start,frames:d.frames.map(f=>({id:f.id,name:f.name,w:f.w,h:f.h,fill:f.fill,layers:f.layers}))};
  const s=selObj(),cm=p.comments.filter(c=>!c.done&&!c.draft).map(c=>{const f=c.f&&F(c.f);return`- [${c.cat?c.cat+' · ':''}${f?`frame "${f.name}" (${f.id})${tgtCtx(c)}`:'project'}] ${c.text}${c.replies.length?' | replies: '+c.replies.map(r=>r.text).join(' / '):''}`}).join('\n');
- return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nPERSONAS:\n${persCtx(p)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
+ return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,30000)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
 function sanSpec(r){if(!r||typeof r!=='object')return null;const A=v=>Array.isArray(v)?v.map(String).filter(Boolean).slice(0,12).map(x=>x.slice(0,300)):[];return{purpose:String(r.purpose||'').slice(0,500),states:A(r.states),edge:A(r.edge),ac:A(r.ac)}}
 function sanLayer(r,seen){if(!r||typeof r!=='object')return null;let id=String(r.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('l_');while(seen.has(id))id+='_'+rid();seen.add(id);
  const type=LTYPES.includes(r.type)?r.type:'rect',l={id,type,name:String(r.name||TNAME[type]).slice(0,60),x:num(r.x),y:num(r.y),w:clamp(num(r.w)||1,1,6000),h:clamp(num(r.h)||1,1,6000)};
@@ -1108,7 +1124,24 @@ function applyAI(r,p,mid){const d=p.design,before=clone(d);let add=0,up=0,rm=0,s
  const pl=(n,w)=>n+' '+w+(n===1?'':'s');return[add&&pl(add,'frame')+' added',up&&pl(up,'frame')+' updated',rm&&pl(rm,'frame')+' removed',sp&&pl(sp,'spec')+' written'].filter(Boolean).join(' · ')}
 const ERR={not_granted:'Claude access was declined for this page, so chat is off. You can still design by hand.',sampling_disabled:'Claude isn’t available for this account.',not_declared:'Claude isn’t enabled for this page.',capability_disabled:'Claude isn’t available in this view.',capability_removed:'Claude isn’t available in this view.',rate_limited:'Too many requests right now. Wait a moment, then try again.',session_expired:'Your session expired. Sign in again, then retry.',refused:'Claude declined that request. Try rephrasing it.',invalid_json:'Claude’s answer came back cut off or in the wrong shape. Try asking for fewer screens at once.',prompt_too_large:'This project is too big to send in one go. Delete unused frames, or work on one screen at a time.',empty_completion:'Claude returned nothing. Try a more specific request.'};
 const OFF=new Set(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed']);
-async function send(text){text=String(text||'').trim();if(!text||S.busy)return;const p=P(),sample=await cap('sample');S.lt='claude';
+const DISCUSS=`You are a senior UX researcher and design partner talking with a product designer inside their design tool. Talk with them about their personas, their user testing results and the reasoning behind their designs. Ground every answer in the uploaded research, the requirements and the screens below, and name the persona or finding you rely on. Say which persona a design serves and which it may fail, point out assumptions and how to test them, and disagree when the reasoning does not hold up. Never invent research: if the material does not cover something, say so and mark guesses as assumptions. If the designer asks you to answer as a persona, answer in the first person as that person, true to the material, including confusion or doubt. You cannot change the design in this mode: suggest changes and say the designer can switch to Design to make them.
+Write plain text: short paragraphs, "- " bullets only when they help, no headings, bold or tables. Keep it under 200 words unless the designer asks for more.`;
+function discussCtx(p){const req={};Object.keys(FL).forEach(k=>{if(String(p.req[k]||'').trim())req[FL[k].label]=p.req[k]});const s=selObj();
+ const sel=s?`frame "${s.f.name}" (${s.f.id})${s.fr?'':`, layer "${s.o.name}"`}. Its layers top to bottom: ${s.f.layers.slice().sort((a,b)=>a.y-b.y).map(l=>l.type==='text'?`text "${String(l.text).replace(/\s+/g,' ').slice(0,120)}"`:`${l.type} "${l.name}"${l.link&&F(l.link)?' → '+F(l.link).name:''}`).join('; ').slice(0,4000)}${s.f.spec&&s.f.spec.purpose?`. Purpose: ${s.f.spec.purpose}`:''}`:'nothing';
+ const cm=p.comments.filter(c=>!c.done&&!c.draft).slice(-20).map(c=>`- ${c.f&&F(c.f)?F(c.f).name:'Project'}: ${c.text}`).join('\n'),nt=p.dnotes.slice(-25).map(n=>`- ${n.type}${n.f&&F(n.f)?' on '+F(n.f).name:''}: ${n.text}`).join('\n').slice(0,4000);
+ return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,60000)}\n\nSCREENS (name: text on screen, top to bottom):\n${screensCtx(p,8000)}\n\nSELECTED: ${sel}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGNER NOTES AND DECISIONS:\n${nt||'(none)'}`}
+async function discuss(text){const p=P(),sample=await cap('sample');S.lt='claude';
+ if(!sample){S.noClaude=true;p.chat.push({id:rid('m'),role:'assistant',content:'Claude can’t be reached from this view. Open the page inside Claude to talk it through.',err:true,talk:true,ts:Date.now()});renderPanels();return}
+ p.chat.push({id:rid('m'),role:'user',content:text,talk:true,ts:Date.now()});markDirty();S.busy=true;renderPanels();
+ const turns=[];p.chat.slice(-15,-1).filter(m=>!m.err&&m.content).forEach(m=>{const l=turns[turns.length-1];if(l&&l.role===m.role)l.content+='\n\n'+m.content;else turns.push({role:m.role,content:m.content})});
+ const now=`${DISCUSS}\n\n${discussCtx(p)}\n\nTHE DESIGNER SAYS:\n${text}`,l=turns[turns.length-1];if(l&&l.role==='user')l.content+='\n\n'+now;else turns.push({role:'user',content:now});while(turns[0].role!=='user')turns.shift();
+ const ctl=S.ctl=new AbortController();
+ try{const r=await sample(turns,{signal:ctl.signal,cache:false,onText:({text})=>{const e=$('#prog');if(e){e.textContent=text;const b=$('#msgs');b.scrollTop=b.scrollHeight}}});
+  p.chat.push({id:rid('m'),role:'assistant',content:String(r&&r.text||'').trim().slice(0,6000)||'No answer came back. Try again.',talk:true,ts:Date.now()})}
+ catch(e){const code=e&&e.code,part=e&&typeof e.text==='string'&&e.text.trim();if(OFF.has(code))S.noClaude=true;
+  p.chat.push(code==='cancelled'&&part?{id:rid('m'),role:'assistant',content:part.slice(0,6000),talk:true,ts:Date.now()}:{id:rid('m'),role:'assistant',content:code==='cancelled'?'Stopped.':ERR[code]||'Something went wrong reaching Claude. Try again.',err:true,talk:true,ts:Date.now()})}
+ finally{S.busy=false;S.ctl=null;markDirty();renderTabs();if(S.view==='design')renderPanels()}}
+async function send(text){text=String(text||'').trim();if(!text||S.busy)return;if(S.cmode==='discuss')return discuss(text);const p=P(),sample=await cap('sample');S.lt='claude';
  if(!sample){S.noClaude=true;p.chat.push({id:rid('m'),role:'assistant',content:'Claude can’t be reached from this view. Open the page inside Claude to chat; you can still design by hand.',err:true,ts:Date.now()});renderPanels();return}
  p.chat.push({id:rid('m'),role:'user',content:text,ts:Date.now()});markDirty();S.busy=true;renderPanels();
  const hist=p.chat.slice(-11,-1).filter(m=>!m.err&&m.content).map(m=>({role:m.role,content:m.content}));
@@ -1120,70 +1153,31 @@ async function send(text){text=String(text||'').trim();if(!text||S.busy)return;c
   if(r&&typeof r==='object'&&P()===p){const c=applyAI(r,p,m.id);if(c)m.changes=c}p.chat.push(m)}
  catch(e){const code=e&&e.code;if(OFF.has(code))S.noClaude=true;p.chat.push({id:rid('m'),role:'assistant',content:code==='cancelled'?'Stopped.':ERR[code]||'Something went wrong reaching Claude. Try again.',err:true,ts:Date.now()})}
  finally{S.busy=false;S.ctl=null;markDirty();renderTabs();if(S.view==='design'){renderDesign();if(S.fitFor!==S.cur)fitAll()}else if(S.view==='handoff')renderHandoff()}}
+function dsuggs(){const p=P(),s=selObj(),has=D().frames.length,pe=p.research.some(r=>r.kind==='persona'),te=p.research.some(r=>r.kind==='testing'),a=[];
+ if(s)a.push([`Why “${trunc(s.f.name,16)}” works`,`Explain the design rationale for the frame "${s.f.name}": which persona needs and test findings it answers, and where its reasoning is weakest.`]);
+ if(pe&&has)a.push(['Who does this serve?','Looking at the current screens, which persona do they serve best, and who is left out? Be specific.']);
+ if(te)a.push(['What did testing show?','Summarise the most important findings from the user testing results and what each means for the current screens.']);
+ if(has)a.push(['Challenge my decisions','Challenge the main design decisions in the current screens. Where is my reasoning weakest, given the personas and the test results?']);
+ if(pe)a.push(['Answer as a persona',has?'Answer as one of my personas: walk through the first screen and tell me honestly what you would do and what would confuse you.':'Answer as one of my personas: tell me how you handle this today and what frustrates you most.']);
+ if(!pe&&!te)a.push(['What research do I need?','Given my requirements, what should I learn from personas and user testing before designing, and what questions should I ask?']);return a.slice(0,4)}
 function suggs(){const p=P(),s=selObj(),a=[],has=D().frames.length;
+ if(has&&p.research.some(r=>r.kind==='testing'))a.push(['Fix what testing found','Change the screens to address the most important problems in the user testing results. In your reply, say which findings you addressed and which need my decision.']);
  if(s&&s.fr)a.push([`Polish “${trunc(s.f.name,18)}”`,`Polish the frame "${s.f.name}" (${s.f.id}): tighten spacing and hierarchy, improve the copy, keep it in the same visual system. Change only this frame.`]);
  if(s&&!s.fr)a.push([`Improve “${trunc(s.o.name,16)}”`,`Improve the layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id}). Change only what that needs.`]);
  if(!has)a.push(['Design screens from my requirements','Design the first screens from the requirements: the main path as linked frames in one consistent visual style, with handoff specs.']);
  else{a.push(['Design the next screens','Design the next most important screens the requirements need that are not designed yet, linked into the existing prototype.']);a.push(['Add empty and error states','Add the most important empty, loading and error state frames for the existing screens, in the same style.'])}
  if(has&&tkN(p.tokens)&&!(s&&!s.fr))a.push(['Restyle with my tokens','Restyle every frame to use only my design tokens: link each fill, text colour, stroke, text style and corner radius to the closest token with "tok", and keep the layout and copy.']);
  if(p.comments.some(c=>!c.done&&!c.draft))a.push(['Address open comments','Address the open comments on the design. Say which you changed and which need my decision.']);return a.slice(0,4)}
-function renderChat(){if(S.lt!=='claude'||S.view!=='design')return;const p=P(),box=$('#msgs');
+function renderChat(){if(S.lt!=='claude'||S.view!=='design')return;const p=P(),box=$('#msgs'),dm=S.cmode==='discuss',nr=!p.research.length;
+ $$('[data-cmode]').forEach(b=>{b.classList.toggle('on',b.dataset.cmode===S.cmode);b.setAttribute('aria-pressed',b.dataset.cmode===S.cmode)});
+ $('#cmode-h').textContent=dm?(nr?'Talk about personas, test results and your reasoning. Upload personas and test results under Requirements so Claude can use them.':'Talk about personas, test results and your reasoning. Select a frame to discuss it. The canvas does not change.'):'Claude designs and changes the screens. You can undo anything it does.';
+ $('#ci').placeholder=dm?'Ask about a persona, a test finding or why a screen works…':'Ask Claude to design or change screens…';
  box.innerHTML=(!p.chat.length?'<div class="intro"><h4>Design by talking</h4><p>Type or dictate what to design or change. Claude reads your requirements, every frame, your selection, comments and notes, and you can undo anything it does.</p></div>':'')+
- p.chat.map(m=>m.role==='user'?`<div class="msg u"><p>${esc(m.content)}</p></div>`:`<div class="msg a${m.err?' err':''}"><p>${esc(m.content)}</p>${m.changes?`<div class="chg"><span>${esc(m.changes)}</span>${S.snap[m.id]?`<button type="button" data-undo="${esc(m.id)}">Undo</button>`:''}</div>`:''}${(m.questions||[]).length?`<ul class="qs">${m.questions.map(q=>`<li><button type="button" data-q="${esc(q)}">${esc(q)}</button></li>`).join('')}</ul>`:''}</div>`).join('')+
+ p.chat.map(m=>m.role==='user'?`<div class="msg u"><p>${esc(m.content)}</p></div>`:`<div class="msg a${m.err?' err':''}">${m.talk&&!m.err?'<span class="who">Discussion</span>':''}<p>${esc(m.content)}</p>${m.talk&&!m.err?`<div class="msg-act"><button type="button" data-csave="${esc(m.id)}"${m.saved?' disabled':''}>${m.saved?'Saved to notes':'Save as note'}</button></div>`:''}${m.changes?`<div class="chg"><span>${esc(m.changes)}</span>${S.snap[m.id]?`<button type="button" data-undo="${esc(m.id)}">Undo</button>`:''}</div>`:''}${(m.questions||[]).length?`<ul class="qs">${m.questions.map(q=>`<li><button type="button" data-q="${esc(q)}">${esc(q)}</button></li>`).join('')}</ul>`:''}</div>`).join('')+
  (S.busy?'<div class="msg a busy"><p id="prog">Claude is thinking…</p></div>':'');box.scrollTop=box.scrollHeight;
- $('#sugg').innerHTML=S.busy||S.noClaude?'':suggs().map(([l,t])=>`<button type="button" data-sugg="${esc(t)}">${esc(l)}</button>`).join('');
+ $('#sugg').innerHTML=S.busy||S.noClaude?'':(dm?dsuggs():suggs()).map(([l,t])=>`<button type="button" data-sugg="${esc(t)}">${esc(l)}</button>`).join('');
  $('#send').disabled=S.busy||S.noClaude;$('#stop').hidden=!S.busy;$('#ci').disabled=S.noClaude;$('#cf-note').textContent=S.noClaude?'Claude chat is off in this view':''}
 
-const PT_RULES={partner:`You are a sharp, kind senior UX researcher and design partner talking with a product designer about their ideas and the reasoning behind them. Ground every answer in the personas and requirements below.
-When the designer shares an idea or a rationale: say which persona it serves and which it may fail, naming the specific goal, frustration or habit it touches; point out the assumptions it rests on and how to test them cheaply; suggest one concrete change or question to explore. Disagree when the reasoning does not hold up. Never invent research findings: mark guesses as assumptions. If there are no personas, say what is missing and reason from the requirements.`,
-voice:`You are role-playing the persona named below so a product designer can hear their reaction. Answer in the first person as that person, true to their goals, frustrations, habits and context. React honestly, including confusion, doubt or indifference, and describe what you would actually do. You only know what that person would know: no design jargon, and say so when a question is outside your experience. If the designer is talking to all personas, give each persona a short reaction, each starting with their name and a colon.`};
-function ptCtx(p,k){const req={};Object.keys(FL).forEach(f=>{if(String(p.req[f]||'').trim())req[FL[f].label]=p.req[f]});
- const scr=p.design.frames.map(f=>`- ${f.name}: ${f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(l=>String(l.text).replace(/\s+/g,' ')).join(' | ')}`).join('\n').slice(0,6000);
- const dec=p.dnotes.slice(-25).map(n=>`- ${n.type}: ${n.text}`).join('\n').slice(0,3000),x=p.personas.find(z=>z.id===k);
- return`TALKING WITH: ${x?pname(x):'all personas'}\n\nPERSONAS:\n${persCtx(p)}\n\nREQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nSCREENS SO FAR (name: text on screen, top to bottom):\n${scr||'(none yet)'}\n\nDESIGNER NOTES AND DECISIONS:\n${dec||'(none)'}`}
-function ptThread(p){const k=S.pt.with;return p.ptalk[k]||[]}
-function ptLabel(p,m){if(m.mode!=='voice')return'Claude';const x=p.personas.find(z=>z.id===m.with);return x?pname(x):'Personas'}
-function renderTalk(){const p=P();if(S.pt.with!=='all'&&!p.personas.some(x=>x.id===S.pt.with))S.pt.with='all';
- const k=S.pt.with,x=p.personas.find(z=>z.id===k),th=ptThread(p),nm=x?pname(x):'your personas';
- $('#pt-with').innerHTML=`<button type="button" class="all${k==='all'?' on':''}" data-pzw="all" aria-pressed="${k==='all'}">All personas</button>`+p.personas.map(z=>`<button type="button" class="${z.id===k?'on':''}" data-pzw="${esc(z.id)}" aria-pressed="${z.id===k}"><i class="av" aria-hidden="true">${esc(pini(z))}</i><span>${esc(pname(z))}</span></button>`).join('');
- $$('[data-pzm]').forEach(b=>{b.classList.toggle('on',b.dataset.pzm===S.pt.mode);b.setAttribute('aria-pressed',b.dataset.pzm===S.pt.mode)});
- const intro=!p.personas.length?'<div class="intro"><h4>Add a persona first</h4><p>Add the people you are designing for under Personas. You can still talk your ideas through against the requirements here.</p></div>'
-  :S.pt.mode==='voice'?`<div class="intro"><h4>Hear it from ${esc(nm)}</h4><p>Claude answers in the first person, as ${x?'this persona':'each persona'}. Describe your idea or ask how they would react.</p></div>`
-  :`<div class="intro"><h4>Test your thinking</h4><p>Tell Claude your idea and why you think it works. It checks your reasoning against ${esc(nm)}, names the assumptions and suggests what to try.</p></div>`;
- const box=$('#pt-msgs');box.innerHTML=(th.length?'':intro)+th.map(m=>m.role==='user'?`<div class="msg u"><p>${esc(m.content)}</p></div>`:`<div class="msg a${m.err?' err':''}"><span class="who">${esc(ptLabel(p,m))}</span><p>${esc(m.content)}</p>${m.err?'':`<div class="msg-act"><button type="button" data-pzsave="${esc(m.id)}">Save as note</button></div>`}</div>`).join('')+(S.pbusy?'<div class="msg a busy"><p id="pt-live">Thinking…</p></div>':'');box.scrollTop=box.scrollHeight;
- const sg=S.pt.mode==='voice'?[['How do you handle this today?','Tell me how you deal with this today, step by step. What annoys you most?'],['What would make you switch?','What would make you stop doing it the old way and use this instead?'],p.design.frames.length?['React to the screens','Here is what I have designed so far. Be honest: what would you do on the first screen, and what would confuse you?']:null]
-  :[['Challenge my riskiest assumption','Looking at my requirements and personas, what is the riskiest assumption I am making, and how could I test it cheaply?'],p.design.frames.length?['Where would they get stuck?',`Walk through the current screens as ${x?pname(x):'each persona'}. Where would they get stuck or frustrated, and why?`]:null,p.personas.length>1&&!x?['Who am I underserving?','Compare my personas with the requirements and screens. Which persona is least served right now, and what would change that?']:null];
- $('#pt-sugg').innerHTML=th.length||S.pbusy||S.noClaude?'':sg.filter(Boolean).map(([l,t])=>`<button type="button" data-pzsg="${esc(t)}">${esc(l)}</button>`).join('');
- $('#pt-send').disabled=S.pbusy||S.noClaude;$('[data-pzstop]').hidden=!S.pbusy;$('#pt-in').disabled=S.noClaude;$('[data-pzclear]').hidden=!th.length||S.pbusy;
- $('#pt-in').placeholder=S.pt.mode==='voice'?`Ask ${x?pname(x):'your personas'} something…`:'e.g. I want to hide the waitlist in a menu so the schedule looks cleaner';
- $('#pt-note').textContent=S.noClaude?'Claude chat is off in this view':''}
-async function ptSend(text){text=String(text||'').trim();if(!text||S.pbusy)return;const p=P(),k=S.pt.with,mode=S.pt.mode,sample=await cap('sample');
- const th=p.ptalk[k]=p.ptalk[k]||[];
- if(!sample){S.noClaude=true;th.push({id:rid('m'),role:'assistant',content:'Claude can’t be reached from this view. Open the page inside Claude to talk it through.',err:true,ts:Date.now(),mode,with:k});renderTalk();return}
- th.push({id:rid('m'),role:'user',content:text.slice(0,4000),ts:Date.now(),mode,with:k});if(th.length>80)th.splice(0,th.length-80);markDirty();S.pbusy=true;renderTalk();
- const turns=[];th.slice(-14).filter(m=>!m.err).forEach(m=>{const l=turns[turns.length-1];if(l&&l.role===m.role)l.content+='\n\n'+m.content;else turns.push({role:m.role,content:m.content})});
- while(turns.length&&turns[0].role!=='user')turns.shift();
- const x=p.personas.find(z=>z.id===k),how=mode==='voice'?PT_RULES.voice+(x?`\nYou are ${pname(x)}.`:''):PT_RULES.partner;
- turns[0].content=`${how}\n\nWrite plain text: short paragraphs, and "- " bullets only when they help. No headings, bold or tables. Keep it under 180 words unless the designer asks for more.\n\n${ptCtx(p,k)}\n\nTHE DESIGNER SAYS:\n${turns[0].content}`;
- const ctl=S.pctl=new AbortController();
- try{const r=await sample(turns,{signal:ctl.signal,cache:false,onText:({text})=>{const e=$('#pt-live');if(e){e.textContent=text;const b=$('#pt-msgs');b.scrollTop=b.scrollHeight}}});
-  th.push({id:rid('m'),role:'assistant',content:String(r&&r.text||'').trim().slice(0,6000)||'(No answer came back. Try again.)',ts:Date.now(),mode,with:k})}
- catch(e){const code=e&&e.code;if(OFF.has(code))S.noClaude=true;const part=e&&typeof e.text==='string'&&e.text.trim();th.push(code==='cancelled'&&part?{id:rid('m'),role:'assistant',content:part.slice(0,6000),ts:Date.now(),mode,with:k}:{id:rid('m'),role:'assistant',content:code==='cancelled'?'Stopped.':ERR[code]||'Something went wrong reaching Claude. Try again.',err:true,ts:Date.now(),mode,with:k})}
- finally{S.pbusy=false;S.pctl=null;markDirty();if(S.view==='requirements'&&P()===p)renderTalk()}}
-$('#reqf').addEventListener('input',e=>{const f=e.target.dataset.pf;if(!f)return;const c=e.target.closest('[data-pid]'),x=c&&P().personas.find(z=>z.id===c.dataset.pid);if(!x)return;x[f]=e.target.value.slice(0,f==='name'?120:f==='about'?300:3000);markDirty();if(f==='name'){c.querySelector('.av').textContent=pini(x);renderTalk()}});
-$('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P(),c=t.closest('[data-pid]'),x=c&&p.personas.find(z=>z.id===c.dataset.pid);
- if('pzadd' in d){const n={id:rid('ps'),name:'',about:'',goals:'',pains:'',habits:''};p.personas.push(n);markDirty();renderReq();const i=$(`[data-pid="${n.id}"] [data-pf=name]`);if(i)i.focus();return}
- if('pzrm' in d&&x){confirmDlg(`Remove ${pname(x)}? Your conversation with them is removed too.`,()=>{p.personas=p.personas.filter(z=>z!==x);delete p.ptalk[x.id];markDirty();renderReq()},'Remove');return}
- if('pztalk' in d&&x){S.pt.with=x.id;renderTalk();const a=$('#ptalk');if(a.getBoundingClientRect().top>innerHeight)a.scrollIntoView({behavior:'smooth'});$('#pt-in').focus({preventScroll:true})}});
-$('#ptalk').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P();
- if(d.pzw){S.pt.with=d.pzw;renderTalk();return}
- if(d.pzm){S.pt.mode=d.pzm;renderTalk();return}
- if(d.pzsg){ptSend(d.pzsg);return}
- if('pzstop' in d){if(S.pctl)S.pctl.abort();return}
- if('pzclear' in d){confirmDlg('Clear this conversation?',()=>{delete p.ptalk[S.pt.with];markDirty();renderTalk()},'Clear');return}
- if(d.pzsave){const m=ptThread(p).find(z=>z.id===d.pzsave);if(!m)return;p.dnotes.push({id:rid('n'),f:null,type:'UX Insight',text:(ptLabel(p,m)==='Claude'?'':ptLabel(p,m)+': ')+m.content.slice(0,3900),ts:Date.now()});markDirty();t.textContent='Saved to notes';t.disabled=true}});
-$('#pt-f').addEventListener('submit',e=>{e.preventDefault();const i=$('#pt-in'),v=i.value;if(!v.trim())return;i.value='';ptSend(v)});
-$('#pt-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#pt-f').requestSubmit()}});
 const PL={at:null,hist:[],hot:false};
 function closePlayer(){$('#player').hidden=true;if(PL.prev){S.projects=S.projects.filter(x=>!x.ext);S.cur=PL.prev;PL.prev=null;renderProj();show()}}
 function present(fid){const d=D(),f=F(fid)||F(d.start)||d.frames[0];if(!f){toast('Add a frame first');return}PL.at=f.id;PL.hist=[];renderPlayer()}
@@ -1229,13 +1223,13 @@ function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter
  ${systemHTML(p,fs)}<section><h3>Colours and type in the screens</h3><h5>Colours, most used first${tkN(p.tokens)?'. Values that aren’t a token are marked.':''}</h5><div class="sw">${tk.colors.map(([c,n])=>{const k=p.tokens&&p.tokens.colors.find(x=>x.value.toLowerCase()===c);return`<span><i style="background:${c}"></i>${esc(k?k.name:c)} · ${n}${tkN(p.tokens)&&!k?' · not a token':''}</span>`}).join('')}</div>
  <div class="scroll"><table><thead><tr><th>Text style (family size/line-height weight)</th><th class="num">Uses</th></tr></thead><tbody>${tk.type.map(([t,n])=>`<tr><td>${esc(t)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div></section>
  <section><h3>Screens</h3>${fs.map(frameSpec).join('')}</section>`:'<div class="empty-c"><h3>Nothing to hand off yet</h3><p class="mute">Once you have screens, this page becomes the spec for developers: every screen with its interactions, states, edge cases, acceptance criteria, colours, type and copy.</p><a class="btn acc" href="#design">Go to the design</a></div>'}
- ${p.personas.length?`<section><h3>Personas</h3><dl class="req">${p.personas.map(x=>`<dt>${esc(pname(x))}</dt><dd>${esc([x.about.trim(),lines(x.goals).length?'Goals: '+lines(x.goals).join('; '):'',lines(x.pains).length?'Frustrations: '+lines(x.pains).join('; '):'',lines(x.habits).length?'Habits and context: '+lines(x.habits).join('; '):''].filter(Boolean).join('\n'))}</dd>`).join('')}</dl></section>`:''}
+ ${p.research.length?`<section><h3>Personas and user testing</h3><dl class="req">${['persona','testing'].filter(k=>p.research.some(x=>x.kind===k)).map(k=>`<dt>${k==='persona'?'Personas':'User testing results'}</dt><dd>${esc(p.research.filter(x=>x.kind===k).map(x=>x.name+' ('+wordsOf(x.text).toLocaleString()+' words)').join('\n'))}</dd>`).join('')}</dl></section>`:''}
  <section><h3>Requirements</h3><dl class="req">${Object.keys(FL).filter(k=>k!=='questions'&&String(r[k]||'').trim()).map(k=>`<dt>${esc(FL[k].label)}</dt><dd>${esc(r[k])}</dd>`).join('')||'<dd class="mute">No requirements written yet.</dd>'}</dl></section>
  <section><h3>Open questions and notes</h3>${qs.length?`<ul>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}${open.length?`<ul>${open.map(c=>`<li><b>${esc(c.f&&F(c.f)?F(c.f).name:'Project')}${c.cat?' · '+esc(c.cat):''}:</b> ${esc(c.text)}</li>`).join('')}</ul>`:''}${p.dnotes.some(n=>!n.f)?`<h5>Project notes</h5><ul>${p.dnotes.filter(n=>!n.f).map(n=>`<li><span class="cat">${esc(n.type)}</span> ${esc(n.text)} <span class="small">(${esc(tgtLabel(n))})</span></li>`).join('')}</ul>`:''}${!qs.length&&!open.length&&!p.dnotes.some(n=>!n.f)?'<p class="mute">Nothing open.</p>':''}</section>`}
 function markdown(){const p=P(),r=p.req,fs=ordered(),L=[],bl=a=>(a||[]).length?a.map(x=>'- '+x).join('\n'):'- Not written yet',tk=tokens(fs);
  L.push('# '+p.name,'',r.summary||'','','**Platform:** '+(r.platform||'Not set'),'','## Requirements','');
  Object.keys(FL).filter(k=>!['name','summary','platform'].includes(k)&&String(r[k]||'').trim()).forEach(k=>L.push('### '+FL[k].label,'',lines(r[k]).map(x=>'- '+x).join('\n'),''));
- if(p.personas.length){L.push('## Personas','');p.personas.forEach(x=>L.push('### '+pname(x),'',x.about.trim(),'','**Goals**',bl(lines(x.goals)),'','**Frustrations**',bl(lines(x.pains)),'','**Habits and context**',bl(lines(x.habits)),''))}
+ if(p.research.length)L.push('## Personas and user testing','',p.research.map(x=>`- ${x.kind==='persona'?'Persona':'User testing'}: ${x.name}`).join('\n'),'');
  if(tkN(p.tokens))L.push('## Design system','','Source: '+(p.tokens.source||'import'),'','```css',rootCss(p.tokens),'```','');
  L.push('## Colours and type in the screens','','**Colours:** '+tk.colors.map(([c])=>c).join(', '),'','**Text styles:**',tk.type.map(([t])=>'- '+t).join('\n'),'','## Screens','');
  fs.forEach(f=>{const sp=f.spec||{};L.push('### '+f.name+` (${num(f.w)}×${num(f.h)})`,'',sp.purpose||'','','**Interactions**',f.layers.filter(l=>l.link&&F(l.link)).map(l=>`- Tap ${l.name} → ${F(l.link).name}`).join('\n')||'- None','','**States**',bl(sp.states),'','**Edge cases**',bl(sp.edge),'','**Acceptance criteria**',(sp.ac||[]).map(x=>'- [ ] '+x).join('\n')||'- Not written yet','','**Copy**',f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(t=>'- '+String(t.text).replace(/\n/g,' ')).join('\n')||'- None','')});
@@ -1249,15 +1243,56 @@ function fieldHtml(fl,v){const id='r-'+fl.id,h=fl.hint?` <small>${fl.hint}</smal
 const secHTML=(s,p)=>`<fieldset><legend>${s.sec}</legend><div class="grid${s.two?' two':''}">${s.fields.map(f=>fieldHtml(f,p.req[f.id])).join('')}</div></fieldset>`;
 function renderProfile(){const p=P();S.pfFor=p.id;
  $('#pff').innerHTML=`<div class="req-h"><div class="req-top"><h1>Project settings</h1><button type="button" class="btn ghost sm danger" data-delp>Delete project</button></div><p class="mute">The basics of this project. Claude reads these, with your requirements, every time it designs or changes a screen.</p>${p.sample?'<p class="sample-note">This is a sample project so you can try every part. Use New project to start your own.</p>':''}</div>`+secHTML(REQ[0],p)+`<fieldset><legend>Sharing</legend><div class="share-row"><div><p>${p.shared?'Shared with other designers':'Only you can see this project'}</p><p class="small">${p.sample?'This is a sample. Edit it first to make it your own, then you can share it.':ST.mode!=='db'?'Sign in to Claude to share projects with other designers.':'Shared projects show under “Other designers” on the Projects page. Others can play the prototype or make their own copy; they can’t change yours.'}</p></div><button type="button" class="btn ghost sm" data-pshare aria-pressed="${!!p.shared}" ${p.sample||ST.mode!=='db'?'disabled':''}>${p.shared?'Stop sharing':'Share with designers'}</button></div></fieldset>`;renderReady()}
-function pcardHTML(x){const v=k=>esc(x[k]||'');return`<div class="pcard" data-pid="${esc(x.id)}"><div class="pcard-h"><span class="av" aria-hidden="true">${esc(pini(x))}</span><input data-pf="name" value="${v('name')}" placeholder="Name, e.g. Maya" aria-label="Persona name" autocomplete="off"></div>
- <label class="fld">Who they are<input data-pf="about" value="${v('about')}" placeholder="Age, role and situation" autocomplete="off"></label>
- <div class="grid two"><label class="fld"><span>Goals <small>One per line</small></span><textarea data-pf="goals" rows="3">${v('goals')}</textarea></label><label class="fld"><span>Frustrations <small>One per line</small></span><textarea data-pf="pains" rows="3">${v('pains')}</textarea></label></div>
- <label class="fld"><span>Habits and context <small>Devices, when and where they use it</small></span><textarea data-pf="habits" rows="2">${v('habits')}</textarea></label>
- <div class="pcard-a"><button type="button" class="btn ghost sm danger" data-pzrm>Remove</button><button type="button" class="btn ghost sm" data-pztalk>Talk it through</button></div></div>`}
-const persHTML=p=>`<fieldset id="pers"><legend>Personas</legend><div class="pers"><p class="small" style="margin:0">The people you are designing for. Claude uses them when it designs, and you can talk your ideas through with them on the right.</p>${p.personas.map(pcardHTML).join('')||'<p class="pers-empty">No personas yet.</p>'}<button type="button" class="btn ghost sm pers-add" data-pzadd>Add persona</button></div></fieldset>`;
+const RS_ACCEPT='.txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.docx,.pdf,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+function rsBox(p,kind,title,hint){const items=p.research.filter(x=>x.kind===kind),er=S.rsErr&&S.rsErr.kind===kind?S.rsErr.msgs:[];
+ return`<div class="rbox" data-kind="${kind}"><h4>${title}</h4><label class="drop"><input type="file" multiple accept="${RS_ACCEPT}" data-rsfile="${kind}" aria-label="Upload ${title.toLowerCase()}"><span>${S.rsBusy===kind?'Reading files…':`Drop files here or <u>choose files</u>`}</span></label>
+ ${er.map(m=>`<p class="rs-err">${esc(m)}</p>`).join('')}
+ ${items.length?`<ul class="rlist">${items.map(x=>`<li data-rsid="${esc(x.id)}"><div class="rl-r"><div class="rl-i"><span class="rl-n" title="${esc(x.name)}">${esc(x.name)}</span><span class="small">${wordsOf(x.text).toLocaleString()} words${x.trunc?' · trimmed to fit':''} · added ${fmt(x.ts)}</span></div><div class="rl-a"><button type="button" data-rsview aria-expanded="${S.rsOpen===x.id}">${S.rsOpen===x.id?'Hide':'View'}</button><button type="button" data-rsrm>Remove</button></div></div>${S.rsOpen===x.id?`<pre class="rl-pre">${esc(x.text.slice(0,4000))}${x.text.length>4000?'\n…':''}</pre>`:''}</li>`).join('')}</ul>`:`<p class="small" style="margin:0">${hint}</p>`}
+ <details class="rpaste"><summary>Paste text instead</summary><input data-rsname placeholder="Title, e.g. ${kind==='persona'?'Persona: first-time member':'Round 2 interview notes'}" autocomplete="off" aria-label="Title"><textarea data-rstext rows="4" placeholder="Paste the text here" aria-label="Text"></textarea><button type="button" class="btn ghost sm" data-rspaste>Add</button></details></div>`}
+const resHTML=p=>`<fieldset id="res"><legend>Personas and user testing</legend><div class="grid"><p class="small" style="margin:0">Upload your personas and user testing results. Claude reads them every time it designs. In the Design chat, switch to Discuss to talk them and your design reasoning through with Claude.</p><div class="grid two">${rsBox(p,'persona','Personas','No personas yet.')}${rsBox(p,'testing','User testing results','No test results yet.')}</div><p class="small" style="margin:0">Text files, Word (.docx), and PDFs that contain selectable text. For scanned PDFs, paste the text instead.</p></div></fieldset>`;
+function renderRes(){const el=$('#res');if(el&&S.view==='requirements')el.outerHTML=resHTML(P())}
+async function unzipEntry(buf,name){const dv=new DataView(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw new Error('zip');
+ let o=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true),td=new TextDecoder();
+ for(let k=0;k<n;k++){if(dv.getUint32(o,true)!==0x02014b50)break;const m=dv.getUint16(o+10,true),cs=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lh=dv.getUint32(o+42,true),fn=td.decode(new Uint8Array(buf,o+46,nl));
+  if(fn===name){const st=lh+30+dv.getUint16(lh+26,true)+dv.getUint16(lh+28,true),data=new Uint8Array(buf,st,cs);if(m===0)return data;if(m===8)return new Uint8Array(await inflate(data,'deflate-raw'));throw new Error('zip')}o+=46+nl+xl+cl}throw new Error('zip')}
+async function inflate(data,fmt){const rd=new Blob([data]).stream().pipeThrough(new DecompressionStream(fmt)).getReader(),parts=[];let n=0;
+ try{for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length}}catch(e){if(!n)throw e}
+ const o=new Uint8Array(n);let i=0;for(const x of parts){o.set(x,i);i+=x.length}return o.buffer}
+const unent=t=>{const a=document.createElement('textarea');a.innerHTML=t;return a.value};
+async function docxText(buf){const x=new TextDecoder().decode(await unzipEntry(buf,'word/document.xml'));return unent(x.replace(/<w:tab\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,''))}
+async function pdfText(buf){const b=new Uint8Array(buf),s=new TextDecoder('latin1').decode(b);if(/\/Encrypt\b/.test(s.slice(-4000)))throw new Error('pdf');let out='';const re=/stream\r?\n/g;let m;
+ while((m=re.exec(s))){const st=m.index+m[0].length,en=s.indexOf('endstream',st);if(en<0)break;let ee=en;while(ee>st&&(b[ee-1]===10||b[ee-1]===13))ee--;const dict=s.slice(Math.max(0,m.index-600),m.index),raw=b.subarray(st,ee);re.lastIndex=en;let c;
+  if(/\/Subtype\s*\/Image/.test(dict.slice(dict.lastIndexOf('<<'))))continue;
+  try{c=/FlateDecode/.test(dict.slice(dict.lastIndexOf('<<')))?new TextDecoder('latin1').decode(await inflate(raw,'deflate')):new TextDecoder('latin1').decode(raw)}catch(e){continue}
+  if(!/\bBT\b/.test(c))continue;out+=pdfOps(c)+'\n'}
+ out=out.replace(/[^\S\n]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();if((out.match(/[A-Za-z]{3,}/g)||[]).length<20)throw new Error('pdf');return out}
+function pdfOps(c){let o='',i=0,arr=false;const n=c.length;
+ while(i<n){const ch=c[i];
+  if(ch==='('){let d=1,t='';i++;while(i<n&&d){let x=c[i];if(x==='\\'){const y=c[i+1];if(/[0-7]/.test(y)){const oc=c.slice(i+1,i+4).match(/^[0-7]{1,3}/)[0];t+=String.fromCharCode(parseInt(oc,8));i+=1+oc.length;continue}t+=y==='n'?'\n':y==='r'?'':y==='t'?' ':y==='\n'?'':y;i+=2;continue}if(x==='(')d++;else if(x===')'){d--;if(!d)break}t+=x;i++}o+=t;i++;continue}
+  if(ch==='['){arr=true;i++;continue}if(ch===']'){arr=false;i++;continue}
+  if(arr&&/[-\d.]/.test(ch)){const q=c.slice(i,i+12).match(/^-?\d*\.?\d+/);if(q){if(+q[0]<-180)o+=' ';i+=q[0].length;continue}}
+  if(ch==='<'&&c[i+1]!=='<'){const e=c.indexOf('>',i);i=e<0?n:e+1;continue}
+  if(!arr&&(ch==='T'&&(c[i+1]==='d'||c[i+1]==='D'||c[i+1]==='*')||ch==="'"||ch==='"'))o+='\n';
+  if(!arr&&ch==='E'&&c[i+1]==='T'&&!/\w/.test(c[i+2]||''))o+='\n';
+  i++}return o}
+async function readResearch(f){const ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(f.size>20e6)throw new Error('too big');
+ if(ext==='docx')return docxText(await f.arrayBuffer());
+ if(ext==='pdf')return pdfText(await f.arrayBuffer());
+ if(['html','htm'].includes(ext))return new DOMParser().parseFromString(await f.text(),'text/html').body.textContent||'';
+ if(['txt','md','markdown','csv','tsv','json','text'].includes(ext)||/^text\//.test(f.type))return f.text();
+ throw new Error('type')}
+function addResearch(p,kind,name,text,size){text=String(text).replace(/\r\n?/g,'\n').replace(/[^\S\n]+\n/g,'\n').replace(/\n{4,}/g,'\n\n\n').trim();if(!text)return'has no text Claude can read';
+ if(p.research.filter(x=>x.kind===kind).length>=RS_FILES)return`can’t be added: the limit is ${RS_FILES} files here`;
+ const used=p.research.reduce((a,x)=>a+x.text.length,0),room=Math.min(RS_PER,RS_TOTAL-used);if(room<500)return'can’t be added: this project’s research is full. Remove a file first';
+ p.research.push({id:rid('rs'),kind,name:String(name).slice(0,120)||'Untitled',text:text.slice(0,room),trunc:text.length>room,size:size||text.length,ts:Date.now()});return text.length>room?'was trimmed to fit':null}
+async function uploadResearch(kind,files){const p=P(),msgs=[];S.rsBusy=kind;S.rsErr=null;renderRes();
+ for(const f of[...files]){let t;try{t=await readResearch(f)}catch(e){msgs.push(`${f.name}: ${e.message==='type'?'this file type can’t be read. Use text, Word (.docx) or PDF, or paste the text.':e.message==='too big'?'this file is over 20 MB.':e.message==='pdf'?'no readable text found. If it is scanned, paste the text instead.':'this file couldn’t be read. Try saving it again, or paste the text.'}`);continue}
+  const w=addResearch(p,kind,f.name,t,f.size);if(w)msgs.push(`${f.name} ${w}.`)}
+ S.rsBusy=null;S.rsErr=msgs.length?{kind,msgs}:null;markDirty();if(P()===p)renderRes()}
 function renderReq(){const p=P();S.reqFor=p.id;
  $('#reqf').innerHTML=`<div class="req-h"><h1>Requirements</h1><p class="mute">Describe the problem, the people and the rules. Claude reads this every time it designs or changes a screen.</p></div>`+
- REQ.slice(1).map(s=>secHTML(s,p)+(s.sec==='People'?persHTML(p):'')).join('');renderReady();renderTalk()}
+ REQ.slice(1).map(s=>secHTML(s,p)+(s.sec==='People'?resHTML(p):'')).join('');renderReady()}
 function renderReady(){const p=P(),miss=KEYS.filter(k=>!String(p.req[k]||'').trim()),v=pct(p),has=p.design.frames.length;
  $('#ready').innerHTML=`<div class="rd"><h3>Ready to design</h3><div class="meter"><i style="width:${v}%"></i></div><p><b>${v}%</b> of the key fields are filled.</p>
  ${miss.length?`<p class="small">Still empty:</p><ul class="miss">${miss.map(k=>`<li><button type="button" data-focus="${k}">${esc(FL[k].label)}</button></li>`).join('')}</ul>`:'<p class="small">Everything Claude needs is here.</p>'}
@@ -1286,7 +1321,15 @@ $('#newp').addEventListener('click',()=>{const p=blank();S.projects.push(p);S.cu
 $('#reqf').addEventListener('submit',e=>e.preventDefault());
 $('#pjv').addEventListener('input',e=>{if(e.target.id==='pjq'){S.pj.q=e.target.value;renderPjGrid()}});
 const reqIn=e=>{const k=e.target.dataset.r;if(!k)return;const p=P();p.req[k]=e.target.value;if(k==='name'){p.name=e.target.value.trim()||'Untitled project';renderProj()}markDirty();renderReady();renderTabs()};
-$('#reqf').addEventListener('input',reqIn);$('#pff').addEventListener('input',reqIn);$('#pff').addEventListener('submit',e=>e.preventDefault());
+$('#reqf').addEventListener('input',reqIn);
+$('#reqf').addEventListener('change',e=>{const k=e.target.dataset.rsfile;if(!k||!e.target.files.length)return;const fs=[...e.target.files];e.target.value='';uploadResearch(k,fs)});
+['dragenter','dragover'].forEach(t=>$('#reqf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.add('over')}));
+['dragleave','drop'].forEach(t=>$('#reqf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.remove('over')}));
+$('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P(),li=t.closest('[data-rsid]'),x=li&&p.research.find(z=>z.id===li.dataset.rsid);
+ if('rsview' in d&&x){S.rsOpen=S.rsOpen===x.id?null:x.id;renderRes();return}
+ if('rsrm' in d&&x){confirmDlg(`Remove “${x.name}”? Claude will stop using it.`,()=>{p.research=p.research.filter(z=>z!==x);S.rsErr=null;markDirty();renderRes()},'Remove');return}
+ if('rspaste' in d){const box=t.closest('.rbox'),ti=box.querySelector('[data-rsname]'),tx=box.querySelector('[data-rstext]');if(!tx.value.trim()){tx.focus();return}
+  const w=addResearch(p,box.dataset.kind,ti.value.trim()||'Pasted notes',tx.value);S.rsErr=w?{kind:box.dataset.kind,msgs:[`${ti.value.trim()||'Pasted notes'} ${w}.`]}:null;markDirty();renderRes()}});$('#pff').addEventListener('input',reqIn);$('#pff').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{
  const cg=e.target.closest('[data-cgo]');if(cg){if(S.view!=='design')location.hash='#design';focusComment(cg.dataset.cgo);return}
  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
@@ -1394,6 +1437,9 @@ document.addEventListener('keydown',e=>{
  const map={v:'move',h:'hand',f:'frame',a:'frame',r:'rect',o:'ellipse',t:'text',i:'image',c:'comment'};if(map[k])setTool(map[k])});
 document.addEventListener('keyup',e=>{if(e.key===' '&&S.space){S.space=false;setTool(S.tool)}});
 $('#stop').addEventListener('click',()=>{if(S.ctl)S.ctl.abort()});
+$('#p-claude').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P();
+ if(d.cmode){S.cmode=d.cmode;renderChat();$('#ci').focus();return}
+ if(d.csave){const m=p.chat.find(z=>z.id===d.csave);if(!m||m.saved)return;const s=selObj();p.dnotes.push({id:rid('n'),f:s?s.f.id:null,type:'UX Insight',text:m.content.slice(0,4000),ts:Date.now()});m.saved=true;markDirty();renderChat();if(S.rt==='notes')renderRight();toast('Saved to designer notes')}});
 $('#p-tokens').addEventListener('input',e=>{if(e.target.id==='figurl')S.figUrl=e.target.value});
 $('#p-tokens').addEventListener('change',e=>{const t=e.target;
  if(t.id==='tkfile'&&t.files[0]){const f=t.files[0];if(f.size>2e6){S.tkMsg='That file is over 2 MB. Export just the tokens.';renderTokens();return}f.text().then(x=>importTokens(x,'the file '+f.name.slice(0,60)),()=>{S.tkMsg='Couldn’t read that file.';renderTokens()});return}
@@ -1436,7 +1482,7 @@ $('#mic').addEventListener('click',()=>{if(!dict)return;if(dictOn){dict.stop().c
 
 S.projects=[sampleProject(),...demoProjects()].filter(p=>!S.hide.has(p.id));if(!S.projects.length)S.projects.push(blank());S.cur=S.projects[0].id;renderProj();route();
 cap('sample').then(s=>{if(!s){S.noClaude=true;if(S.view==='design')renderPanels();else if(S.view==='profile')renderReady();else renderHandoff()}});
-initStore().then(list=>{const real=(list||[]).filter(valid).map(x=>normalize(clone(x))),mine=S.projects.filter(p=>!p.sample),own=[...mine,...real],samples=S.projects.filter(p=>p.sample&&!S.hide.has(p.id)&&!own.some(o=>o.id===p.id||o.name===p.name));
+initStore().then(list=>{S.reqFor=S.pfFor=null;S.fitFor=null;const real=(list||[]).filter(valid).map(x=>normalize(clone(x))),mine=S.projects.filter(p=>!p.sample),own=[...mine,...real],samples=S.projects.filter(p=>p.sample&&!S.hide.has(p.id)&&!own.some(o=>o.id===p.id||o.name===p.name));
  if(real.length||mine.length){S.projects=[...mine,...real.filter(r=>!mine.some(m=>m.id===r.id)),...samples];const cp=S.projects.find(p=>p.id===S.cur);if(!cp||cp.sample){S.cur=S.projects.filter(p=>!p.sample).sort((a,b)=>b.updated-a.updated)[0].id;S.sel=null;S.fitFor=null;S.reqFor=null;S.pfFor=null}}
  S.projects=S.projects.filter(p=>!(p.sample&&S.hide.has(p.id)));if(!S.projects.length)S.projects.push(blank());if(!S.projects.some(p=>p.id===S.cur)){S.cur=S.projects[0].id;S.sel=null;S.fitFor=null;S.reqFor=null;S.pfFor=null}
  setSave(ST.mode==='db'?'Saved to your account':'Saved in this browser');if(S.dirty.size)flush();S.others=null;S.pfFor=null;renderProj();show();if(S.pj.tab==='others')loadOthers()});
