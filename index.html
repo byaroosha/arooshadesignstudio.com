@@ -331,10 +331,14 @@ button.tkrow:hover{background:var(--panel)}
 .cat{display:inline-block;border:1px solid var(--wire2);border-radius:4px;padding:0 5px;font-size:11px;color:var(--ink);line-height:16px}
 .cm.unread{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .new{font-size:11px;background:var(--acc);color:var(--onacc);border-radius:4px;padding:0 5px;line-height:16px}
-.nt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px;background:var(--card);cursor:grab;margin-bottom:6px}
+.nt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px;background:var(--card);margin-bottom:6px}
 .nt[draggable=false]{cursor:default}
 .nt.dragging{opacity:.4}.nt.over{box-shadow:0 -3px 0 var(--sel)}.nt.hi{outline:2px solid var(--sel)}
 .nt .cm-m button:disabled{opacity:.35;cursor:default}
+.nt .cm-m .ngrip{display:inline-grid;place-items:center;width:18px;height:20px;margin-left:-5px;padding:0;border-radius:4px;color:var(--mute);cursor:grab}
+.nt .cm-m .ngrip:hover,.nt .cm-m .ngrip:focus-visible{background:var(--panel);color:var(--ink)}
+.nt .cm-m .ngrip:active{cursor:grabbing}
+.ngrip svg{width:10px;height:14px;fill:currentColor}
 .npin{position:absolute;width:22px;height:22px;border-radius:5px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);font:400 11px var(--ft);pointer-events:auto;transform:translate(-50%,-50%);cursor:pointer;padding:0;box-shadow:0 2px 6px rgb(0 0 0/.2)}
 .npin.on{background:var(--acc);color:var(--onacc)}
 .parea{position:absolute;border:1.5px dashed var(--ink);background:rgb(0 0 0/.05);pointer-events:none;border-radius:3px}.parea.on{border-style:solid;background:rgb(0 0 0/.04)}
@@ -959,9 +963,10 @@ function commentsPanel(){const p=P(),cur=curFrame(),all=p.comments,cs=visComment
  <button type="button" class="btn acc sm" data-csend>Send</button></div>
  <div class="sec">${cs.length?cs.map(c=>cmCard(c,all)).join(''):`<p class="small">No ${lab}comments${S.cf.screen&&cur?' on this screen':''}.</p>`}</div>
  <div class="sec"><details><summary class="small" style="cursor:pointer">Edit categories</summary><textarea id="cats" rows="6" aria-label="Categories, one per line" style="margin-top:8px">${esc(p.cats.join('\n'))}</textarea><button type="button" class="ib" data-savecats style="margin-top:6px;width:100%">Save categories</button></details></div>`}
-function noteCard(n,i,len){const ed=S.editNote===n.id;return`<div class="nt${S.noteHi===n.id?' hi':''}" data-n="${esc(n.id)}" draggable="${ed?'false':'true'}"><div class="cm-m"><span class="cat">${esc(n.type)}</span><span>${esc(n.f&&F(n.f)?tgtLabel(n):'General')}</span><time>${fmt(n.ts)}</time></div>
+const GRIP='<svg viewBox="0 0 10 14" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.3"/><circle cx="7.5" cy="2.5" r="1.3"/><circle cx="2.5" cy="7" r="1.3"/><circle cx="7.5" cy="7" r="1.3"/><circle cx="2.5" cy="11.5" r="1.3"/><circle cx="7.5" cy="11.5" r="1.3"/></svg>';
+function noteCard(n,i,len){const ed=S.editNote===n.id;return`<div class="nt${S.noteHi===n.id?' hi':''}" data-n="${esc(n.id)}"><div class="cm-m">${ed||len<2?'':`<button type="button" class="ngrip" data-ngrip draggable="true" title="Drag to move" aria-label="Move note. Drag, or use the up and down arrow keys.">${GRIP}</button>`}<span class="cat">${esc(n.type)}</span><span>${esc(n.f&&F(n.f)?tgtLabel(n):'General')}</span><time>${fmt(n.ts)}</time></div>
  ${ed?`<select data-ne="type" aria-label="Note type">${NTYPES.map(t=>`<option${t===n.type?' selected':''}>${t}</option>`).join('')}</select><textarea data-ne="text" rows="3" aria-label="Note text">${esc(n.text)}</textarea><div class="cm-m"><button type="button" data-na="save">Save</button><button type="button" data-na="cancel">Cancel</button>${n.x!=null?'<button type="button" data-na="unpin">Remove pin</button>':''}</div>`
- :`<p style="white-space:pre-wrap;margin:0">${esc(n.text)}</p><div class="cm-m"><button type="button" data-na="edit">Edit</button><button type="button" data-na="up" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" data-na="down" ${i<len-1?'':'disabled'} aria-label="Move down">↓</button>${n.x!=null?'<button type="button" data-na="show">Show</button>':''}<button type="button" data-na="rm">Delete</button></div>`}</div>`}
+ :`<p style="white-space:pre-wrap;margin:0">${esc(n.text)}</p><div class="cm-m"><button type="button" data-na="edit">Edit</button>${n.x!=null?'<button type="button" data-na="show">Show</button>':''}<button type="button" data-na="rm">Delete</button></div>`}</div>`}
 function notesPanel(){const p=P(),cur=curFrame(),fid=cur?cur.id:null,ns=p.dnotes.filter(n=>(n.f||null)===fid);
  return`<div class="sec"><h5>Designer notes · ${esc(cur?cur.name:'Project')}</h5><p class="small">${cur?'Notes on this screen. Drag to reorder.':'Project-wide notes. Select a screen to see its notes.'}</p></div>
  <div class="sec"><select id="ntype" aria-label="Note type">${NTYPES.map(t=>`<option${t===S.ntype?' selected':''}>${t}</option>`).join('')}</select><textarea id="nnew" rows="2" placeholder="Add a note…" aria-label="New note">${esc(S.ntext)}</textarea>
@@ -1317,7 +1322,7 @@ function renderReady(){const p=P(),miss=KEYS.filter(k=>!String(p.req[k]||'').tri
 
 const VIEWS=['projects','profile','requirements','design','handoff'];
 function renderProj(){$('#proj').innerHTML=S.projects.filter(p=>!p.ext).slice().sort((a,b)=>b.updated-a.updated).map(p=>`<option value="${esc(p.id)}"${p.id===S.cur?' selected':''}>${esc(p.name||'Untitled project')}</option>`).join('')}
-function renderTabs(){const p=P(),m={projects:'',profile:'',requirements:' '+pct(p)+'%',design:p.design.frames.length?' '+p.design.frames.length:'',handoff:''};$$('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===S.view);a.querySelector('small').textContent=m[a.dataset.v]})}
+function renderTabs(){const p=P(),m={projects:'',profile:'',requirements:'',design:'',handoff:''};$$('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===S.view);a.querySelector('small').textContent=m[a.dataset.v]})}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1800)}
 function renderDesign(){renderWorld();renderPanels()}
 function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'projects';show()}
@@ -1469,7 +1474,8 @@ const rp=$('#p-right');
 rp.addEventListener('input',e=>{const t=e.target;if(t.id==='cnew')S.ctext=t.value;else if(t.id==='nnew')S.ntext=t.value});
 rp.addEventListener('change',e=>{const t=e.target;if(t.id==='ccat')S.ccat=t.value;else if(t.id==='ntype')S.ntype=t.value;else if(t.id==='csort'){S.cf.sort=t.value;renderComments()}else if(t.id==='cscr'){S.cf.screen=t.checked;renderComments()}});
 rp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){if(e.target.id==='cnew'){e.preventDefault();rp.querySelector('[data-csend]').click()}else if(e.target.id==='nnew'){e.preventDefault();rp.querySelector('[data-nadd]').click()}}});
-rp.addEventListener('dragstart',e=>{const n=e.target.closest&&e.target.closest('.nt');if(!n)return;S.dragN=n.dataset.n;n.classList.add('dragging');try{e.dataTransfer.setData('text/plain',S.dragN);e.dataTransfer.effectAllowed='move'}catch(x){}});
+rp.addEventListener('dragstart',e=>{const g=e.target.closest&&e.target.closest('[data-ngrip]'),n=g&&g.closest('.nt');if(!n)return;S.dragN=n.dataset.n;try{e.dataTransfer.setData('text/plain',S.dragN);e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(n,14,14)}catch(x){}setTimeout(()=>n.classList.add('dragging'))});
+rp.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-ngrip]');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const id=g.closest('[data-n]').dataset.n,p=P(),n=p.dnotes.find(x=>x.id===id);if(!n)return;const gr=p.dnotes.filter(x=>(x.f||null)===(n.f||null)),i=gr.indexOf(n),o=gr[e.key==='ArrowUp'?i-1:i+1];if(!o)return;moveNote(id,o.id,e.key==='ArrowDown');const h=rp.querySelector(`[data-n="${CSS.escape(id)}"] [data-ngrip]`);if(h)h.focus()});
 rp.addEventListener('dragover',e=>{const n=e.target.closest&&e.target.closest('.nt');if(!n||!S.dragN)return;e.preventDefault();rp.querySelectorAll('.nt.over').forEach(x=>x.classList.remove('over'));if(n.dataset.n!==S.dragN)n.classList.add('over')});
 rp.addEventListener('drop',e=>{const n=e.target.closest&&e.target.closest('.nt');if(!n||!S.dragN)return;e.preventDefault();const a=P().dnotes,i=a.findIndex(x=>x.id===S.dragN),j=a.findIndex(x=>x.id===n.dataset.n);moveNote(S.dragN,n.dataset.n,i<j);S.dragN=null});
 rp.addEventListener('dragend',()=>{S.dragN=null;rp.querySelectorAll('.nt').forEach(x=>x.classList.remove('dragging','over'))});
