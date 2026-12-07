@@ -70,6 +70,44 @@ main{flex:1;min-height:0;position:relative}
 .req-h h1{font-size:13px;margin:0}
 .share-row{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:12px}.share-row p{margin:0}.share-row .small{margin-top:4px;color:var(--mute)}.share-row .btn:disabled{opacity:.45;cursor:default}
 .req-wrap.one{grid-template-columns:minmax(0,760px)}
+.req-wrap.talk{grid-template-columns:minmax(0,720px) 360px}
+.req-main{min-width:0}
+.pers{display:grid;gap:12px}
+.pers-empty{margin:0;color:var(--mute);font-size:12px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--card)}
+.pcard-h{display:flex;align-items:center;gap:10px}
+.pcard-h input{flex:1}
+.av{width:20px;height:20px;border-radius:50%;background:#d9d9d9;color:#111;display:inline-grid;place-items:center;font-size:9px;flex:none;letter-spacing:.02em;font-style:normal}
+.pcard-h .av{width:34px;height:34px;font-size:11px}
+.pcard-a{display:flex;gap:8px;justify-content:flex-end}
+.pers-add{justify-self:start}
+#ptalk{position:sticky;top:24px;align-self:start;height:calc(100vh - 120px);min-height:440px;display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden}
+.pt-h{padding:16px 16px 10px;display:grid;gap:10px}
+.pt-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pt-top h3{font-size:13px;font-weight:400;margin:0}
+.pt-top button{background:none;border:0;color:var(--mute);font-size:11px;cursor:pointer;text-decoration:underline;padding:0}
+.pt-h>p{margin:0;font-size:11px;color:var(--mute)}
+.pt-with{display:flex;flex-wrap:wrap;gap:4px}
+.pt-with button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px 2px 2px;font-size:11px;display:inline-flex;align-items:center;gap:6px;min-height:26px;cursor:pointer;color:var(--ink);max-width:100%}
+.pt-with button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-with button.all{padding-left:10px}
+.pt-with button.on{background:var(--band);color:#fff;border-color:var(--band)}
+.ptm{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:8px;padding:2px}
+.ptm button{border:0;background:none;border-radius:6px;min-height:26px;font-size:11px;color:var(--mute);cursor:pointer}
+.ptm button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+#pt-msgs{flex:1;min-height:0;overflow:auto;padding:4px 16px 12px;display:flex;flex-direction:column;gap:10px}
+#ptalk .msg.a{background:var(--card)}
+#ptalk .intro{background:var(--card)}
+.msg .who{display:block;font-size:10px;color:var(--mute);margin-bottom:3px}
+.msg-act{margin-top:6px}
+.msg-act button{background:none;border:0;padding:0;font-size:11px;color:var(--mute);text-decoration:underline;cursor:pointer}
+.pt-sugg{display:flex;flex-wrap:wrap;gap:4px;padding:0 16px 10px}
+.pt-sugg:empty{display:none}
+.pt-sugg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:11px;min-height:26px;cursor:pointer;color:var(--ink);text-align:left}
+.pt-f{border-top:1px solid var(--line);padding:10px 12px 12px;display:grid;gap:8px}
+.pt-f textarea{background:var(--card);resize:none}
+.pt-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.pt-row>div{display:flex;gap:6px}
 .req-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sec .btn.danger{margin-top:6px}
 .req-h p{margin:8px 0 0;font-size:13px}
@@ -341,7 +379,7 @@ button.tkrow:hover{background:var(--panel)}
 body[data-view=projects] .proj,body[data-view=projects] .present{visibility:hidden}
 body[data-view=projects] .tabs{visibility:hidden}
 @media(max-width:1280px){.bname{display:none}.proj select{max-width:170px}.tabs a{padding:8px 11px}.tabs a small{display:none}}
-@media(max-width:1100px){.req-wrap{grid-template-columns:minmax(0,1fr)}#ready{position:static}.ed{grid-template-columns:240px minmax(0,1fr) 290px}}
+@media(max-width:1100px){.req-wrap,.req-wrap.talk{grid-template-columns:minmax(0,1fr)}#ready{position:static}#ptalk{position:static;height:auto;min-height:0}#pt-msgs{max-height:60vh;min-height:180px}.ed{grid-template-columns:240px minmax(0,1fr) 290px}}
 @media(max-width:900px){
  main{overflow:auto}
  .view{height:auto;min-height:100%}
@@ -373,7 +411,10 @@ body[data-view=projects] .tabs{visibility:hidden}
 </header>
 <main>
   <section id="v-profile" class="view scroll-v" hidden><div class="req-wrap"><form id="pff" novalidate></form><aside id="ready"></aside></div></section>
-  <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap one"><form id="reqf" novalidate></form></div></section>
+  <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap talk"><div class="req-main"><form id="reqf" novalidate></form></div>
+   <aside id="ptalk" aria-label="Talk it through"><div class="pt-h"><div class="pt-top"><h3>Talk it through</h3><button type="button" data-pzclear>Clear conversation</button></div><p>Share an idea or the reasoning behind it. Claude answers with your personas in mind.</p><div class="pt-with" id="pt-with" role="group" aria-label="Talk with"></div><div class="ptm" role="group" aria-label="How Claude answers"><button type="button" data-pzm="partner">Design partner</button><button type="button" data-pzm="voice">In their voice</button></div></div>
+    <div id="pt-msgs" aria-live="polite"></div><div class="pt-sugg" id="pt-sugg"></div>
+    <form class="pt-f" id="pt-f"><textarea id="pt-in" rows="3" placeholder="e.g. I want to hide the waitlist in a menu so the schedule looks cleaner" aria-label="Message"></textarea><div class="pt-row"><span class="small" id="pt-note"></span><div><button type="button" class="btn ghost sm" data-pzstop hidden>Stop</button><button class="btn acc sm" id="pt-send">Send</button></div></div></form></aside></div></section>
   <section id="v-design" class="view ed" hidden>
     <aside class="lp">
       <div class="ptabs" role="tablist"><button data-lt="layers" role="tab">Layers</button><button data-lt="tokens" role="tab">Tokens</button><button data-lt="claude" role="tab">Claude</button></div>
@@ -458,7 +499,7 @@ const KEYS=['name','summary','problem','goals','users','stories','scope','rules'
 const DEFCATS=['Accessibility','Design system','Visual UI','Engineering','Business','Product','Stakeholder','Compliance'];
 const NTYPES=['Note','UX Insight','Decision Made','Stakeholder Comment','UI Tip','Research Question','Technical Question','Annotation'];
 const ME='You';
-function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)'},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[]}}
+function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)'},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[],personas:[],ptalk:{}}}
 function sampleProject(){
  const p=blank(),now=Date.now();p.id='demo_classes';p.name='Class booking (sample)';p.sample=true;
  p.req={name:p.name,summary:'Members find a fitness class and book a spot in under a minute, or join the waitlist when it is full.',platform:'Mobile app (iOS & Android)',
@@ -504,6 +545,8 @@ function sampleProject(){
   {id:rid('c'),f:'sched',x:340,y:250,text:'Add a filter for class type (yoga, cycling, strength)?',ts:now-18e6,done:false,cat:'Business',author:'Leo, Ops',seen:false,replies:[]},
   {id:rid('c'),f:'det',x:196,y:780,text:'Button label contrast on orange is about 3:1. Check it against WCAG AA.',ts:now-5e6,done:false,cat:'Accessibility',author:ME,seen:true,replies:[]},
   {id:rid('c'),f:'conf',x:340,y:330,text:'Ops approved this cancellation copy.',ts:now-1.1e8,done:true,cat:'Compliance',author:'Leo, Ops',seen:true,replies:[]}];
+ p.personas=[{id:'ps_maya',name:'Maya Chen',about:'34, product manager. Books the same spin and yoga classes every week, usually on the train.',goals:'Lock in her regular classes in seconds\nKnow straight away whether she got a spot',pains:'Popular classes are full before she can call\nHaving to keep checking whether a waitlist spot opened',habits:'iPhone, one hand, on a crowded commute\nBooks on Sunday evening for the week ahead'},
+ {id:'ps_daniel',name:'Daniel Okafor',about:'52, new member. Joined to get fit again after a knee injury.',goals:'Find classes that suit a beginner\nUnderstand what a class involves before he books',pains:'Names like “HIIT” and “Spin 45” mean nothing to him\nWorried about turning up to a class that is too intense',habits:'Android phone with large text\nBrowses at home in the evening and takes his time'}];
  p.notes='';p.dnotes=[{id:rid('n'),f:null,type:'Decision Made',text:'Waitlist offers expire if not accepted within 30 minutes (agreed with Ops).',ts:now-7e7},
   {id:rid('n'),f:null,type:'Note',text:'Design the waitlist screens next.',ts:now-6e7},
   {id:rid('n'),f:'sched',x:200,y:280,type:'UX Insight',text:'In interviews, regulars scan by time first, then coach. Keep time as the first thing on each card.',ts:now-5e7},
@@ -591,7 +634,7 @@ function demoProjects(){const H=36e5,now=Date.now(),LINE='#e5e7eb',SURF='#f3f4f6
    ...BTN('Pay $140.00',744,A,'demo_shop_bag')]}]})]}
 
 
-const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
+const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',pt:{with:'all',mode:'partner'},pbusy:false,pctl:null,editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const D=()=>P().design;
 const F=id=>D().frames.find(f=>f.id===id);
@@ -651,7 +694,9 @@ function popHTML(c,x,y){const f=c.f&&F(c.f);return`<div class="pop" data-c="${es
 const ST={mode:'pending',db:null,uid:null,q:Promise.resolve()};
 function setSave(t){$('#save').textContent=t}
 const valid=p=>p&&typeof p.id==='string'&&p.req&&p.design&&Array.isArray(p.design.frames);
-function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
+const PSTR=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function sanPers(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').slice(0,20).map(x=>({id:String(x.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('ps'),name:PSTR(x.name,120),about:PSTR(x.about,300),goals:PSTR(x.goals,3000),pains:PSTR(x.pains,3000),habits:PSTR(x.habits,3000)}))}
+function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];p.personas=sanPers(p.personas);p.ptalk=p.ptalk&&typeof p.ptalk==='object'&&!Array.isArray(p.ptalk)?p.ptalk:{};if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
 async function initStore(){const[db,user]=await Promise.all([cap('db'),cap('user')]);let id=null;try{id=user?await user.id():null}catch(e){}
  if(db&&id){ST.db=db;ST.uid=id;const t=setTimeout(()=>setSave('Can’t reach your saved projects yet'),10000);
   try{const snap=await db.collection('data/users/'+id).get();clearTimeout(t);ST.mode='db';const docs=snap.docs.map(d=>d.data());docs.forEach(x=>{if(x&&Array.isArray(x.favs))x.favs.forEach(k=>{if(typeof k==='string')S.favs.add(k)});if(x&&Array.isArray(x.hide))x.hide.forEach(k=>{if(typeof k==='string')S.hide.add(k)})});return docs}catch(e){clearTimeout(t)}}
@@ -674,7 +719,7 @@ function saveFavs(){const a=[...S.favs].slice(-300),h=[...S.hide].slice(-100);tr
 function thumbFrames(p){const fs=p.design.frames;if(!fs.length)return[];const st=fs.find(f=>f.id===p.design.start)||fs[0];return[st,...fs.filter(f=>f!==st)].slice(0,3)}
 function galItem(p){return{id:p.id,name:String(p.name||'Untitled project').slice(0,120),updated:p.updated,screens:p.design.frames.length,summary:String(p.req.summary||'').slice(0,240),thumb:thumbFrames(p).map(f=>({w:f.w,h:f.h,fill:f.fill,layers:f.layers.slice(0,80)}))}}
 async function syncGallery(ids){if(ST.mode!=='db')return;const c=ST.db.collection('gallery/'+ST.uid+'/p');
- for(const id of ids||[]){const p=S.projects.find(x=>x.id===id);try{if(p&&p.shared&&!p.sample){const b=cleanP(p);delete b.chat;b.owner=ST.uid;await c.doc(id).set(b)}else await c.doc(id).delete()}catch(e){}}
+ for(const id of ids||[]){const p=S.projects.find(x=>x.id===id);try{if(p&&p.shared&&!p.sample){const b=cleanP(p);delete b.chat;delete b.ptalk;b.owner=ST.uid;await c.doc(id).set(b)}else await c.doc(id).delete()}catch(e){}}
  const items=S.projects.filter(p=>p.shared&&!p.sample&&!p.ext).sort((a,b)=>b.updated-a.updated).slice(0,40).map(galItem);let js=JSON.stringify(items);
  while(js.length>200000&&items.some(i=>i.thumb.length)){const i=items.slice().reverse().find(i=>i.thumb.length);i.thumb=[];js=JSON.stringify(items)}
  try{await ST.db.doc('gallery/'+ST.uid).set({owner:ST.uid,items,updated:Date.now()})}catch(e){}}
@@ -687,7 +732,7 @@ async function loadOthers(force){if(ST.mode!=='db'){S.others=ST.mode==='pending'
   const u=await cap('user');if(u&&u.profiles&&out.length){try{const ps=await u.profiles([...new Set(out.map(o=>o.uid))]);Object.keys(ps||{}).forEach(k=>{S.names[k]=ps[k]&&ps[k].name||''})}catch(e){}}
  }catch(e){clearTimeout(t);if(S.others==='loading')S.others='error'}renderProjects()}
 async function fetchShared(o){if(ST.mode!=='db')return null;try{const snap=await ST.db.collection('gallery/'+o.uid+'/p').doc(o.id).get();const x=snap&&(typeof snap.data==='function'?snap.data():snap);if(!x||!x.design||!Array.isArray(x.design.frames))return null;
- const frames=x.design.frames.slice(0,60).map(r=>{const f=sanFrame(r);if(f){f.x=num(r.x);f.y=num(r.y)}return f}).filter(Boolean),p=normalize({id:rid('p'),name:String(x.name||o.name).slice(0,120),updated:+x.updated||Date.now(),req:x.req&&typeof x.req==='object'?x.req:{},design:{frames,start:frames.some(f=>f.id===x.design.start)?x.design.start:frames[0]&&frames[0].id},chat:[],comments:[],cats:x.cats,dnotes:Array.isArray(x.dnotes)?x.dnotes.slice(0,200).filter(n=>n&&typeof n.text==='string').map(n=>({id:rid('n'),f:frames.some(f=>f.id===n.f)?n.f:null,type:NTYPES.includes(n.type)?n.type:'Note',text:n.text.slice(0,4000),ts:+n.ts||Date.now()})):[]});
+ const frames=x.design.frames.slice(0,60).map(r=>{const f=sanFrame(r);if(f){f.x=num(r.x);f.y=num(r.y)}return f}).filter(Boolean),p=normalize({id:rid('p'),name:String(x.name||o.name).slice(0,120),updated:+x.updated||Date.now(),req:x.req&&typeof x.req==='object'?x.req:{},design:{frames,start:frames.some(f=>f.id===x.design.start)?x.design.start:frames[0]&&frames[0].id},chat:[],comments:[],cats:x.cats,personas:x.personas,dnotes:Array.isArray(x.dnotes)?x.dnotes.slice(0,200).filter(n=>n&&typeof n.text==='string').map(n=>({id:rid('n'),f:frames.some(f=>f.id===n.f)?n.f:null,type:NTYPES.includes(n.type)?n.type:'Note',text:n.text.slice(0,4000),ts:+n.ts||Date.now()})):[]});
  Object.keys(p.req).forEach(k=>{p.req[k]=String(p.req[k]??'').slice(0,4000)});if(x.tokens&&typeof x.tokens==='object')p.tokens=clone(x.tokens);return p}catch(e){return null}}
 function thumbHTML(fs){if(!fs||!fs.length)return'<span class="pj-none">No screens yet</span>';const W=200,H=136,g=8,tw=fs.reduce((a,f)=>a+f.w,0),s=Math.min(H/Math.max(...fs.map(f=>f.h)),(W-g*(fs.length-1))/tw);return fs.map(f=>frameStatic(f,s)).join('')}
 function pjList(){const mine=S.pj.tab==='mine',q=S.pj.q.trim().toLowerCase();
@@ -1035,10 +1080,13 @@ Layer: {"id","type","name","x","y","w","h", ...type fields, "link"?}. x and y ar
 Design with care: an 8px grid; 16 to 24px side margins on mobile; a clear type scale such as 13/15/17/22/30; one primary colour reserved for primary actions; real, specific copy that fits the product, never lorem ipsum; tap targets at least 44px; a status bar at the top of mobile frames; strong contrast. Keep every frame in one visual system: the same colours, type and component styles. Buttons are a rect plus a centred text layer. Under 60 layers per frame. Create at most 5 frames per reply; if more are needed, make the most important ones and say what comes next. Respect the business rules and scope.
 
 DESIGN TOKENS, when given, are the designer's design system and win over your own taste: use only their colours, text styles and corner radii, and use the spacing tokens for gaps and margins. On every layer that uses a token, name it in "tok" with the exact token name ("fill" and "stroke" for colour tokens on shapes, "color" for a text colour, "text" for a text style, "r" for a radius), and still give the raw values. Tokens keep the design linked to the system. When the designer names a frame or layer, or quotes a comment, change only what that needs and keep the rest.`;
+const pname=x=>x.name.trim()||'Unnamed persona';
+const pini=x=>(x.name.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase();
+function persCtx(p){return p.personas.map(x=>`- ${pname(x)}${x.about.trim()?': '+x.about.trim():''}\n  Goals: ${lines(x.goals).join('; ')||'not written'}\n  Frustrations: ${lines(x.pains).join('; ')||'not written'}\n  Habits and context: ${lines(x.habits).join('; ')||'not written'}`).join('\n')||'(none written yet)'}
 function context(p){const req={};Object.keys(FL).forEach(k=>{if(String(p.req[k]||'').trim())req[FL[k].label]=p.req[k]});
  const d=p.design,des={start:d.start,frames:d.frames.map(f=>({id:f.id,name:f.name,w:f.w,h:f.h,fill:f.fill,layers:f.layers}))};
  const s=selObj(),cm=p.comments.filter(c=>!c.done&&!c.draft).map(c=>{const f=c.f&&F(c.f);return`- [${c.cat?c.cat+' · ':''}${f?`frame "${f.name}" (${f.id})${tgtCtx(c)}`:'project'}] ${c.text}${c.replies.length?' | replies: '+c.replies.map(r=>r.text).join(' / '):''}`}).join('\n');
- return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
+ return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nPERSONAS:\n${persCtx(p)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
 function sanSpec(r){if(!r||typeof r!=='object')return null;const A=v=>Array.isArray(v)?v.map(String).filter(Boolean).slice(0,12).map(x=>x.slice(0,300)):[];return{purpose:String(r.purpose||'').slice(0,500),states:A(r.states),edge:A(r.edge),ac:A(r.ac)}}
 function sanLayer(r,seen){if(!r||typeof r!=='object')return null;let id=String(r.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('l_');while(seen.has(id))id+='_'+rid();seen.add(id);
  const type=LTYPES.includes(r.type)?r.type:'rect',l={id,type,name:String(r.name||TNAME[type]).slice(0,60),x:num(r.x),y:num(r.y),w:clamp(num(r.w)||1,1,6000),h:clamp(num(r.h)||1,1,6000)};
@@ -1086,6 +1134,56 @@ function renderChat(){if(S.lt!=='claude'||S.view!=='design')return;const p=P(),b
  $('#sugg').innerHTML=S.busy||S.noClaude?'':suggs().map(([l,t])=>`<button type="button" data-sugg="${esc(t)}">${esc(l)}</button>`).join('');
  $('#send').disabled=S.busy||S.noClaude;$('#stop').hidden=!S.busy;$('#ci').disabled=S.noClaude;$('#cf-note').textContent=S.noClaude?'Claude chat is off in this view':''}
 
+const PT_RULES={partner:`You are a sharp, kind senior UX researcher and design partner talking with a product designer about their ideas and the reasoning behind them. Ground every answer in the personas and requirements below.
+When the designer shares an idea or a rationale: say which persona it serves and which it may fail, naming the specific goal, frustration or habit it touches; point out the assumptions it rests on and how to test them cheaply; suggest one concrete change or question to explore. Disagree when the reasoning does not hold up. Never invent research findings: mark guesses as assumptions. If there are no personas, say what is missing and reason from the requirements.`,
+voice:`You are role-playing the persona named below so a product designer can hear their reaction. Answer in the first person as that person, true to their goals, frustrations, habits and context. React honestly, including confusion, doubt or indifference, and describe what you would actually do. You only know what that person would know: no design jargon, and say so when a question is outside your experience. If the designer is talking to all personas, give each persona a short reaction, each starting with their name and a colon.`};
+function ptCtx(p,k){const req={};Object.keys(FL).forEach(f=>{if(String(p.req[f]||'').trim())req[FL[f].label]=p.req[f]});
+ const scr=p.design.frames.map(f=>`- ${f.name}: ${f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(l=>String(l.text).replace(/\s+/g,' ')).join(' | ')}`).join('\n').slice(0,6000);
+ const dec=p.dnotes.slice(-25).map(n=>`- ${n.type}: ${n.text}`).join('\n').slice(0,3000),x=p.personas.find(z=>z.id===k);
+ return`TALKING WITH: ${x?pname(x):'all personas'}\n\nPERSONAS:\n${persCtx(p)}\n\nREQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nSCREENS SO FAR (name: text on screen, top to bottom):\n${scr||'(none yet)'}\n\nDESIGNER NOTES AND DECISIONS:\n${dec||'(none)'}`}
+function ptThread(p){const k=S.pt.with;return p.ptalk[k]||[]}
+function ptLabel(p,m){if(m.mode!=='voice')return'Claude';const x=p.personas.find(z=>z.id===m.with);return x?pname(x):'Personas'}
+function renderTalk(){const p=P();if(S.pt.with!=='all'&&!p.personas.some(x=>x.id===S.pt.with))S.pt.with='all';
+ const k=S.pt.with,x=p.personas.find(z=>z.id===k),th=ptThread(p),nm=x?pname(x):'your personas';
+ $('#pt-with').innerHTML=`<button type="button" class="all${k==='all'?' on':''}" data-pzw="all" aria-pressed="${k==='all'}">All personas</button>`+p.personas.map(z=>`<button type="button" class="${z.id===k?'on':''}" data-pzw="${esc(z.id)}" aria-pressed="${z.id===k}"><i class="av" aria-hidden="true">${esc(pini(z))}</i><span>${esc(pname(z))}</span></button>`).join('');
+ $$('[data-pzm]').forEach(b=>{b.classList.toggle('on',b.dataset.pzm===S.pt.mode);b.setAttribute('aria-pressed',b.dataset.pzm===S.pt.mode)});
+ const intro=!p.personas.length?'<div class="intro"><h4>Add a persona first</h4><p>Add the people you are designing for under Personas. You can still talk your ideas through against the requirements here.</p></div>'
+  :S.pt.mode==='voice'?`<div class="intro"><h4>Hear it from ${esc(nm)}</h4><p>Claude answers in the first person, as ${x?'this persona':'each persona'}. Describe your idea or ask how they would react.</p></div>`
+  :`<div class="intro"><h4>Test your thinking</h4><p>Tell Claude your idea and why you think it works. It checks your reasoning against ${esc(nm)}, names the assumptions and suggests what to try.</p></div>`;
+ const box=$('#pt-msgs');box.innerHTML=(th.length?'':intro)+th.map(m=>m.role==='user'?`<div class="msg u"><p>${esc(m.content)}</p></div>`:`<div class="msg a${m.err?' err':''}"><span class="who">${esc(ptLabel(p,m))}</span><p>${esc(m.content)}</p>${m.err?'':`<div class="msg-act"><button type="button" data-pzsave="${esc(m.id)}">Save as note</button></div>`}</div>`).join('')+(S.pbusy?'<div class="msg a busy"><p id="pt-live">Thinking…</p></div>':'');box.scrollTop=box.scrollHeight;
+ const sg=S.pt.mode==='voice'?[['How do you handle this today?','Tell me how you deal with this today, step by step. What annoys you most?'],['What would make you switch?','What would make you stop doing it the old way and use this instead?'],p.design.frames.length?['React to the screens','Here is what I have designed so far. Be honest: what would you do on the first screen, and what would confuse you?']:null]
+  :[['Challenge my riskiest assumption','Looking at my requirements and personas, what is the riskiest assumption I am making, and how could I test it cheaply?'],p.design.frames.length?['Where would they get stuck?',`Walk through the current screens as ${x?pname(x):'each persona'}. Where would they get stuck or frustrated, and why?`]:null,p.personas.length>1&&!x?['Who am I underserving?','Compare my personas with the requirements and screens. Which persona is least served right now, and what would change that?']:null];
+ $('#pt-sugg').innerHTML=th.length||S.pbusy||S.noClaude?'':sg.filter(Boolean).map(([l,t])=>`<button type="button" data-pzsg="${esc(t)}">${esc(l)}</button>`).join('');
+ $('#pt-send').disabled=S.pbusy||S.noClaude;$('[data-pzstop]').hidden=!S.pbusy;$('#pt-in').disabled=S.noClaude;$('[data-pzclear]').hidden=!th.length||S.pbusy;
+ $('#pt-in').placeholder=S.pt.mode==='voice'?`Ask ${x?pname(x):'your personas'} something…`:'e.g. I want to hide the waitlist in a menu so the schedule looks cleaner';
+ $('#pt-note').textContent=S.noClaude?'Claude chat is off in this view':''}
+async function ptSend(text){text=String(text||'').trim();if(!text||S.pbusy)return;const p=P(),k=S.pt.with,mode=S.pt.mode,sample=await cap('sample');
+ const th=p.ptalk[k]=p.ptalk[k]||[];
+ if(!sample){S.noClaude=true;th.push({id:rid('m'),role:'assistant',content:'Claude can’t be reached from this view. Open the page inside Claude to talk it through.',err:true,ts:Date.now(),mode,with:k});renderTalk();return}
+ th.push({id:rid('m'),role:'user',content:text.slice(0,4000),ts:Date.now(),mode,with:k});if(th.length>80)th.splice(0,th.length-80);markDirty();S.pbusy=true;renderTalk();
+ const turns=[];th.slice(-14).filter(m=>!m.err).forEach(m=>{const l=turns[turns.length-1];if(l&&l.role===m.role)l.content+='\n\n'+m.content;else turns.push({role:m.role,content:m.content})});
+ while(turns.length&&turns[0].role!=='user')turns.shift();
+ const x=p.personas.find(z=>z.id===k),how=mode==='voice'?PT_RULES.voice+(x?`\nYou are ${pname(x)}.`:''):PT_RULES.partner;
+ turns[0].content=`${how}\n\nWrite plain text: short paragraphs, and "- " bullets only when they help. No headings, bold or tables. Keep it under 180 words unless the designer asks for more.\n\n${ptCtx(p,k)}\n\nTHE DESIGNER SAYS:\n${turns[0].content}`;
+ const ctl=S.pctl=new AbortController();
+ try{const r=await sample(turns,{signal:ctl.signal,cache:false,onText:({text})=>{const e=$('#pt-live');if(e){e.textContent=text;const b=$('#pt-msgs');b.scrollTop=b.scrollHeight}}});
+  th.push({id:rid('m'),role:'assistant',content:String(r&&r.text||'').trim().slice(0,6000)||'(No answer came back. Try again.)',ts:Date.now(),mode,with:k})}
+ catch(e){const code=e&&e.code;if(OFF.has(code))S.noClaude=true;const part=e&&typeof e.text==='string'&&e.text.trim();th.push(code==='cancelled'&&part?{id:rid('m'),role:'assistant',content:part.slice(0,6000),ts:Date.now(),mode,with:k}:{id:rid('m'),role:'assistant',content:code==='cancelled'?'Stopped.':ERR[code]||'Something went wrong reaching Claude. Try again.',err:true,ts:Date.now(),mode,with:k})}
+ finally{S.pbusy=false;S.pctl=null;markDirty();if(S.view==='requirements'&&P()===p)renderTalk()}}
+$('#reqf').addEventListener('input',e=>{const f=e.target.dataset.pf;if(!f)return;const c=e.target.closest('[data-pid]'),x=c&&P().personas.find(z=>z.id===c.dataset.pid);if(!x)return;x[f]=e.target.value.slice(0,f==='name'?120:f==='about'?300:3000);markDirty();if(f==='name'){c.querySelector('.av').textContent=pini(x);renderTalk()}});
+$('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P(),c=t.closest('[data-pid]'),x=c&&p.personas.find(z=>z.id===c.dataset.pid);
+ if('pzadd' in d){const n={id:rid('ps'),name:'',about:'',goals:'',pains:'',habits:''};p.personas.push(n);markDirty();renderReq();const i=$(`[data-pid="${n.id}"] [data-pf=name]`);if(i)i.focus();return}
+ if('pzrm' in d&&x){confirmDlg(`Remove ${pname(x)}? Your conversation with them is removed too.`,()=>{p.personas=p.personas.filter(z=>z!==x);delete p.ptalk[x.id];markDirty();renderReq()},'Remove');return}
+ if('pztalk' in d&&x){S.pt.with=x.id;renderTalk();const a=$('#ptalk');if(a.getBoundingClientRect().top>innerHeight)a.scrollIntoView({behavior:'smooth'});$('#pt-in').focus({preventScroll:true})}});
+$('#ptalk').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P();
+ if(d.pzw){S.pt.with=d.pzw;renderTalk();return}
+ if(d.pzm){S.pt.mode=d.pzm;renderTalk();return}
+ if(d.pzsg){ptSend(d.pzsg);return}
+ if('pzstop' in d){if(S.pctl)S.pctl.abort();return}
+ if('pzclear' in d){confirmDlg('Clear this conversation?',()=>{delete p.ptalk[S.pt.with];markDirty();renderTalk()},'Clear');return}
+ if(d.pzsave){const m=ptThread(p).find(z=>z.id===d.pzsave);if(!m)return;p.dnotes.push({id:rid('n'),f:null,type:'UX Insight',text:(ptLabel(p,m)==='Claude'?'':ptLabel(p,m)+': ')+m.content.slice(0,3900),ts:Date.now()});markDirty();t.textContent='Saved to notes';t.disabled=true}});
+$('#pt-f').addEventListener('submit',e=>{e.preventDefault();const i=$('#pt-in'),v=i.value;if(!v.trim())return;i.value='';ptSend(v)});
+$('#pt-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#pt-f').requestSubmit()}});
 const PL={at:null,hist:[],hot:false};
 function closePlayer(){$('#player').hidden=true;if(PL.prev){S.projects=S.projects.filter(x=>!x.ext);S.cur=PL.prev;PL.prev=null;renderProj();show()}}
 function present(fid){const d=D(),f=F(fid)||F(d.start)||d.frames[0];if(!f){toast('Add a frame first');return}PL.at=f.id;PL.hist=[];renderPlayer()}
@@ -1131,11 +1229,13 @@ function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter
  ${systemHTML(p,fs)}<section><h3>Colours and type in the screens</h3><h5>Colours, most used first${tkN(p.tokens)?'. Values that aren’t a token are marked.':''}</h5><div class="sw">${tk.colors.map(([c,n])=>{const k=p.tokens&&p.tokens.colors.find(x=>x.value.toLowerCase()===c);return`<span><i style="background:${c}"></i>${esc(k?k.name:c)} · ${n}${tkN(p.tokens)&&!k?' · not a token':''}</span>`}).join('')}</div>
  <div class="scroll"><table><thead><tr><th>Text style (family size/line-height weight)</th><th class="num">Uses</th></tr></thead><tbody>${tk.type.map(([t,n])=>`<tr><td>${esc(t)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div></section>
  <section><h3>Screens</h3>${fs.map(frameSpec).join('')}</section>`:'<div class="empty-c"><h3>Nothing to hand off yet</h3><p class="mute">Once you have screens, this page becomes the spec for developers: every screen with its interactions, states, edge cases, acceptance criteria, colours, type and copy.</p><a class="btn acc" href="#design">Go to the design</a></div>'}
+ ${p.personas.length?`<section><h3>Personas</h3><dl class="req">${p.personas.map(x=>`<dt>${esc(pname(x))}</dt><dd>${esc([x.about.trim(),lines(x.goals).length?'Goals: '+lines(x.goals).join('; '):'',lines(x.pains).length?'Frustrations: '+lines(x.pains).join('; '):'',lines(x.habits).length?'Habits and context: '+lines(x.habits).join('; '):''].filter(Boolean).join('\n'))}</dd>`).join('')}</dl></section>`:''}
  <section><h3>Requirements</h3><dl class="req">${Object.keys(FL).filter(k=>k!=='questions'&&String(r[k]||'').trim()).map(k=>`<dt>${esc(FL[k].label)}</dt><dd>${esc(r[k])}</dd>`).join('')||'<dd class="mute">No requirements written yet.</dd>'}</dl></section>
  <section><h3>Open questions and notes</h3>${qs.length?`<ul>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}${open.length?`<ul>${open.map(c=>`<li><b>${esc(c.f&&F(c.f)?F(c.f).name:'Project')}${c.cat?' · '+esc(c.cat):''}:</b> ${esc(c.text)}</li>`).join('')}</ul>`:''}${p.dnotes.some(n=>!n.f)?`<h5>Project notes</h5><ul>${p.dnotes.filter(n=>!n.f).map(n=>`<li><span class="cat">${esc(n.type)}</span> ${esc(n.text)} <span class="small">(${esc(tgtLabel(n))})</span></li>`).join('')}</ul>`:''}${!qs.length&&!open.length&&!p.dnotes.some(n=>!n.f)?'<p class="mute">Nothing open.</p>':''}</section>`}
 function markdown(){const p=P(),r=p.req,fs=ordered(),L=[],bl=a=>(a||[]).length?a.map(x=>'- '+x).join('\n'):'- Not written yet',tk=tokens(fs);
  L.push('# '+p.name,'',r.summary||'','','**Platform:** '+(r.platform||'Not set'),'','## Requirements','');
  Object.keys(FL).filter(k=>!['name','summary','platform'].includes(k)&&String(r[k]||'').trim()).forEach(k=>L.push('### '+FL[k].label,'',lines(r[k]).map(x=>'- '+x).join('\n'),''));
+ if(p.personas.length){L.push('## Personas','');p.personas.forEach(x=>L.push('### '+pname(x),'',x.about.trim(),'','**Goals**',bl(lines(x.goals)),'','**Frustrations**',bl(lines(x.pains)),'','**Habits and context**',bl(lines(x.habits)),''))}
  if(tkN(p.tokens))L.push('## Design system','','Source: '+(p.tokens.source||'import'),'','```css',rootCss(p.tokens),'```','');
  L.push('## Colours and type in the screens','','**Colours:** '+tk.colors.map(([c])=>c).join(', '),'','**Text styles:**',tk.type.map(([t])=>'- '+t).join('\n'),'','## Screens','');
  fs.forEach(f=>{const sp=f.spec||{};L.push('### '+f.name+` (${num(f.w)}×${num(f.h)})`,'',sp.purpose||'','','**Interactions**',f.layers.filter(l=>l.link&&F(l.link)).map(l=>`- Tap ${l.name} → ${F(l.link).name}`).join('\n')||'- None','','**States**',bl(sp.states),'','**Edge cases**',bl(sp.edge),'','**Acceptance criteria**',(sp.ac||[]).map(x=>'- [ ] '+x).join('\n')||'- Not written yet','','**Copy**',f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(t=>'- '+String(t.text).replace(/\n/g,' ')).join('\n')||'- None','')});
@@ -1149,9 +1249,15 @@ function fieldHtml(fl,v){const id='r-'+fl.id,h=fl.hint?` <small>${fl.hint}</smal
 const secHTML=(s,p)=>`<fieldset><legend>${s.sec}</legend><div class="grid${s.two?' two':''}">${s.fields.map(f=>fieldHtml(f,p.req[f.id])).join('')}</div></fieldset>`;
 function renderProfile(){const p=P();S.pfFor=p.id;
  $('#pff').innerHTML=`<div class="req-h"><div class="req-top"><h1>Project settings</h1><button type="button" class="btn ghost sm danger" data-delp>Delete project</button></div><p class="mute">The basics of this project. Claude reads these, with your requirements, every time it designs or changes a screen.</p>${p.sample?'<p class="sample-note">This is a sample project so you can try every part. Use New project to start your own.</p>':''}</div>`+secHTML(REQ[0],p)+`<fieldset><legend>Sharing</legend><div class="share-row"><div><p>${p.shared?'Shared with other designers':'Only you can see this project'}</p><p class="small">${p.sample?'This is a sample. Edit it first to make it your own, then you can share it.':ST.mode!=='db'?'Sign in to Claude to share projects with other designers.':'Shared projects show under “Other designers” on the Projects page. Others can play the prototype or make their own copy; they can’t change yours.'}</p></div><button type="button" class="btn ghost sm" data-pshare aria-pressed="${!!p.shared}" ${p.sample||ST.mode!=='db'?'disabled':''}>${p.shared?'Stop sharing':'Share with designers'}</button></div></fieldset>`;renderReady()}
+function pcardHTML(x){const v=k=>esc(x[k]||'');return`<div class="pcard" data-pid="${esc(x.id)}"><div class="pcard-h"><span class="av" aria-hidden="true">${esc(pini(x))}</span><input data-pf="name" value="${v('name')}" placeholder="Name, e.g. Maya" aria-label="Persona name" autocomplete="off"></div>
+ <label class="fld">Who they are<input data-pf="about" value="${v('about')}" placeholder="Age, role and situation" autocomplete="off"></label>
+ <div class="grid two"><label class="fld"><span>Goals <small>One per line</small></span><textarea data-pf="goals" rows="3">${v('goals')}</textarea></label><label class="fld"><span>Frustrations <small>One per line</small></span><textarea data-pf="pains" rows="3">${v('pains')}</textarea></label></div>
+ <label class="fld"><span>Habits and context <small>Devices, when and where they use it</small></span><textarea data-pf="habits" rows="2">${v('habits')}</textarea></label>
+ <div class="pcard-a"><button type="button" class="btn ghost sm danger" data-pzrm>Remove</button><button type="button" class="btn ghost sm" data-pztalk>Talk it through</button></div></div>`}
+const persHTML=p=>`<fieldset id="pers"><legend>Personas</legend><div class="pers"><p class="small" style="margin:0">The people you are designing for. Claude uses them when it designs, and you can talk your ideas through with them on the right.</p>${p.personas.map(pcardHTML).join('')||'<p class="pers-empty">No personas yet.</p>'}<button type="button" class="btn ghost sm pers-add" data-pzadd>Add persona</button></div></fieldset>`;
 function renderReq(){const p=P();S.reqFor=p.id;
  $('#reqf').innerHTML=`<div class="req-h"><h1>Requirements</h1><p class="mute">Describe the problem, the people and the rules. Claude reads this every time it designs or changes a screen.</p></div>`+
- REQ.slice(1).map(s=>`<fieldset><legend>${s.sec}</legend><div class="grid${s.two?' two':''}">${s.fields.map(f=>fieldHtml(f,p.req[f.id])).join('')}</div></fieldset>`).join('');renderReady()}
+ REQ.slice(1).map(s=>secHTML(s,p)+(s.sec==='People'?persHTML(p):'')).join('');renderReady();renderTalk()}
 function renderReady(){const p=P(),miss=KEYS.filter(k=>!String(p.req[k]||'').trim()),v=pct(p),has=p.design.frames.length;
  $('#ready').innerHTML=`<div class="rd"><h3>Ready to design</h3><div class="meter"><i style="width:${v}%"></i></div><p><b>${v}%</b> of the key fields are filled.</p>
  ${miss.length?`<p class="small">Still empty:</p><ul class="miss">${miss.map(k=>`<li><button type="button" data-focus="${k}">${esc(FL[k].label)}</button></li>`).join('')}</ul>`:'<p class="small">Everything Claude needs is here.</p>'}
