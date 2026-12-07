@@ -274,7 +274,17 @@ button.tkrow:hover{background:var(--panel)}
 .tkrow i{width:18px;height:18px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
 .tkrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tkrow code{font:11px ui-monospace,Menlo,monospace;color:var(--mute);white-space:nowrap}
-.rp .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rp .ptabs{display:grid;gap:6px;padding:10px 10px 8px}
+.rseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--panel);border-radius:8px;padding:2px}
+.rseg button{border:0;border-radius:6px;min-height:28px;padding:4px 6px;color:var(--mute)}
+.rseg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(0 0 0/.06)}
+.rseg button:not(.on):hover{color:var(--ink)}
+.rseg2{display:flex;gap:2px}
+.rseg2 button{flex:none;border:0;border-radius:6px;min-height:26px;padding:3px 8px;color:var(--mute)}
+.rseg2 button.on{color:var(--ink);background:var(--panel)}
+.rseg2 button:not(.on):hover{color:var(--ink)}
+.rseg2 small{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font-size:10px;margin-left:5px}
+.rseg2 small:empty{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer;min-height:24px}
 .chips button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
@@ -401,7 +411,7 @@ body[data-view=projects] .tabs{visibility:hidden}
       </div>
     </div>
     <aside class="rp">
-      <div class="ptabs" role="tablist"><button data-rt="design" role="tab">Design</button><button data-rt="prototype" role="tab">Prototype</button><button data-rt="inspect" role="tab">Inspect</button><button data-rt="comments" role="tab">Comments<small id="ccount"></small></button><button data-rt="notes" role="tab">Notes</button><button data-rt="check" role="tab">Check</button></div>
+      <div class="ptabs" role="tablist"><div class="rseg"><button data-rt="design" role="tab">Design</button><button data-rt="prototype" role="tab">Prototype</button><button data-rt="inspect" role="tab">Inspect</button></div><div class="rseg2"><button data-rt="comments" role="tab">Comments<small id="ccount"></small></button><button data-rt="notes" role="tab">Notes</button><button data-rt="check" role="tab">Check</button></div></div>
       <div class="pane" id="p-right"></div>
     </aside>
   </section>
@@ -806,7 +816,7 @@ function dropDrafts(){const p=P(),n=p.comments.length;p.comments=p.comments.filt
 function focusComment(id){const c=P().comments.find(x=>x.id===id);if(!c)return;if(!c.seen){c.seen=true;markDirty();renderPanelTabs()}const w=cpos(c);if(!w){S.cthread=S.cthread===id?null:id;renderComments();return}S.openC=id;renderComments();if(w){S.px=vp.clientWidth/2-w[0]*S.z-120;S.py=vp.clientHeight/2-w[1]*S.z}applyView()}
 
 function renderPanelTabs(){$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===S.lt));$$('[data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===S.rt));
- ['layers','tokens','claude'].forEach(k=>$('#p-'+k).hidden=k!==S.lt);const o=P().comments.filter(c=>!c.done&&!c.draft).length;$('#ccount').textContent=o?' '+o:''}
+ ['layers','tokens','claude'].forEach(k=>$('#p-'+k).hidden=k!==S.lt);const o=P().comments.filter(c=>!c.done&&!c.draft).length;$('#ccount').textContent=o?String(o):''}
 function renderPanels(){if(S.view!=='design')return;renderPanelTabs();if(S.lt==='layers')renderLayers();else if(S.lt==='tokens')renderTokens();else renderChat();renderRight()}
 function renderLayers(){const d=D(),s=S.sel;
  $('#p-layers').innerHTML=`<div class="ltree">${d.frames.slice().reverse().map(f=>{const open=!S.collapsed.has(f.id);return`<button type="button" class="lyr fr-row${s&&s.f===f.id&&!s.l?' on':''}" data-sf="${esc(f.id)}"><span style="flex:none;width:14px;color:var(--mute)" data-cl="${esc(f.id)}" aria-label="${open?'Collapse':'Expand'}">${open?'▾':'▸'}</span>${IC.frame}<span>${esc(f.name)}</span>${d.start===f.id?'<em>Start</em>':''}</button>`+
