@@ -45,17 +45,23 @@ textarea{resize:vertical;line-height:1.45}
 input:focus,select:focus,textarea:focus{border-color:var(--sel);outline:none}
 .fld{display:grid;gap:6px;font-weight:400;font-size:12px}
 .fld small{font-weight:400;color:var(--mute);font-size:11px}
-.top{background:var(--band);color:#fff;font-size:12px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:8px 18px;padding:6px max(2vw,14px)}
+.top{background:var(--band);color:#fff;font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;min-height:48px;padding:7px max(2vw,14px)}
+.lead{display:flex;align-items:center;gap:12px;min-width:0}
+.trail{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.vsep{width:1px;height:18px;background:#333;flex:none}
 .brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;font:400 13px var(--fd);white-space:nowrap}
-.proj{display:flex;gap:8px;align-items:center}
-.proj select{font-size:12px;padding:4px 8px!important;background:#222222;border-color:#3a3a3a;color:#fff;max-width:230px;padding:6px 10px}
-.proj .btn{background:transparent;border-color:#444444;color:#fff;min-height:26px;font-size:12px;padding:0 8px}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;color:#bdbdbd;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:999px;font-weight:400;white-space:nowrap}
+.proj{display:flex;gap:6px;align-items:center;min-width:0}
+.proj select{font-size:12px;padding:5px 26px 5px 8px!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23bdbdbd' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;-webkit-appearance:none;appearance:none;border:1.5px solid transparent;color:#fff;width:auto;min-width:0;max-width:240px;text-overflow:ellipsis;cursor:pointer}
+.proj select:hover{background-color:#222}
+.proj select option{color:#111;background:#fff}
+.proj .newp{flex:none;width:28px;height:28px;min-height:0;padding:0;justify-content:center;border-radius:7px;background:transparent;border:1.5px solid #3a3a3a;color:#fff;font-size:16px;line-height:1}
+.proj .newp:hover{background:#222;border-color:#555}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;justify-self:center;max-width:100%}
+.tabs a{flex:none;color:#bdbdbd;text-decoration:none;font-size:12px;padding:6px 12px;border-radius:999px;font-weight:400;white-space:nowrap}
 .tabs a small{font-weight:400;opacity:.75;margin-left:4px}
 .tabs a:hover{color:#fff;background:#2a2a2a}
-.tabs a.on{background:#fff;color:var(--band)}
-.present{background:#fff;color:#111;min-height:26px;font-size:12px;padding:0 10px}
+.tabs a.on{background:#2e2e2e;color:#fff}
+.present{background:#fff;color:#111;min-height:28px;font-size:12px;padding:0 14px}
 .save{font-size:11px;color:#bdbdbd;white-space:nowrap}
 main{flex:1;min-height:0;position:relative}
 .view{height:100%}
@@ -335,10 +341,9 @@ body[data-view=projects] .tabs{visibility:hidden}
  .pane{overflow:visible}
  #p-claude{overflow:visible}
  #msgs{max-height:50vh}
- .top{grid-template-columns:minmax(0,1fr) auto auto}
- .tabs{grid-column:1/-1;order:3}
- .proj{grid-column:1/-1;order:2}
- .proj select{flex:1;max-width:none}
+ .top{grid-template-columns:minmax(0,1fr) auto}
+ .tabs{grid-column:1/-1;order:3;justify-self:stretch}
+ .proj select{max-width:none}
 }
 @media(max-width:700px){input,select,textarea{font-size:16px}.spec,.spec-g,.grid.two{grid-template-columns:minmax(0,1fr)}dl.req{grid-template-columns:minmax(0,1fr);gap:2px}dl.req dd{margin-bottom:10px}.req-h h1{font-size:13px}.save{display:none}.tl{width:36px;height:40px}.zoomc{top:auto;bottom:72px}.hint{max-width:calc(100% - 24px);top:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -346,16 +351,15 @@ body[data-view=projects] .tabs{visibility:hidden}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#projects" title="All projects" aria-label="Prototype Studio, all projects"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="5" width="11" height="16" rx="2.5" fill="#fff"/><rect x="14" y="5" width="11" height="16" rx="2.5" fill="none" stroke="#9a9a9a" stroke-width="2"/><path d="M8 13h9" stroke="#9a9a9a" stroke-width="2"/><circle cx="17" cy="13" r="2" fill="#fff"/></svg><span class="bname">Prototype Studio</span></a>
-  <div class="proj"><select id="proj" aria-label="Project"></select><button class="btn sm" id="newp" type="button">New project</button></div>
+  <div class="lead"><a class="brand" href="#projects" title="All projects" aria-label="Prototype Studio, all projects"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="5" width="11" height="16" rx="2.5" fill="#fff"/><rect x="14" y="5" width="11" height="16" rx="2.5" fill="none" stroke="#9a9a9a" stroke-width="2"/><path d="M8 13h9" stroke="#9a9a9a" stroke-width="2"/><circle cx="17" cy="13" r="2" fill="#fff"/></svg><span class="bname">Prototype Studio</span></a>
+  <div class="proj"><span class="vsep"></span><select id="proj" aria-label="Project"></select><button class="btn newp" id="newp" type="button" title="New project" aria-label="New project">+</button></div></div>
   <nav class="tabs" id="tabs" aria-label="Stages">
     <a href="#profile" data-v="profile">Settings<small></small></a>
     <a href="#requirements" data-v="requirements">Requirements<small></small></a>
     <a href="#design" data-v="design">Design<small></small></a>
     <a href="#handoff" data-v="handoff">Dev handoff<small></small></a>
   </nav>
-  <button class="btn sm present" type="button" data-present>Present</button>
-  <div class="save" id="save" aria-live="polite">Loading…</div>
+  <div class="trail"><div class="save" id="save" aria-live="polite">Loading…</div><button class="btn sm present" type="button" data-present>Present</button></div>
 </header>
 <main>
   <section id="v-profile" class="view scroll-v" hidden><div class="req-wrap"><form id="pff" novalidate></form><aside id="ready"></aside></div></section>
