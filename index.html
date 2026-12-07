@@ -63,6 +63,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--sel);outline:none}
 .tabs a.on{background:#2e2e2e;color:#fff}
 .present{background:#fff;color:#111;min-height:28px;font-size:12px;padding:0 14px}
 .save{font-size:11px;color:#bdbdbd;white-space:nowrap}
+.ckbtn{background:transparent;color:#fff;border:1.5px solid #3a3a3a;min-height:28px;font-size:12px;padding:0 12px;gap:6px}
+.ckbtn:hover,.ckbtn[aria-pressed=true]{background:#2a2a2a;border-color:#555}
+.ckbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+body:not([data-view=design]) .ckbtn,body:not([data-view=design]) #cksheet{display:none}
+#cksheet{position:absolute;top:0;right:0;bottom:0;width:min(360px,100%);z-index:20;background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgb(0 0 0/.08);display:flex;flex-direction:column;animation:sheetin .18s ease-out}
+#cksheet[hidden]{display:none}
+@keyframes sheetin{from{transform:translateX(24px);opacity:0}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);flex:none}
+.sheet-h h3{font-size:13px;font-weight:400;margin:0}
+.sheet-x{width:28px;height:28px;border:0;border-radius:7px;background:none;cursor:pointer;color:var(--mute);font-size:18px;line-height:1}
+.sheet-x:hover{background:var(--panel);color:var(--ink)}
+#ckbody{flex:1;min-height:0;overflow:auto}
 main{flex:1;min-height:0;position:relative}
 .view{height:100%}
 .scroll-v{overflow:auto}
@@ -378,6 +390,7 @@ body[data-view=projects] .tabs{visibility:hidden}
  .lp,.rp{border:0;border-top:1px solid var(--line)}
  .pane{overflow:visible}
  #p-claude{overflow:visible}
+ #cksheet{position:fixed;top:0;width:100%;z-index:35;border-left:0}
  #msgs{max-height:50vh}
  .top{grid-template-columns:minmax(0,1fr) auto}
  .tabs{grid-column:1/-1;order:3;justify-self:stretch}
@@ -397,9 +410,10 @@ body[data-view=projects] .tabs{visibility:hidden}
     <a href="#design" data-v="design">Design<small></small></a>
     <a href="#handoff" data-v="handoff">Dev handoff<small></small></a>
   </nav>
-  <div class="trail"><div class="save" id="save" aria-live="polite">Loading…</div><button class="btn sm present" type="button" data-present>Present</button></div>
+  <div class="trail"><div class="save" id="save" aria-live="polite">Loading…</div><button type="button" class="btn ckbtn" data-cksheet aria-pressed="false" aria-controls="cksheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Design check</button><button class="btn sm present" type="button" data-present>Present</button></div>
 </header>
 <main>
+  <aside id="cksheet" hidden aria-label="Design check"><div class="sheet-h"><h3>Design check</h3><button type="button" class="sheet-x" data-ckclose aria-label="Close design check">×</button></div><div id="ckbody"></div></aside>
   <section id="v-profile" class="view scroll-v" hidden><div class="req-wrap"><form id="pff" novalidate></form><aside id="ready"></aside></div></section>
   <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap one"><form id="reqf" novalidate></form></div></section>
   <section id="v-design" class="view ed" hidden>
@@ -440,7 +454,7 @@ body[data-view=projects] .tabs{visibility:hidden}
       </div>
     </div>
     <aside class="rp">
-      <div class="ptabs" role="tablist"><div class="rseg"><button data-rt="design" role="tab">Design</button><button data-rt="prototype" role="tab">Prototype</button><button data-rt="inspect" role="tab">Inspect</button></div><div class="rseg2"><button data-rt="comments" role="tab">Comments<small id="ccount"></small></button><button data-rt="notes" role="tab">Notes</button><button data-rt="check" role="tab">Check</button></div></div>
+      <div class="ptabs" role="tablist"><div class="rseg"><button data-rt="design" role="tab">Design</button><button data-rt="prototype" role="tab">Prototype</button><button data-rt="inspect" role="tab">Inspect</button></div><div class="rseg2"><button data-rt="comments" role="tab">Comments<small id="ccount"></small></button><button data-rt="notes" role="tab">Notes</button></div></div>
       <div class="pane" id="p-right"></div>
     </aside>
   </section>
@@ -643,7 +657,7 @@ function demoProjects(){const H=36e5,now=Date.now(),LINE='#e5e7eb',SURF='#f3f4f6
    ...BTN('Pay $140.00',744,A,'demo_shop_bag')]}]})]}
 
 
-const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',cmode:'design',rsBusy:null,rsErr:null,rsOpen:null,editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
+const S={cf:{filter:'open',sort:'new',screen:true},pend:{comment:null,note:null},pinFor:null,hl:null,ckOn:null,chk:'colors',cthread:null,editNote:null,noteHi:null,lastF:null,ctext:'',ntext:'',ccat:null,ntype:'Note',projects:[],cur:null,pj:{tab:'mine',cat:'recent',q:''},favs:new Set(),hide:new Set(),others:null,names:{},view:'requirements',sel:null,tool:'move',z:1,px:0,py:0,undo:[],redo:[],busy:false,dirty:new Set(),snap:{},noClaude:false,lt:'layers',rt:'design',ck:false,cmode:'design',rsBusy:null,rsErr:null,rsOpen:null,editing:null,openC:null,showDone:false,clip:null,space:false,drag:null,guides:[],hover:null,fitFor:null,reqFor:null,ctl:null,editKey:null,collapsed:new Set()};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const D=()=>P().design;
 const F=id=>D().frames.find(f=>f.id===id);
@@ -694,7 +708,7 @@ function renderOverlay(){
  const oc=S.openC&&all.find(c=>c.id===S.openC);if(oc){const w=cpos(oc);if(w){const[x,y]=w2s(w[0],w[1]),fr=oc.f&&F(oc.f),a=fr&&areaOf(oc),W=vp.clientWidth;let px=x+38,py=y-30;if(px>W-310&&a){const[ax,ay]=w2s(fr.x+a.x,fr.y+a.y);if(ax-318>=8)px=ax-318;else{px=ax;py=ay+a.h*S.z+10}}h+=popHTML(oc,Math.max(8,Math.min(px,W-310)),clamp(py,8,Math.max(8,vp.clientHeight-260)))}}
  if(S.rt==='notes'){const ns=P().dnotes;ns.filter(n=>n.x!=null&&n.f&&F(n.f)).forEach(n=>{const fr=F(n.f),i=ns.filter(x=>x.f===n.f).indexOf(n)+1,tp=tpos(n),[x,y]=w2s(fr.x+tp[0],fr.y+tp[1]);h+=`<button type="button" class="npin${S.noteHi===n.id?' on':''}" data-npin="${esc(n.id)}" style="left:${x}px;top:${y}px" aria-label="Note ${i}: ${esc(n.type)}" title="${esc(n.type)}">${i}</button>`})}
  const pk=S.rt==='notes'?'note':S.rt==='comments'?'comment':null,pd=pk&&S.pend[pk];if(pd&&F(pd.f)&&!(S.drag&&S.drag.k==='area')){const fr=F(pd.f),tp=tpos(pd),[x,y]=w2s(fr.x+tp[0],fr.y+tp[1]);h+=`<div class="ppin" style="left:${x}px;top:${y}px"></div>`}
- if(S.hl&&S.rt==='check')S.hl.items.forEach(it=>{const fr=F(it.f);if(!fr)return;const o=it.l?fr.layers.find(x=>x.id===it.l):fr;if(!o)return;const r=it.l?{x:fr.x+o.x,y:fr.y+o.y,w:o.w,h:o.h}:{x:fr.x,y:fr.y,w:fr.w,h:fr.h},[x,y]=w2s(r.x,r.y);h+=`<div class="hlb${S.hl.warn?' warn':''}" style="left:${x}px;top:${y}px;width:${r.w*S.z}px;height:${r.h*S.z}px"></div>`});
+ if(S.hl&&S.ck)S.hl.items.forEach(it=>{const fr=F(it.f);if(!fr)return;const o=it.l?fr.layers.find(x=>x.id===it.l):fr;if(!o)return;const r=it.l?{x:fr.x+o.x,y:fr.y+o.y,w:o.w,h:o.h}:{x:fr.x,y:fr.y,w:fr.w,h:fr.h},[x,y]=w2s(r.x,r.y);h+=`<div class="hlb${S.hl.warn?' warn':''}" style="left:${x}px;top:${y}px;width:${r.w*S.z}px;height:${r.h*S.z}px"></div>`});
  ov.innerHTML=h}
 function popHTML(c,x,y){const f=c.f&&F(c.f);return`<div class="pop" data-c="${esc(c.id)}" style="left:${x}px;top:${y}px"><span class="cm-n">${c.draft?'':`${c.cat?esc(c.cat)+' · ':''}${esc(c.author||ME)} · `}${esc(f?f.name:'Canvas')} · ${fmt(c.ts)}</span>${c.draft?`<select data-ccat aria-label="Category">${P().cats.map(x=>`<option${x===c.cat?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<p>${esc(c.text)}</p>`}${(c.replies||[]).map(r=>`<div class="rep"><p>${esc(r.text)}</p><span class="small">${esc(r.author||ME)} · ${fmt(r.ts)}</span></div>`).join('')}
  <div class="cm-f" data-reply="${esc(c.id)}"><textarea rows="2" placeholder="${c.draft?'Write a comment…':'Reply…'}" aria-label="${c.draft?'Comment':'Reply'}"></textarea></div>
@@ -876,14 +890,16 @@ function focusComment(id){const c=P().comments.find(x=>x.id===id);if(!c)return;i
 
 function renderPanelTabs(){$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===S.lt));$$('[data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===S.rt));
  ['layers','tokens','claude'].forEach(k=>$('#p-'+k).hidden=k!==S.lt);const o=P().comments.filter(c=>!c.done&&!c.draft).length;$('#ccount').textContent=o?String(o):''}
-function renderPanels(){if(S.view!=='design')return;renderPanelTabs();if(S.lt==='layers')renderLayers();else if(S.lt==='tokens')renderTokens();else renderChat();renderRight()}
+function renderPanels(){if(S.view!=='design')return;renderPanelTabs();if(S.lt==='layers')renderLayers();else if(S.lt==='tokens')renderTokens();else renderChat();renderRight();renderCheck()}
 function renderLayers(){const d=D(),s=S.sel;
  $('#p-layers').innerHTML=`<div class="ltree">${d.frames.slice().reverse().map(f=>{const open=!S.collapsed.has(f.id);return`<button type="button" class="lyr fr-row${s&&s.f===f.id&&!s.l?' on':''}" data-sf="${esc(f.id)}"><span style="flex:none;width:14px;color:var(--mute)" data-cl="${esc(f.id)}" aria-label="${open?'Collapse':'Expand'}">${open?'▾':'▸'}</span>${IC.frame}<span>${esc(f.name)}</span>${d.start===f.id?'<em>Start</em>':''}</button>`+
   (open?f.layers.slice().reverse().map(l=>`<button type="button" class="lyr ch${s&&s.l===l.id&&s.f===f.id?' on':''}" data-sl="${esc(f.id)}|${esc(l.id)}">${IC[l.type]||IC.rect}<span>${esc(l.name||TNAME[l.type])}</span>${l.link?'<em>→</em>':''}</button>`).join(''):'')}).join('')||'<p class="small" style="padding:10px">No frames yet. Press F and drag on the canvas, or ask Claude to design the first screens.</p>'}</div>`}
 const pin=(k,label,v,aria)=>`<label class="pi"><span>${label}</span><input data-p="${k}" type="number" value="${esc(num(v))}" step="any" aria-label="${esc(aria||label)}"></label>`;
 const tokSw=(k,o)=>{const t=P().tokens;if(!t||!t.colors.length)return'';const b=o.tok&&o.tok[k];return`${b?`<span class="tb"><span>${esc(b)}</span><button type="button" data-untok="${k}" aria-label="Unlink token" title="Unlink token">×</button></span>`:''}<div class="tsw">${t.colors.slice(0,48).map(c=>`<button type="button" data-tkc="${esc(c.name)}" data-tk="${k}" title="${esc(c.name)}" aria-label="${esc(c.name)}" class="${b===c.name?'on':''}" style="background:${col(c.value,'#000')}"></button>`).join('')}</div>`};
 const colorRow=(k,v,label,o)=>`<div class="colr"><input type="color" data-pc="${k}" value="${hex6(v)}" aria-label="${label} colour"><input data-p="${k}" value="${esc(v||'')}" aria-label="${label} colour value" placeholder="#rrggbb"></div>${o?tokSw(k,o):''}`;
-function renderRight(){const el=$('#p-right'),s=selObj();S.editKey=null;el.innerHTML=({design:designPanel,prototype:protoPanel,inspect:inspectPanel,comments:commentsPanel,notes:notesPanel,check:checkPanel}[S.rt]||designPanel)(s)}
+function renderRight(){const el=$('#p-right'),s=selObj();S.editKey=null;el.innerHTML=({design:designPanel,prototype:protoPanel,inspect:inspectPanel,comments:commentsPanel,notes:notesPanel,}[S.rt]||designPanel)(s)}
+function renderCheck(){if(!S.ck||S.view!=='design')return;$('#ckbody').innerHTML=checkPanel()}
+function setCheck(on){S.ck=on;$('#cksheet').hidden=!on;$('[data-cksheet]').setAttribute('aria-pressed',on);if(!on){S.hl=null;S.ckOn=null}renderCheck();renderOverlay();if(on)$('.sheet-x').focus()}
 function designPanel(s){
  if(!s){const d=D();return`<div class="sec"><h5>Canvas</h5><p class="small">${d.frames.length} frames · ${d.frames.reduce((a,f)=>a+f.layers.length,0)} layers</p><button type="button" class="btn ghost sm" data-addframe>Add a ${isMobile()?'phone':'desktop'} frame</button></div>
  <div class="sec"><h5>Project</h5><p class="small">${esc(P().name||'Untitled project')}</p><button type="button" class="btn ghost sm danger" data-delp>Delete project</button></div>
@@ -988,7 +1004,7 @@ function checkItems(f,kind){const p=P(),t=p.tokens,tc=t?t.colors:[],items=[];
  return items.map((x,i)=>Object.assign(x,{i})).sort((a,b)=>(a.st==='rv'?0:1)-(b.st==='rv'?0:1)||a.i-b.i)}
 function checkPanel(){const f=curFrame()||F(D().start)||D().frames[0];if(!f)return'<div class="sec"><p class="small">Add a screen to check it.</p></div>';
  const items=checkItems(f,S.chk),rv=items.filter(x=>x.st==='rv').length,tk=P().tokens;S.ckItems=items;
- return`<div class="sec"><h5>Design check · ${esc(f.name)}</h5><div class="g3">${[['colors','Colours'],['spacing','Spacing'],['components','Components']].map(([k,l])=>`<button type="button" class="ib${S.chk===k?' on':''}" data-chk="${k}" aria-pressed="${S.chk===k}">${l}</button>`).join('')}</div><p class="small">${items.length?`${rv} to review · ${items.length-rv} match. Click an item to highlight it on the screen.`:'Nothing to check here.'}${!tkN(tk)&&S.chk==='colors'?' No tokens yet, so colours are checked for near-duplicates and one-offs. Add tokens to check against your system.':''}${!(tk&&tk.spacing.length)&&S.chk==='spacing'?' Without spacing tokens, values are checked against a 4px grid.':''}</p></div>
+ return`<div class="sec"><h5>Screen · ${esc(f.name)}</h5><div class="g3">${[['colors','Colours'],['spacing','Spacing'],['components','Components']].map(([k,l])=>`<button type="button" class="ib${S.chk===k?' on':''}" data-chk="${k}" aria-pressed="${S.chk===k}">${l}</button>`).join('')}</div><p class="small">${items.length?`${rv} to review · ${items.length-rv} match. Click an item to highlight it on the screen.`:'Nothing to check here.'}${!tkN(tk)&&S.chk==='colors'?' No tokens yet, so colours are checked for near-duplicates and one-offs. Add tokens to check against your system.':''}${!(tk&&tk.spacing.length)&&S.chk==='spacing'?' Without spacing tokens, values are checked against a 4px grid.':''}</p></div>
  <div class="sec"><div class="cklist">${items.map((x,i)=>`<button type="button" class="ck${x.st==='rv'?' review':''}${S.ckOn===i?' on':''}" data-ck="${i}"><span>${x.c?`<i class="ckc" style="background:${col(x.c,'#000')}"></i>`:''}${esc(x.name)}</span><span class="st${x.st==='rv'?' rv':''}">${x.st==='rv'?'Review':'Matches'}</span><code>${esc(x.value)}</code>${x.note?`<small>${esc(x.note)}</small>`:''}</button>`).join('')}</div></div>`}
 
 const WMAP={thin:100,hairline:100,extralight:200,ultralight:200,light:300,regular:400,normal:400,book:400,roman:400,medium:500,semibold:600,demibold:600,bold:700,extrabold:800,ultrabold:800,black:900,heavy:900};
@@ -1383,8 +1399,10 @@ document.addEventListener('click',e=>{
   if(k==='up'||k==='down'){const g=p.dnotes.filter(x=>(x.f||null)===(n.f||null)),i=g.indexOf(n),o=g[k==='up'?i-1:i+1];if(o)moveNote(n.id,o.id,k==='down');return}
   if(k==='show'){const fr=F(n.f);if(fr){S.noteHi=n.id;S.px=vp.clientWidth/2-(fr.x+n.x)*S.z;S.py=vp.clientHeight/2-(fr.y+n.y)*S.z;applyView();renderRight()}return}
   if(k==='rm'){confirmDlg('Delete this note?',()=>{p.dnotes=p.dnotes.filter(x=>x!==n);markDirty();renderRight();renderOverlay()});return}}
- if(d.chk){S.chk=d.chk;S.ckOn=null;S.hl=null;renderRight();renderOverlay();return}
- if(d.ck!=null&&S.ckItems){const i=+d.ck,x=S.ckItems[i];if(!x)return;if(S.ckOn===i){S.ckOn=null;S.hl=null}else{S.ckOn=i;S.hl={items:x.hl,warn:x.st==='rv'}}renderRight();renderOverlay();return}
+ if('cksheet' in d){setCheck(!S.ck);return}
+ if('ckclose' in d){setCheck(false);$('[data-cksheet]').focus();return}
+ if(d.chk){S.chk=d.chk;S.ckOn=null;S.hl=null;renderCheck();renderOverlay();return}
+ if(d.ck!=null&&S.ckItems){const i=+d.ck,x=S.ckItems[i];if(!x)return;if(S.ckOn===i){S.ckOn=null;S.hl=null}else{S.ckOn=i;S.hl={items:x.hl,warn:x.st==='rv'}}renderCheck();renderOverlay();return}
 
  if(d.tkc){const s=selObj();if(!s){toast('Select a layer or frame first');return}const k=d.tk||(s.fr?'fill':s.o.type==='text'?'color':'fill');bindTok(s.o,k,d.tkc);return}
  if(d.tkt){const s=selObj();if(!s||s.fr||s.o.type!=='text'){toast('Select a text layer first');return}bindTok(s.o,'text',d.tkt);return}
@@ -1412,6 +1430,7 @@ document.addEventListener('submit',e=>{const fm=e.target;
  if(fm.id==='cf'){e.preventDefault();const ci=$('#ci'),v=ci.value;if(!v.trim())return;if(dictOn&&dict)dict.stop().catch(()=>{});ci.value='';dictBase='';send(v);return}
  if(fm.id==='askf'){e.preventDefault();const s=selObj(),v=$('#askt').value.trim();if(!v||!s)return;send(`About the frame "${s.f.name}" (${s.f.id}): ${v}`)}});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&S.ck&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))&&$('#player').hidden){setCheck(false);$('[data-cksheet]').focus();return}
  if(e.target.matches('[data-reply] textarea')){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const host=e.target.closest('[data-c]'),cs=host&&host.querySelector('select[data-ccat]');addReply(e.target.closest('[data-reply]').dataset.reply,e.target.value,cs&&cs.value)}else if(e.key==='Escape'){S.openC=null;dropDrafts();renderOverlay()}return}
  if(e.target.id==='ci'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#cf').requestSubmit();return}
  if(!$('#player').hidden){if(e.key==='Escape')closePlayer();else if(e.key==='ArrowLeft'&&PL.hist.length){PL.at=PL.hist.pop();renderPlayer()}return}
