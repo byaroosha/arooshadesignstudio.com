@@ -1,6 +1,6 @@
-# Aroosha — AI works
+# arooshadesignstudio.com
 
-A single self-contained webpage (`index.html`). No build step, no dependencies — everything (logo, fonts link, styles, scripts) is inside the one file.
+The homepage (`index.html`) is Prototype Studio, a single self-contained file copied from the byaroosha/prototype-studio repo. `/prototype-studio/` redirects to the homepage.
 
 ---
 
