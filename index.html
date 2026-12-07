@@ -323,6 +323,7 @@ button.tkrow:hover{background:var(--panel)}
 .pj-empty{padding:56px 16px;text-align:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1;display:grid;gap:10px;justify-items:center}
 .tag{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute)}
 body[data-view=projects] .proj,body[data-view=projects] .present{visibility:hidden}
+body[data-view=projects] .tabs a:not([data-v=projects]){display:none}
 @media(max-width:1280px){.bname{display:none}.proj select{max-width:170px}.tabs a{padding:8px 11px}.tabs a small{display:none}}
 @media(max-width:1100px){.req-wrap{grid-template-columns:minmax(0,1fr)}#ready{position:static}.ed{grid-template-columns:240px minmax(0,1fr) 290px}}
 @media(max-width:900px){
