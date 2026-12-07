@@ -135,7 +135,6 @@ legend{font:400 13px var(--fd);padding:0 12px 0 0}
 .ed{display:grid;grid-template-columns:280px minmax(0,1fr) 320px}
 .lp,.rp{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
 .lp{border-right:1px solid var(--line);overflow:hidden}
-.ed{transition:grid-template-columns .2s ease}
 .ed.lp-off{grid-template-columns:0 minmax(0,1fr) 320px}
 .ed.lp-off .lp{visibility:hidden;border:0}
 .lp .ptabs{align-items:stretch}
@@ -862,7 +861,7 @@ function endEdit(){const e=S.editing;if(!e)return;S.editing=null;const f=F(e.f),
  renderWorld();renderPanels()}
 
 vp.addEventListener('pointerdown',e=>{
- if(e.target.closest('.pop,.zoomc,.toolbar,.empty,.hint'))return;
+ if(e.target.closest('.pop,.zoomc,.toolbar,.empty,.hint,.lpo'))return;
  if(S.editing){if(e.target.closest('[contenteditable=true],[contenteditable=plaintext-only]'))return;document.activeElement.blur()}
  const[wx,wy]=s2w(e.clientX,e.clientY);
  const grab=()=>{try{vp.setPointerCapture(e.pointerId)}catch(x){}};
@@ -1389,7 +1388,7 @@ function setMode(m){S.mode=m==='stakeholder'?'stakeholder':'design';lsSet('ps.mo
  paintMode();toast(RO()?'Stakeholder mode: prototype, comments and notes only':'Design mode');
  if(RO()&&location.hash!=='#design')location.hash='#design';else route()}
 function askName(){if(S.sheet!=='comments')openSheet('comments');toast('Add your name first');setTimeout(()=>{const i=$('#cwho');if(i)i.focus()},40)}
-function setLp(off){S.lpOff=off;lsSet('ps.lp',off?'1':'0');paintMode();setTimeout(()=>{const b=$(off?'.lpo':'.lpx');if(b)b.focus()},210)}
+function setLp(off){const x0=vp.getBoundingClientRect().left;S.lpOff=off;lsSet('ps.lp',off?'1':'0');paintMode();const dx=x0-vp.getBoundingClientRect().left;if(dx&&S.view==='design'){S.px+=dx;S.fitFor=S.cur;applyView()}const b=$(off?'.lpo':'.lpx');if(b)b.focus()}
 paintMode();
 document.addEventListener('input',e=>{if(e.target.id==='cwho'){S.who=e.target.value.trim().slice(0,60);lsSet('ps.who',S.who)}});
 window.addEventListener('hashchange',route);
