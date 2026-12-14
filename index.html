@@ -6,7 +6,7 @@
 <title>Prototype Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Red+Hat+Display:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE a working design tool: quiet chrome, the user's screens are the colour
    IDEA a designer's studio: brief on the wall, artboards on the table, a spec sheet for engineering
@@ -28,7 +28,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.45 var(--ft);overflow-x:clip;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3,h4,h5,b,strong,th,legend,dt{font-weight:400}
+h4,h5,b,strong,th,legend,dt{font-weight:400}
+h1,h2,h3{font-weight:700}
 h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .mute{color:var(--mute)}
 .small{font-size:11px;color:var(--mute)}
@@ -43,7 +44,8 @@ h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0
 input,select,textarea{font-size:12px;font-weight:400;background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:6px 8px;width:100%}
 textarea{resize:vertical;line-height:1.45}
 input:focus,select:focus,textarea:focus{border-color:var(--sel);outline:none}
-.fld{display:grid;gap:6px;font-weight:400;font-size:12px}
+.fld{display:grid;gap:6px;font-weight:400;font-size:12px;align-content:start}
+.grid.two .fld.wide{grid-column:1/-1}
 .fld small{font-weight:400;color:var(--mute);font-size:11px}
 .top{background:var(--band);color:#fff;font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;min-height:48px;padding:7px max(2vw,14px)}
 .lead{display:flex;align-items:center;gap:12px;min-width:0}
@@ -75,13 +77,27 @@ body:not([data-view=design]) .ckbtn,body:not([data-view=design]) #cksheet{displa
 #cksheet[hidden]{display:none}
 @keyframes sheetin{from{transform:translateX(24px);opacity:0}}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);flex:none}
-.sheet-h h3{font-size:13px;font-weight:400;margin:0}
+.sheet-h h3{font-size:13px;margin:0}
 .sheet-x{width:28px;height:28px;border:0;border-radius:7px;background:none;cursor:pointer;color:var(--mute);font-size:18px;line-height:1}
 .sheet-x:hover{background:var(--panel);color:var(--ink)}
 #ckbody{flex:1;min-height:0;overflow:auto}
 .trail{gap:8px}
 main{flex:1;min-height:0;position:relative}
 .view{height:100%}
+#snav{display:none}
+body[data-set] main{display:grid;grid-template-columns:200px minmax(0,1fr)}
+body[data-set] #snav{display:flex;flex-direction:column;gap:2px;padding:28px 12px;border-right:1px solid var(--line);overflow:auto}
+#snav a{display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:7px;color:var(--mute);text-decoration:none;white-space:nowrap}
+#snav a:hover{color:var(--ink)}
+#snav a.on{background:var(--panel);color:var(--ink)}
+body[data-set] .req-wrap,body[data-set] .rq-wrap{padding:32px 32px 64px;justify-content:start}
+body[data-set] #reqf{justify-content:start}
+#rsf{max-width:860px}
+#rsf fieldset{border:0;margin:20px 0 0;padding:0}
+#rsf .drop{padding:28px 12px}
+.rq-res{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:7px;padding:10px 12px;color:var(--ink);text-decoration:none}
+.rq-res:hover{border-color:var(--sel)}
+.rq-res span+span{color:var(--mute);font-size:11px}
 .scroll-v{overflow:auto}
 .req-wrap{display:grid;grid-template-columns:minmax(0,760px) 320px;gap:40px;justify-content:center;padding:36px max(4vw,16px) 64px}
 .req-h h1{font-size:13px;margin:0}
@@ -125,6 +141,52 @@ legend{font:400 13px var(--fd);padding:0 12px 0 0}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .req-foot{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
 #ready{position:sticky;top:24px;align-self:start}
+.rq-wrap{padding:32px max(4vw,16px) 64px}
+#reqf{display:grid;grid-template-columns:minmax(0,680px) 300px;gap:24px 48px;justify-content:center;align-items:start}
+#reqf .req-h{grid-column:1/-1}
+.rq-main{display:grid;gap:28px}
+.rq-main fieldset{border:0;margin:0;padding:0}
+.rq-main .grid{margin-top:8px}
+.rq-f{display:grid;gap:6px}
+.rq-l{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rq-l label,.rq-l span:first-child{font:400 13px var(--fd)}
+.rq-f>p{margin:0 0 2px;font-size:11px;color:var(--mute)}
+.rq-f textarea,.rli textarea{field-sizing:content}
+#r-description{min-height:150px}
+.lnk{background:none;border:0;padding:0;font-size:11px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;flex:none}
+.rl{border:1.5px solid var(--line);border-radius:7px;background:var(--card);overflow:hidden}
+.rl:focus-within{border-color:var(--sel)}
+.rli{display:flex;align-items:flex-start;gap:6px;padding:2px 6px 2px 10px}
+.rli+.rli{border-top:1px solid var(--line)}
+.rli::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-top:13px}
+.rli.rli-add::before{background:none;box-shadow:0 0 0 1px var(--wire2)}
+.rli textarea,.rli input{border:0;background:none;padding:7px 4px;resize:none;flex:1;min-height:32px}
+.rli select{border:0;background:none;width:auto;flex:none;padding:7px 2px;color:var(--ink)}
+.rli ::placeholder{color:var(--mute);opacity:1}
+.rli button{flex:none;width:26px;height:26px;margin-top:3px;border:0;border-radius:5px;background:none;color:var(--mute);cursor:pointer}
+.rli button:hover{background:var(--panel);color:var(--ink)}
+.rli.rli-add button{visibility:hidden}
+.rq-side{position:sticky;top:24px;display:grid;gap:16px}
+.rq-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px}
+.rq-card h3{font-size:13px;margin:0 0 8px}
+.rq-steps{list-style:none;margin:0 0 12px;padding:0;display:grid}
+.rq-steps button{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.rq-steps button:hover span{text-decoration:underline;text-underline-offset:2px}
+.rq-steps .done{color:var(--mute)}
+.rq-steps i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--wire2);display:grid;place-items:center}
+.rq-steps .done i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.rq-steps svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2}
+.rq-card .btn{width:100%}
+.rq-card .btn+.btn,.rq-card .btn+.small{margin:8px 0 0}
+.rqd{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px;min-height:32px}
+.rqd>span{font-size:11px;color:var(--mute)}
+.rqd input,.rqd select{border-color:transparent;background:transparent;padding:5px 6px}
+.rqd input:hover,.rqd select:hover{border-color:var(--line)}
+.rqd input:focus,.rqd select:focus{border-color:var(--sel);background:var(--card)}
+.rq-jira{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:12px;color:var(--ink);text-decoration:none}
+.rq-jira:hover{text-decoration:underline;text-underline-offset:2px}
+.rq-jira svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4}
+@media(max-width:1000px){#reqf{grid-template-columns:minmax(0,680px)}.rq-side{position:static}}
 .rd{background:var(--panel);border-radius:16px;padding:22px;display:grid;gap:12px}
 .rd h3{font-size:13px}
 .rd p{margin:0}
@@ -384,7 +446,7 @@ button.tkrow:hover{background:var(--panel)}
 .ckc{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.2)}
 .pj{max-width:1160px;margin:0 auto;padding:28px max(3vw,16px) 64px}
 .pj-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.pj-h h1{font:400 13px var(--fd);margin:0}
+.pj-h h1{font:700 13px var(--fd);margin:0}
 .pj-h p{margin:4px 0 0;font-size:12px;color:var(--mute)}
 .pj-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 20px}
 .pj-bar input[type=search]{max-width:320px;flex:1 1 220px;min-height:32px}
@@ -415,6 +477,9 @@ body[data-view=projects] .tabs{visibility:hidden}
 @media(max-width:900px){
  main{overflow:auto}
  .view{height:auto;min-height:100%}
+ body[data-set] main{display:block}
+ body[data-set] #snav{flex-direction:row;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+ body[data-set] .req-wrap,body[data-set] .rq-wrap{padding:24px 16px 48px}
  .ed{grid-template-columns:minmax(0,1fr)}
  .vp{height:62vh;order:-1}
  .lp,.rp{border:0;border-top:1px solid var(--line)}
@@ -438,7 +503,6 @@ body[data-view=projects] .tabs{visibility:hidden}
   <div class="proj"><span class="vsep"></span><select id="proj" aria-label="Project"></select><button class="btn newp" id="newp" type="button" title="New project" aria-label="New project">+</button></div><div class="mode" role="group" aria-label="Mode"><button type="button" data-smode="design" aria-pressed="true">Design</button><button type="button" data-smode="stakeholder" aria-pressed="false">Stakeholder</button></div></div>
   <nav class="tabs" id="tabs" aria-label="Stages">
     <a href="#profile" data-v="profile">Settings<small></small></a>
-    <a href="#requirements" data-v="requirements">Requirements<small></small></a>
     <a href="#design" data-v="design">Design<small></small></a>
     <a href="#handoff" data-v="handoff">Dev handoff<small></small></a>
   </nav>
@@ -446,8 +510,10 @@ body[data-view=projects] .tabs{visibility:hidden}
 </header>
 <main>
   <aside id="cksheet" hidden aria-labelledby="sheet-t"><div class="sheet-h"><h3 id="sheet-t">Design check</h3><button type="button" class="sheet-x" data-ckclose aria-label="Close">×</button></div><div id="ckbody"></div></aside>
+  <nav id="snav" aria-label="Settings pages"><a href="#profile" data-s="profile">General</a><a href="#requirements" data-s="requirements">Requirements</a><a href="#research" data-s="research">Personas and research</a></nav>
   <section id="v-profile" class="view scroll-v" hidden><div class="req-wrap"><form id="pff" novalidate></form><aside id="ready"></aside></div></section>
-  <section id="v-requirements" class="view scroll-v" hidden><div class="req-wrap one"><form id="reqf" novalidate></form></div></section>
+  <section id="v-requirements" class="view scroll-v" hidden><div class="rq-wrap"><form id="reqf" novalidate></form></div></section>
+  <section id="v-research" class="view scroll-v" hidden><div class="rq-wrap"><form id="rsf" novalidate></form></div></section>
   <section id="v-design" class="view ed" hidden>
     <aside class="lp">
       <div class="ptabs" role="tablist"><button data-lt="layers" role="tab">Layers</button><button data-lt="tokens" role="tab">Tokens</button><button data-lt="claude" role="tab">Claude</button><button type="button" class="lpx" data-lpx title="Hide panel" aria-label="Hide side panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button></div>
@@ -521,33 +587,32 @@ const TNAME={rect:'Rectangle',ellipse:'Ellipse',text:'Text',image:'Image'};
 const PRESETS=[['iPhone 16',393,852],['Android',412,917],['iPad',834,1194],['Desktop',1440,900],['Laptop',1280,800]];
 const IC={frame:'<svg viewBox="0 0 16 16"><path d="M5 1.5v13M11 1.5v13M1.5 5h13M1.5 11h13"/></svg>',rect:'<svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1"/></svg>',ellipse:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/></svg>',text:'<svg viewBox="0 0 16 16"><path d="M3 3.5h10M8 3.5V13"/></svg>',image:'<svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 11l3.5-3.5 3 3 2-2 3.5 3.5"/></svg>'};
 const REQ=[
- {sec:'The product',fields:[{id:'name',label:'Project name',ph:'e.g. Class booking'},{id:'summary',label:'One-line summary',ph:'What can someone do once this ships?'},{id:'platform',label:'Platform',type:'select',opts:['Mobile app (iOS & Android)','Responsive web','Desktop web app','Tablet app']}]},
- {sec:'Problem and goals',fields:[{id:'problem',label:'Problem today',type:'area',ph:'What is broken or missing, and for whom?'},{id:'goals',label:'Goals',type:'area',hint:'One per line'}]},
- {sec:'People',fields:[{id:'users',label:'Users and their context',type:'area',hint:'One user type per line'},{id:'stories',label:'User stories or jobs to be done',type:'area',hint:'As a…, I want…, so that…',rows:5}]},
- {sec:'Scope',two:true,fields:[{id:'scope',label:'In scope',type:'area',hint:'One per line'},{id:'out',label:'Out of scope',type:'area',hint:'One per line'}]},
- {sec:'Rules and constraints',fields:[{id:'rules',label:'Business rules',type:'area',hint:'Limits, permissions, timings'},{id:'tech',label:'Technical constraints and integrations',type:'area'}]},
- {sec:'Look and feel',fields:[{id:'brand',label:'Brand, style and references',type:'area',ph:'Colours, fonts, apps you like, tone of voice'}]},
- {sec:'Success',fields:[{id:'metrics',label:'Success measures',type:'area'},{id:'questions',label:'Open questions',type:'area'}]}];
+ {sec:'The product',fields:[{id:'name',label:'Project name',ph:'e.g. Class booking'},{id:'platform',label:'Platform',type:'select',opts:['Mobile app (iOS & Android)','Responsive web','Desktop web app','Tablet app']}]},
+ {sec:'Issue',two:true,fields:[{id:'issuetype',label:'Issue type',type:'select',opts:['Epic','Story','Task','Bug','Sub-task']},{id:'status',label:'Status',type:'select',opts:['To Do','In Progress','Done']},{id:'summary',label:'Summary',wide:true,req:true,ph:'What needs to be done, in one line'}]},
+ {sec:'Description',fields:[{id:'description',label:'Description',type:'area',rows:12,ph:'As a [user], I want [goal], so that [benefit].\n\nAdd the background, scope, rules and links a designer needs.'},{id:'ac',label:'Acceptance criteria',type:'area',hint:'One per line',rows:6,ph:'Given…, when…, then…'}]},
+ {sec:'Details',two:true,fields:[{id:'priority',label:'Priority',type:'select',opts:['Highest','High','Medium','Low','Lowest']},{id:'points',label:'Story point estimate',type:'number',ph:'None'},{id:'assignee',label:'Assignee',ph:'Unassigned'},{id:'parent',label:'Parent',ph:'None'},{id:'duedate',label:'Due date',type:'date'}]},
+ {sec:'Linked work items',fields:[{id:'links',label:'Linked work items',type:'area',hint:'One per line',rows:3,ph:'blocks APP-14\nis blocked by APP-9\nrelates to APP-20'}]}];
+const REQDEF={issuetype:'Story',status:'To Do',priority:'Medium'};
+// Answers from the form used before the Jira fields. They are gathered into Description; the originals stay in p.req.
+const OLDREQ=[['problem','Problem today'],['goals','Goals'],['users','Users and their context'],['stories','User stories'],['scope','In scope'],['out','Out of scope'],['rules','Business rules'],['tech','Technical constraints and integrations'],['brand','Brand, style and references'],['metrics','Success measures'],['questions','Open questions']];
+function jiraReq(p){const r=p.req;for(const k in REQDEF)if(!r[k])r[k]=REQDEF[k];
+ if(r.description==null){const d=OLDREQ.filter(([k])=>String(r[k]||'').trim()).map(([k,l])=>l+'\n'+String(r[k]).trim()).join('\n\n');if(d)r.description=d}return p}
 const FL={};REQ.forEach(s=>s.fields.forEach(f=>FL[f.id]=f));
-const KEYS=['name','summary','problem','goals','users','stories','scope','rules','metrics'];
+const KEYS=['name','summary','description','ac'];
 
 const DEFCATS=['Accessibility','Design system','Visual UI','Engineering','Business','Product','Stakeholder','Compliance'];
 const NTYPES=['Note','UX Insight','Decision Made','Stakeholder Comment','UI Tip','Research Question','Technical Question','Annotation'];
 const ME='You';
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)'},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[],research:[]}}
+function blank(){return{id:rid('p'),name:'Untitled project',updated:Date.now(),req:{name:'Untitled project',platform:'Mobile app (iOS & Android)',...REQDEF},design:{frames:[],start:null},chat:[],comments:[],notes:'',cats:DEFCATS.slice(),dnotes:[],research:[]}}
 function sampleProject(){
  const p=blank(),now=Date.now();p.id='demo_classes';p.name='Class booking (sample)';p.sample=true;
  p.req={name:p.name,summary:'Members find a fitness class and book a spot in under a minute, or join the waitlist when it is full.',platform:'Mobile app (iOS & Android)',
- problem:'Members book by phoning the front desk or queuing at reception. Popular classes fill before people get through, and staff spend peak hours managing bookings by hand.',
- goals:'Book a class in three taps from opening the app\nFill cancelled spots automatically from the waitlist\nFree front-desk staff from phone bookings',
- users:'Regular members who book the same classes weekly, often on the commute\nNew members who don’t yet know the class types or coaches',
- stories:'As a member, I want to see today’s classes with spots left, so I can pick one quickly\nAs a member, I want to join a waitlist when a class is full\nAs a member, I want to cancel a booking, so my spot goes to someone else',
- scope:'Browse schedule by day\nClass details\nBook, cancel and waitlist\nConfirmation and reminders',out:'Payments and memberships\nPersonal training sessions',
- rules:'Booking opens 7 days before the class\nMembers can hold at most 3 upcoming bookings\nFree cancellation until 2 hours before the start',
- tech:'Schedule and bookings come from the existing gym management API',brand:'Energetic but calm: white surfaces, near-black text, one bright orange for actions. Inter throughout.',
- metrics:'Share of bookings made in the app\nTime from opening the app to a confirmed booking',questions:'Do we charge for late cancellation, or only warn?'};
+ issuetype:'Story',status:'In Progress',priority:'High',
+ description:'As a member, I want to see today’s classes with spots left and book one, so that I don’t have to phone the front desk.\n\nBackground\nMembers book by phoning the front desk or queuing at reception. Popular classes fill before people get through, and staff spend peak hours managing bookings by hand.\n\nUsers\nRegular members who book the same classes weekly, often on the commute\nNew members who don’t yet know the class types or coaches\n\nIn scope\nBrowse schedule by day, class details, book, cancel and waitlist, confirmation and reminders\n\nOut of scope\nPayments and memberships, personal training sessions\n\nTechnical notes\nSchedule and bookings come from the existing gym management API\n\nLook and feel\nEnergetic but calm: white surfaces, near-black text, one bright orange for actions. Inter throughout.\n\nOpen question\nDo we charge for late cancellation, or only warn?',
+ ac:'A member can book a class in three taps from opening the app\nBooking opens 7 days before the class\nA member can hold at most 3 upcoming bookings\nCancelling is free until 2 hours before the start\nWhen a class is full, the member can join the waitlist\nA cancelled spot is offered to the next person on the waitlist',
+ points:'5'};
  let k=0;const id=x=>x+(++k);const PRI='#ff5a36',INK='#111827',MUT='#6b7280',SURF='#f4f4f6',LINE='#e5e7eb';
  const R=(x,y,w,h,fill,r,o)=>Object.assign({id:id('r'),type:'rect',name:'Rectangle',x,y,w,h,fill,r:r||0},o||{});
  const E=(x,y,w,h,fill,o)=>Object.assign({id:id('e'),type:'ellipse',name:'Ellipse',x,y,w,h,fill},o||{});
@@ -759,7 +824,7 @@ function sanRes(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object
 function migratePersonas(p){const a=Array.isArray(p.personas)?p.personas.filter(x=>x&&typeof x==='object'):[];delete p.personas;delete p.ptalk;
  const t=a.map(x=>[PSTR(x.name,120)||'Unnamed persona',PSTR(x.about,300),x.goals?'Goals:\n'+PSTR(x.goals,3000):'',x.pains?'Frustrations:\n'+PSTR(x.pains,3000):'',x.habits?'Habits and context:\n'+PSTR(x.habits,3000):''].filter(Boolean).join('\n')).join('\n\n').trim();
  if(t&&!p.research.some(r=>r.id==='rs_written'))p.research.unshift({id:'rs_written',kind:'persona',name:'Personas written in the app',text:t.slice(0,RS_PER),trunc:false,size:t.length,ts:Date.now()})}
-function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];p.research=sanRes(p.research);migratePersonas(p);if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
+function normalize(p){p.req=p.req||{};p.design=p.design||{frames:[],start:null};p.chat=p.chat||[];p.comments=(p.comments||[]).filter(c=>!c.draft);p.notes=p.notes||'';p.comments.forEach(c=>c.replies=c.replies||[]);p.cats=Array.isArray(p.cats)&&p.cats.length?p.cats:DEFCATS.slice();p.dnotes=Array.isArray(p.dnotes)?p.dnotes:[];p.research=sanRes(p.research);migratePersonas(p);jiraReq(p);if(p.notes.trim()){p.dnotes.unshift({id:rid('n'),f:null,type:'Note',text:p.notes.trim(),ts:p.updated||Date.now()});p.notes=''}return p}
 async function initStore(){const[db,user]=await Promise.all([cap('db'),cap('user')]);let id=null;try{id=user?await user.id():null}catch(e){}
  if(db&&id){ST.db=db;ST.uid=id;const t=setTimeout(()=>setSave('Can’t reach your saved projects yet'),10000);
   try{const snap=await db.collection('data/users/'+id).get();clearTimeout(t);ST.mode='db';const docs=snap.docs.map(d=>d.data());docs.forEach(x=>{if(x&&Array.isArray(x.favs))x.favs.forEach(k=>{if(typeof k==='string')S.favs.add(k)});if(x&&Array.isArray(x.hide))x.hide.forEach(k=>{if(typeof k==='string')S.hide.add(k)})});return docs}catch(e){clearTimeout(t)}}
@@ -796,7 +861,7 @@ async function loadOthers(force){if(ST.mode!=='db'){S.others=ST.mode==='pending'
  }catch(e){clearTimeout(t);if(S.others==='loading')S.others='error'}renderProjects()}
 async function fetchShared(o){if(ST.mode!=='db')return null;try{const snap=await ST.db.collection('gallery/'+o.uid+'/p').doc(o.id).get();const x=snap&&(typeof snap.data==='function'?snap.data():snap);if(!x||!x.design||!Array.isArray(x.design.frames))return null;
  const frames=x.design.frames.slice(0,60).map(r=>{const f=sanFrame(r);if(f){f.x=num(r.x);f.y=num(r.y)}return f}).filter(Boolean),p=normalize({id:rid('p'),name:String(x.name||o.name).slice(0,120),updated:+x.updated||Date.now(),req:x.req&&typeof x.req==='object'?x.req:{},design:{frames,start:frames.some(f=>f.id===x.design.start)?x.design.start:frames[0]&&frames[0].id},chat:[],comments:[],cats:x.cats,research:x.research,dnotes:Array.isArray(x.dnotes)?x.dnotes.slice(0,200).filter(n=>n&&typeof n.text==='string').map(n=>({id:rid('n'),f:frames.some(f=>f.id===n.f)?n.f:null,type:NTYPES.includes(n.type)?n.type:'Note',text:n.text.slice(0,4000),ts:+n.ts||Date.now()})):[]});
- Object.keys(p.req).forEach(k=>{p.req[k]=String(p.req[k]??'').slice(0,4000)});if(x.tokens&&typeof x.tokens==='object')p.tokens=clone(x.tokens);return p}catch(e){return null}}
+ Object.keys(p.req).forEach(k=>{p.req[k]=String(p.req[k]??'').slice(0,k==='description'?45000:4000)});if(x.tokens&&typeof x.tokens==='object')p.tokens=clone(x.tokens);return p}catch(e){return null}}
 function thumbHTML(fs){if(!fs||!fs.length)return'<span class="pj-none">No screens yet</span>';const W=200,H=136,g=8,tw=fs.reduce((a,f)=>a+f.w,0),s=Math.min(H/Math.max(...fs.map(f=>f.h)),(W-g*(fs.length-1))/tw);return fs.map(f=>frameStatic(f,s)).join('')}
 function pjList(){const mine=S.pj.tab==='mine',q=S.pj.q.trim().toLowerCase();
  let l=mine?S.projects.filter(p=>!p.ext).map(p=>({k:'m:'+p.id,id:p.id,p,name:p.name||'Untitled project',updated:p.updated,screens:p.design.frames.length,summary:p.req.summary||'',thumb:thumbFrames(p)}))
@@ -1233,7 +1298,7 @@ function suggs(){const p=P(),s=selObj(),a=[],has=D().frames.length;
  if(p.comments.some(c=>!c.done&&!c.draft))a.push(['Address open comments','Address the open comments on the design. Say which you changed and which need my decision.']);return a.slice(0,4)}
 function renderChat(){if(S.lt!=='claude'||S.view!=='design')return;const p=P(),box=$('#msgs'),dm=S.cmode==='discuss',nr=!p.research.length;
  $$('[data-cmode]').forEach(b=>{b.classList.toggle('on',b.dataset.cmode===S.cmode);b.setAttribute('aria-pressed',b.dataset.cmode===S.cmode)});
- $('#cmode-h').textContent=dm?(nr?'Talk about personas, test results and your reasoning. Upload personas and test results under Requirements so Claude can use them.':'Talk about personas, test results and your reasoning. Select a frame to discuss it. The canvas does not change.'):'Claude designs and changes the screens. You can undo anything it does.';
+ $('#cmode-h').textContent=dm?(nr?'Talk about personas, test results and your reasoning. Add them under Settings, Personas and research, so Claude can use them.':'Talk about personas, test results and your reasoning. Select a frame to discuss it. The canvas does not change.'):'Claude designs and changes the screens. You can undo anything it does.';
  $('#ci').placeholder=dm?'Ask about a persona, a test finding or why a screen works…':'Ask Claude to design or change screens…';
  box.innerHTML=(!p.chat.length?'<div class="intro"><h4>Design by talking</h4><p>Type or dictate what to design or change. Claude reads your requirements, every frame, your selection, comments and notes, and you can undo anything it does.</p></div>':'')+
  p.chat.map(m=>m.role==='user'?`<div class="msg u"><p>${esc(m.content)}</p></div>`:`<div class="msg a${m.err?' err':''}">${m.talk&&!m.err?'<span class="who">Discussion</span>':''}<p>${esc(m.content)}</p>${m.talk&&!m.err?`<div class="msg-act"><button type="button" data-csave="${esc(m.id)}"${m.saved?' disabled':''}>${m.saved?'Saved to notes':'Save as note'}</button></div>`:''}${m.changes?`<div class="chg"><span>${esc(m.changes)}</span>${S.snap[m.id]?`<button type="button" data-undo="${esc(m.id)}">Undo</button>`:''}</div>`:''}${(m.questions||[]).length?`<ul class="qs">${m.questions.map(q=>`<li><button type="button" data-q="${esc(q)}">${esc(q)}</button></li>`).join('')}</ul>`:''}</div>`).join('')+
@@ -1278,7 +1343,7 @@ function systemHTML(p,fs){const t=p.tokens;if(!tkN(t))return'';const used={};fs.
  ${t.type.length?`<div class="scroll"><table><thead><tr><th>Text style</th><th>Font</th><th class="num">Size / line height</th><th class="num">Weight</th><th class="num">Uses</th></tr></thead><tbody>${t.type.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.ff)}</td><td class="num">${x.fs}px / ${x.lh}</td><td class="num">${x.fw}</td><td class="num">${u(x.name)}</td></tr>`).join('')}</tbody></table></div>`:''}
  ${t.radius.length||t.spacing.length?`<div class="scroll"><table><thead><tr><th>Token</th><th>Kind</th><th class="num">Value</th><th class="num">Uses</th></tr></thead><tbody>${t.radius.map(x=>`<tr><td>${esc(x.name)}</td><td>Corner radius</td><td class="num">${x.value}px</td><td class="num">${u(x.name)}</td></tr>`).join('')}${t.spacing.map(x=>`<tr><td>${esc(x.name)}</td><td>Spacing</td><td class="num">${x.value}px</td><td class="num">–</td></tr>`).join('')}</tbody></table></div>`:''}
  <h5>CSS variables</h5><code class="css">${esc(rootCss(t))}</code><div><button type="button" class="btn ghost sm" data-copyvars>Copy CSS variables</button></div></section>`}
-function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter(c=>!c.done&&!c.draft),g=fs.filter(specGap).length,links=fs.reduce((a,f)=>a+f.layers.filter(l=>l.link).length,0),tk=tokens(fs),qs=lines(r.questions);
+function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter(c=>!c.done&&!c.draft),g=fs.filter(specGap).length,links=fs.reduce((a,f)=>a+f.layers.filter(l=>l.link).length,0),tk=tokens(fs);
  $('#ho').innerHTML=`<div class="ho-bar"><div><h2>${esc(p.name)}</h2>${r.summary?`<p>${esc(r.summary)}</p>`:''}</div><div class="ho-act"><button type="button" class="btn acc" data-spec ${S.busy||S.noClaude||!fs.length?'disabled':''}>${S.busy?'Claude is working…':'Write missing specs with Claude'}</button><button type="button" class="btn ghost" data-copymd>Copy as Markdown</button></div></div>
  <div class="facts"><div><b>${fs.length}</b><span>screens</span></div><div><b>${links}</b><span>prototype links</span></div><div class="${g?'warn':''}"><b>${g}</b><span>screens missing specs</span></div><div class="${open.length?'warn':''}"><b>${open.length}</b><span>open comments</span></div></div>
  <p class="small">Platform: ${esc(r.platform||'Not set')} · Last changed ${fmt(p.updated)}</p>
@@ -1286,34 +1351,36 @@ function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter
  ${systemHTML(p,fs)}<section><h3>Colours and type in the screens</h3><h5>Colours, most used first${tkN(p.tokens)?'. Values that aren’t a token are marked.':''}</h5><div class="sw">${tk.colors.map(([c,n])=>{const k=p.tokens&&p.tokens.colors.find(x=>x.value.toLowerCase()===c);return`<span><i style="background:${c}"></i>${esc(k?k.name:c)} · ${n}${tkN(p.tokens)&&!k?' · not a token':''}</span>`}).join('')}</div>
  <div class="scroll"><table><thead><tr><th>Text style (family size/line-height weight)</th><th class="num">Uses</th></tr></thead><tbody>${tk.type.map(([t,n])=>`<tr><td>${esc(t)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div></section>
  <section><h3>Screens</h3>${fs.map(frameSpec).join('')}</section>`:'<div class="empty-c"><h3>Nothing to hand off yet</h3><p class="mute">Once you have screens, this page becomes the spec for developers: every screen with its interactions, states, edge cases, acceptance criteria, colours, type and copy.</p><a class="btn acc" href="#design">Go to the design</a></div>'}
- ${p.research.length?`<section><h3>Personas and user testing</h3><dl class="req">${['persona','testing'].filter(k=>p.research.some(x=>x.kind===k)).map(k=>`<dt>${k==='persona'?'Personas':'User testing results'}</dt><dd>${esc(p.research.filter(x=>x.kind===k).map(x=>x.name+' ('+wordsOf(x.text).toLocaleString()+' words)').join('\n'))}</dd>`).join('')}</dl></section>`:''}
- <section><h3>Requirements</h3><dl class="req">${Object.keys(FL).filter(k=>k!=='questions'&&String(r[k]||'').trim()).map(k=>`<dt>${esc(FL[k].label)}</dt><dd>${esc(r[k])}</dd>`).join('')||'<dd class="mute">No requirements written yet.</dd>'}</dl></section>
- <section><h3>Open questions and notes</h3>${qs.length?`<ul>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}${open.length?`<ul>${open.map(c=>`<li><b>${esc(c.f&&F(c.f)?F(c.f).name:'Project')}${c.cat?' · '+esc(c.cat):''}:</b> ${esc(c.text)}</li>`).join('')}</ul>`:''}${p.dnotes.some(n=>!n.f)?`<h5>Project notes</h5><ul>${p.dnotes.filter(n=>!n.f).map(n=>`<li><span class="cat">${esc(n.type)}</span> ${esc(n.text)} <span class="small">(${esc(tgtLabel(n))})</span></li>`).join('')}</ul>`:''}${!qs.length&&!open.length&&!p.dnotes.some(n=>!n.f)?'<p class="mute">Nothing open.</p>':''}</section>`}
+ ${p.research.length?`<section><h3>Personas and research</h3><dl class="req">${['persona','testing'].filter(k=>p.research.some(x=>x.kind===k)).map(k=>`<dt>${k==='persona'?'Personas':'Research data'}</dt><dd>${esc(p.research.filter(x=>x.kind===k).map(x=>x.name+' ('+wordsOf(x.text).toLocaleString()+' words)').join('\n'))}</dd>`).join('')}</dl></section>`:''}
+ <section><h3>Requirements</h3><dl class="req">${Object.keys(FL).filter(k=>String(r[k]||'').trim()).map(k=>`<dt>${esc(FL[k].label)}</dt><dd>${esc(r[k])}</dd>`).join('')||'<dd class="mute">No requirements written yet.</dd>'}</dl></section>
+ <section><h3>Open comments and notes</h3>${open.length?`<ul>${open.map(c=>`<li><b>${esc(c.f&&F(c.f)?F(c.f).name:'Project')}${c.cat?' · '+esc(c.cat):''}:</b> ${esc(c.text)}</li>`).join('')}</ul>`:''}${p.dnotes.some(n=>!n.f)?`<h5>Project notes</h5><ul>${p.dnotes.filter(n=>!n.f).map(n=>`<li><span class="cat">${esc(n.type)}</span> ${esc(n.text)} <span class="small">(${esc(tgtLabel(n))})</span></li>`).join('')}</ul>`:''}${!open.length&&!p.dnotes.some(n=>!n.f)?'<p class="mute">Nothing open.</p>':''}</section>`}
 function markdown(){const p=P(),r=p.req,fs=ordered(),L=[],bl=a=>(a||[]).length?a.map(x=>'- '+x).join('\n'):'- Not written yet',tk=tokens(fs);
  L.push('# '+p.name,'',r.summary||'','','**Platform:** '+(r.platform||'Not set'),'','## Requirements','');
- Object.keys(FL).filter(k=>!['name','summary','platform'].includes(k)&&String(r[k]||'').trim()).forEach(k=>L.push('### '+FL[k].label,'',lines(r[k]).map(x=>'- '+x).join('\n'),''));
- if(p.research.length)L.push('## Personas and user testing','',p.research.map(x=>`- ${x.kind==='persona'?'Persona':'User testing'}: ${x.name}`).join('\n'),'');
+ Object.keys(FL).filter(k=>!['name','summary','platform'].includes(k)&&String(r[k]||'').trim()).forEach(k=>FL[k].type==='area'?L.push('### '+FL[k].label,'',k==='description'?String(r[k]).trim().replace(/\n/g,'  \n'):lines(r[k]).map(x=>(k==='ac'?'- [ ] ':'- ')+x).join('\n'),''):L.push(`**${FL[k].label}:** ${r[k]}`,''));
+ if(p.research.length)L.push('## Personas and research','',p.research.map(x=>`- ${x.kind==='persona'?'Persona':'Research'}: ${x.name}`).join('\n'),'');
  if(tkN(p.tokens))L.push('## Design system','','Source: '+(p.tokens.source||'import'),'','```css',rootCss(p.tokens),'```','');
  L.push('## Colours and type in the screens','','**Colours:** '+tk.colors.map(([c])=>c).join(', '),'','**Text styles:**',tk.type.map(([t])=>'- '+t).join('\n'),'','## Screens','');
  fs.forEach(f=>{const sp=f.spec||{};L.push('### '+f.name+` (${num(f.w)}×${num(f.h)})`,'',sp.purpose||'','','**Interactions**',f.layers.filter(l=>l.link&&F(l.link)).map(l=>`- Tap ${l.name} → ${F(l.link).name}`).join('\n')||'- None','','**States**',bl(sp.states),'','**Edge cases**',bl(sp.edge),'','**Acceptance criteria**',(sp.ac||[]).map(x=>'- [ ] '+x).join('\n')||'- Not written yet','','**Copy**',f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(t=>'- '+String(t.text).replace(/\n/g,' ')).join('\n')||'- None','')});
  const open=p.comments.filter(c=>!c.done&&!c.draft);if(open.length)L.push('## Open comments','',open.map(c=>`- ${c.f&&F(c.f)?F(c.f).name:'Project'}${c.cat?` [${c.cat}]`:''}: ${c.text}`).join('\n'),'');if(p.dnotes.length)L.push('## Designer notes','',p.dnotes.map(n=>`- ${n.f&&F(n.f)?F(n.f).name:'Project'} · ${n.type}: ${n.text}`).join('\n'),'');return L.join('\n')}
 
-const pct=p=>Math.round(KEYS.filter(k=>String(p.req[k]||'').trim()).length/KEYS.length*100);
-function fieldHtml(fl,v){const id='r-'+fl.id,h=fl.hint?` <small>${fl.hint}</small>`:'';v=v||'';
+const filled=(p,k)=>{const v=String(p.req[k]||'').trim();return!!v&&!(k==='description'&&v===DTPL.trim())};
+const pct=p=>Math.round(KEYS.filter(k=>filled(p,k)).length/KEYS.length*100);
+function fieldHtml(fl,v){const id='r-'+fl.id,h=(fl.req?' <small>Required</small>':'')+(fl.hint?` <small>${fl.hint}</small>`:'');v=v||'';
  if(fl.type==='select'){const o=fl.opts.includes(v)||!v?fl.opts:[v,...fl.opts];return`<label class="fld" for="${id}">${fl.label}<select id="${id}" data-r="${fl.id}">${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`}
  if(fl.type==='area')return`<label class="fld" for="${id}"><span>${fl.label}${h}</span><textarea id="${id}" data-r="${fl.id}" rows="${fl.rows||4}" placeholder="${esc(fl.ph||'')}">${esc(v)}</textarea></label>`;
- return`<label class="fld" for="${id}">${fl.label}<input id="${id}" data-r="${fl.id}" value="${esc(v)}" placeholder="${esc(fl.ph||'')}" autocomplete="off"></label>`}
+ return`<label class="fld${fl.wide?' wide':''}" for="${id}"><span>${fl.label}${h}</span><input id="${id}" data-r="${fl.id}"${fl.type?` type="${fl.type}"`:''}${fl.type==='number'?' min="0" step="any"':''}${fl.req?' aria-required="true"':''} value="${esc(v)}" placeholder="${esc(fl.ph||'')}" autocomplete="off"></label>`}
 const secHTML=(s,p)=>`<fieldset><legend>${s.sec}</legend><div class="grid${s.two?' two':''}">${s.fields.map(f=>fieldHtml(f,p.req[f.id])).join('')}</div></fieldset>`;
 function renderProfile(){const p=P();S.pfFor=p.id;
- $('#pff').innerHTML=`<div class="req-h"><div class="req-top"><h1>Project settings</h1><button type="button" class="btn ghost sm danger" data-delp>Delete project</button></div><p class="mute">The basics of this project. Claude reads these, with your requirements, every time it designs or changes a screen.</p>${p.sample?'<p class="sample-note">This is a sample project so you can try every part. Use New project to start your own.</p>':''}</div>`+secHTML(REQ[0],p)+`<fieldset><legend>Sharing</legend><div class="share-row"><div><p>${p.shared?'Shared with other designers':'Only you can see this project'}</p><p class="small">${p.sample?'This is a sample. Edit it first to make it your own, then you can share it.':ST.mode!=='db'?'Sign in to Claude to share projects with other designers.':'Shared projects show under “Other designers” on the Projects page. Others can play the prototype or make their own copy; they can’t change yours.'}</p></div><button type="button" class="btn ghost sm" data-pshare aria-pressed="${!!p.shared}" ${p.sample||ST.mode!=='db'?'disabled':''}>${p.shared?'Stop sharing':'Share with designers'}</button></div></fieldset>`;renderReady()}
+ $('#pff').innerHTML=`<div class="req-h"><div class="req-top"><h1>General</h1><button type="button" class="btn ghost sm danger" data-delp>Delete project</button></div><p class="mute">The basics of this project. Claude reads these, with your requirements, every time it designs or changes a screen.</p>${p.sample?'<p class="sample-note">This is a sample project so you can try every part. Use New project to start your own.</p>':''}</div>`+secHTML(REQ[0],p)+`<fieldset><legend>Sharing</legend><div class="share-row"><div><p>${p.shared?'Shared with other designers':'Only you can see this project'}</p><p class="small">${p.sample?'This is a sample. Edit it first to make it your own, then you can share it.':ST.mode!=='db'?'Sign in to Claude to share projects with other designers.':'Shared projects show under “Other designers” on the Projects page. Others can play the prototype or make their own copy; they can’t change yours.'}</p></div><button type="button" class="btn ghost sm" data-pshare aria-pressed="${!!p.shared}" ${p.sample||ST.mode!=='db'?'disabled':''}>${p.shared?'Stop sharing':'Share with designers'}</button></div></fieldset>`;renderReady()}
 const RS_ACCEPT='.txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.docx,.pdf,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 function rsBox(p,kind,title,hint){const items=p.research.filter(x=>x.kind===kind),er=S.rsErr&&S.rsErr.kind===kind?S.rsErr.msgs:[];
  return`<div class="rbox" data-kind="${kind}"><h4>${title}</h4><label class="drop"><input type="file" multiple accept="${RS_ACCEPT}" data-rsfile="${kind}" aria-label="Upload ${title.toLowerCase()}"><span>${S.rsBusy===kind?'Reading files…':`Drop files here or <u>choose files</u>`}</span></label>
  ${er.map(m=>`<p class="rs-err">${esc(m)}</p>`).join('')}
  ${items.length?`<ul class="rlist">${items.map(x=>`<li data-rsid="${esc(x.id)}"><div class="rl-r"><div class="rl-i"><span class="rl-n" title="${esc(x.name)}">${esc(x.name)}</span><span class="small">${wordsOf(x.text).toLocaleString()} words${x.trunc?' · trimmed to fit':''} · added ${fmt(x.ts)}</span></div><div class="rl-a"><button type="button" data-rsview aria-expanded="${S.rsOpen===x.id}">${S.rsOpen===x.id?'Hide':'View'}</button><button type="button" data-rsrm>Remove</button></div></div>${S.rsOpen===x.id?`<pre class="rl-pre">${esc(x.text.slice(0,4000))}${x.text.length>4000?'\n…':''}</pre>`:''}</li>`).join('')}</ul>`:`<p class="small" style="margin:0">${hint}</p>`}
  <details class="rpaste"><summary>Paste text instead</summary><input data-rsname placeholder="Title, e.g. ${kind==='persona'?'Persona: first-time member':'Round 2 interview notes'}" autocomplete="off" aria-label="Title"><textarea data-rstext rows="4" placeholder="Paste the text here" aria-label="Text"></textarea><button type="button" class="btn ghost sm" data-rspaste>Add</button></details></div>`}
-const resHTML=p=>`<fieldset id="res"><legend>Personas and user testing</legend><div class="grid"><p class="small" style="margin:0">Upload your personas and user testing results. Claude reads them every time it designs. In the Design chat, switch to Discuss to talk them and your design reasoning through with Claude.</p><div class="grid two">${rsBox(p,'persona','Personas','No personas yet.')}${rsBox(p,'testing','User testing results','No test results yet.')}</div><p class="small" style="margin:0">Text files, Word (.docx), and PDFs that contain selectable text. For scanned PDFs, paste the text instead.</p></div></fieldset>`;
-function renderRes(){const el=$('#res');if(el&&S.view==='requirements')el.outerHTML=resHTML(P())}
+const resHTML=p=>`<fieldset id="res" aria-label="Uploads"><div class="grid two">${rsBox(p,'persona','Personas','Who you’re designing for: goals, habits and frustrations.')}${rsBox(p,'testing','Research data','What you’ve learned: user testing results, interviews, surveys.')}</div><p class="small" style="margin:16px 0 0">Text files, Word (.docx), and PDFs that contain selectable text. For scanned PDFs, paste the text instead.</p></fieldset>`;
+function renderResearch(){$('#rsf').innerHTML=`<div class="req-h"><h1>Personas and research</h1><p class="mute">Add your personas and research data. Claude reads them every time it designs, and you can talk them through in the Design chat by switching to Discuss.</p></div>${resHTML(P())}`}
+function renderRes(){const el=$('#res');if(el&&S.view==='research')el.outerHTML=resHTML(P())}
 async function unzipEntry(buf,name){const dv=new DataView(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw new Error('zip');
  let o=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true),td=new TextDecoder();
  for(let k=0;k<n;k++){if(dv.getUint32(o,true)!==0x02014b50)break;const m=dv.getUint16(o+10,true),cs=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lh=dv.getUint32(o+42,true),fn=td.decode(new Uint8Array(buf,o+46,nl));
@@ -1353,25 +1420,62 @@ async function uploadResearch(kind,files){const p=P(),msgs=[];S.rsBusy=kind;S.rs
  for(const f of[...files]){let t;try{t=await readResearch(f)}catch(e){msgs.push(`${f.name}: ${e.message==='type'?'this file type can’t be read. Use text, Word (.docx) or PDF, or paste the text.':e.message==='too big'?'this file is over 20 MB.':e.message==='pdf'?'no readable text found. If it is scanned, paste the text instead.':'this file couldn’t be read. Try saving it again, or paste the text.'}`);continue}
   const w=addResearch(p,kind,f.name,t,f.size);if(w)msgs.push(`${f.name} ${w}.`)}
  S.rsBusy=null;S.rsErr=msgs.length?{kind,msgs}:null;markDirty();if(P()===p)renderRes()}
-function renderReq(){const p=P();S.reqFor=p.id;
- $('#reqf').innerHTML=`<div class="req-h"><h1>Requirements</h1><p class="mute">Describe the problem, the people and the rules. Claude reads this every time it designs or changes a screen.</p></div>`+
- REQ.slice(1).map(s=>secHTML(s,p)+(s.sec==='People'?resHTML(p):'')).join('');renderReady()}
-function renderReady(){const p=P(),miss=KEYS.filter(k=>!String(p.req[k]||'').trim()),v=pct(p),has=p.design.frames.length;
+const DTPL='As a [user], I want [goal], so that [benefit].\n\nBackground\n\n\nIn scope\n\n\nOut of scope\n';
+const LREL=['relates to','blocks','is blocked by','duplicates','is duplicated by','clones','is cloned by'];
+const RLN={ac:['Acceptance criterion','Add something that must be true, then press Enter'],links:['Linked work item','Key or title, e.g. APP-14']};
+const linkParts=v=>{const r=LREL.find(x=>v.toLowerCase().startsWith(x+' '));return r?[r,v.slice(r.length+1)]:[LREL[0],v]};
+function rlRow(k,v){const n=!v,[lab,ph]=RLN[k],[rel,txt]=k==='links'?linkParts(v||''):['',v||''];
+ return`<div class="rli${n?' rli-add':''}">${k==='links'?`<select data-rlrel aria-label="How it is linked">${LREL.map(x=>`<option${x===rel?' selected':''}>${x}</option>`).join('')}</select><input data-rli aria-label="${lab}" placeholder="${ph}" value="${esc(txt)}" autocomplete="off">`:`<textarea data-rli rows="1" aria-label="${lab}" placeholder="${ph}">${esc(txt)}</textarea>`}<button type="button" data-rlx aria-label="Remove">×</button></div>`}
+const rlHTML=(k,v)=>`<div class="rl" data-rl="${k}">${lines(v).map(x=>rlRow(k,x)).join('')+rlRow(k,'')}</div>`;
+// Firefox and older Safari don't size a textarea to its text, so do it here.
+const GROW=!(window.CSS&&CSS.supports&&CSS.supports('field-sizing','content'));
+function grow(el){if(!GROW||!el||el.tagName!=='TEXTAREA')return;el.style.height='auto';el.style.height=el.scrollHeight+3+'px'}
+function rlSync(box){const rows=[...box.children],k=box.dataset.rl;
+ rows.forEach((r,i)=>r.classList.toggle('rli-add',i===rows.length-1&&!r.querySelector('[data-rli]').value.trim()));
+ if(!box.lastElementChild.classList.contains('rli-add'))box.insertAdjacentHTML('beforeend',rlRow(k,''));
+ rlId(box);P().req[k]=[...box.children].map(r=>{const v=r.querySelector('[data-rli]').value.trim(),s=r.querySelector('[data-rlrel]');return v&&(s?s.value+' '+v:v)}).filter(Boolean).join('\n');markDirty();renderReady()}
+// The empty last row is where "Still to do" links land.
+function rlId(box){box.querySelectorAll('[data-rli]').forEach(i=>i.removeAttribute('id'));box.lastElementChild.querySelector('[data-rli]').id='r-'+box.dataset.rl}
+const DMAIN=['issuetype','status','priority','assignee','duedate','points','parent'];
+// Placeholder address: swap in the real ticket link when Jira is connected.
+const JIRA='https://jira.example.com/browse/APP-12';
+function detRow(k,p){const f=FL[k],v=p.req[k]||'',at=`id="r-${k}" data-r="${k}"`;
+ return`<label class="rqd" for="r-${k}"><span>${f.label}</span>${f.type==='select'?`<select ${at}>${(f.opts.includes(v)||!v?f.opts:[v,...f.opts]).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input ${at} value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.type?` type="${f.type}"`:''}${f.type==='number'?' min="0" step="any"':''} autocomplete="off">`}</label>`}
+function renderReq(){const p=P(),r=p.req;S.reqFor=p.id;
+ $('#reqf').innerHTML=`<div class="req-h"><h1>Requirements</h1><p class="mute">Say what you need and how you’ll know it’s done. Claude reads this every time it designs.</p></div>
+ <div class="rq-main">
+ <div class="rq-f"><div class="rq-l"><label for="r-summary">Summary</label></div><p id="h-sum">What needs to be done, in one line</p><input id="r-summary" data-r="summary" aria-required="true" aria-describedby="h-sum" value="${esc(r.summary||'')}" placeholder="e.g. Members can book a class from their phone" autocomplete="off"></div>
+ <div class="rq-f"><div class="rq-l"><label for="r-description">Description</label><button type="button" class="lnk" data-dtpl ${String(r.description||'').trim()?'hidden':''}>Start from a template</button></div><p id="h-desc">Who it’s for, why it matters, and anything the design has to respect</p><textarea id="r-description" data-r="description" rows="8" aria-describedby="h-desc" placeholder="As a member, I want to…, so that…">${esc(r.description||'')}</textarea></div>
+ <div class="rq-f" role="group" aria-labelledby="l-ac"><div class="rq-l"><span id="l-ac">Acceptance criteria</span></div><p>What must be true for this to be done</p>${rlHTML('ac',r.ac)}</div>
+ <div class="rq-f"><div class="rq-l"><span>Personas and research</span></div><a class="rq-res" href="#research"><span id="rq-rs"></span><span>Open</span></a></div>
+ <div class="rq-f" role="group" aria-labelledby="l-links"><div class="rq-l"><span id="l-links">Linked work items</span></div><p>Other tickets this depends on or affects</p>${rlHTML('links',r.links)}</div>
+ </div>
+ <aside class="rq-side"><div class="rq-card" id="rq-next"></div>
+ <div class="rq-card"><h3>Details</h3>${DMAIN.map(k=>detRow(k,p)).join('')}<a class="rq-jira" href="${JIRA}" target="_blank" rel="noopener">Open in Jira<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5L7.5 8.5"/></svg></a></div></aside>`;
+ $$('#reqf [data-rl]').forEach(rlId);$$('#reqf textarea').forEach(grow);renderReady()}
+function renderNext(){const el=$('#rq-next');if(!el)return;const p=P(),rc=k=>p.research.filter(x=>x.kind===k).length,np=rc('persona'),nr=rc('testing');
+ $('#rq-rs').textContent=np+nr?[np&&`${np} persona ${np===1?'file':'files'}`,nr&&`${nr} research ${nr===1?'file':'files'}`].filter(Boolean).join(', '):'Nothing added yet';const ks=['summary','description','ac'],ok=k=>filled(p,k),left=ks.filter(k=>!ok(k)).length,has=p.design.frames.length;
+ const h=`<h3>${left?'Before you design':'Ready to design'}</h3><ul class="rq-steps">${ks.map(k=>`<li><button type="button" class="${ok(k)?'done':''}" data-focus="${k}" aria-label="${FL[k].label}: ${ok(k)?'filled in':'still to do'}"><i>${ok(k)?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>':''}</i><span>${FL[k].label}</span></button></li>`).join('')}</ul>
+ ${S.noClaude?`<a class="btn acc" href="#design">${has?'Open the design':'Start designing'}</a>`:`<button class="btn ${left===ks.length?'ghost':'acc'}" type="button" data-gen>${has?'Update the screens':'Design screens with Claude'}</button><a class="btn ghost" href="#design">${has?'Open the design':'Start on a blank canvas'}</a>`}${left?'<p class="small">You can start now and fill these in later.</p>':''}`;
+ if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+function renderReady(){renderNext();const p=P(),miss=KEYS.filter(k=>!filled(p,k)),v=pct(p),has=p.design.frames.length;
  $('#ready').innerHTML=`<div class="rd"><h3>Ready to design</h3><div class="meter"><i style="width:${v}%"></i></div><p><b>${v}%</b> of the key fields are filled.</p>
  ${miss.length?`<p class="small">Still empty:</p><ul class="miss">${miss.map(k=>`<li><button type="button" data-focus="${k}">${esc(FL[k].label)}</button></li>`).join('')}</ul>`:'<p class="small">Everything Claude needs is here.</p>'}
  <button class="btn acc" type="button" data-gen ${S.noClaude?'disabled':''}>${has?'Update the screens from these':'Design screens with Claude'}</button><a class="btn ghost" href="#design">${has?'Open the design':'Start on a blank canvas'}</a>
  <p class="small">Claude also reads your comments and notes with every message.</p></div>`}
 
-const VIEWS=['projects','profile','requirements','design','handoff'];
+const VIEWS=['projects','profile','requirements','research','design','handoff'],SETV=['profile','requirements','research'];
 function renderProj(){$('#proj').innerHTML=S.projects.filter(p=>!p.ext).slice().sort((a,b)=>b.updated-a.updated).map(p=>`<option value="${esc(p.id)}"${p.id===S.cur?' selected':''}>${esc(p.name||'Untitled project')}</option>`).join('')}
-function renderTabs(){const p=P(),m={projects:'',profile:'',requirements:'',design:'',handoff:''};$$('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===S.view);a.querySelector('small').textContent=m[a.dataset.v]})}
+function renderTabs(){const p=P(),m={projects:'',profile:'',requirements:'',design:'',handoff:''};const st=SETV.includes(S.view);document.body.toggleAttribute('data-set',st);$$('#snav a').forEach(a=>{const on=a.dataset.s===S.view;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===(st?'profile':S.view));a.querySelector('small').textContent=m[a.dataset.v]})}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1800)}
 function renderDesign(){renderWorld();renderPanels()}
 function route(){const h=location.hash.slice(1);if(RO()&&h!=='design')try{history.replaceState(null,'','#design')}catch(e){}S.view=RO()?'design':VIEWS.includes(h)?h:'projects';show()}
 function show(){VIEWS.forEach(v=>$('#v-'+v).hidden=v!==S.view);document.body.dataset.view=S.view;renderTabs();
  if(S.view==='projects'){renderProjects();return}
  if(S.view==='profile'){if(S.pfFor!==S.cur)renderProfile();else renderReady()}
- else if(S.view==='requirements'){if(S.reqFor!==S.cur)renderReq()}
+ else if(S.view==='requirements'){if(S.reqFor!==S.cur)renderReq();else renderReady()}
+ else if(S.view==='research')renderResearch()
  else if(S.view==='design'){setTool(S.tool);renderDesign();if(S.fitFor!==S.cur)fitAll();else applyView()}else renderHandoff()}
 function openProject(id){S.figMsg=S.tkMsg=S.figUrl=null;S.lastF=null;S.pend={comment:null,note:null};S.pinFor=null;S.hl=null;S.ckOn=null;S.cthread=null;S.editNote=null;S.noteHi=null;S.ctext=S.ntext='';S.cur=id;S.sel=null;S.openC=null;S.fitFor=null;S.reqFor=null;S.pfFor=null;renderProj();show()}
 function confirmDlg(msg,ok,yes){const d=$('#dlg');$('#dlg-t').textContent=msg;$('#dlg-x').hidden=true;$('#dlg-ok').hidden=false;$('#dlg-ok').textContent=yes||'Delete';$('#dlg-no').textContent='Cancel';$('#dlg-ok').onclick=()=>{d.close();ok()};$('#dlg-no').onclick=()=>d.close();d.showModal()}
@@ -1394,14 +1498,24 @@ document.addEventListener('input',e=>{if(e.target.id==='cwho'){S.who=e.target.va
 window.addEventListener('hashchange',route);
 $('#proj').addEventListener('change',e=>openProject(e.target.value));
 $('#newp').addEventListener('click',()=>{const p=blank();S.projects.push(p);S.cur=p.id;markDirty();openProject(p.id);if(location.hash!=='#profile')location.hash='#profile';setTimeout(()=>{const i=$('#r-name');if(i){i.select();i.focus()}},50)});
-$('#reqf').addEventListener('submit',e=>e.preventDefault());
+['#reqf','#rsf'].forEach(f=>$(f).addEventListener('submit',e=>e.preventDefault()));
 $('#pjv').addEventListener('input',e=>{if(e.target.id==='pjq'){S.pj.q=e.target.value;renderPjGrid()}});
 const reqIn=e=>{const k=e.target.dataset.r;if(!k)return;const p=P();p.req[k]=e.target.value;if(k==='name'){p.name=e.target.value.trim()||'Untitled project';renderProj()}markDirty();renderReady();renderTabs()};
 $('#reqf').addEventListener('input',reqIn);
-$('#reqf').addEventListener('change',e=>{const k=e.target.dataset.rsfile;if(!k||!e.target.files.length)return;const fs=[...e.target.files];e.target.value='';uploadResearch(k,fs)});
-['dragenter','dragover'].forEach(t=>$('#reqf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.add('over')}));
-['dragleave','drop'].forEach(t=>$('#reqf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.remove('over')}));
-$('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P(),li=t.closest('[data-rsid]'),x=li&&p.research.find(z=>z.id===li.dataset.rsid);
+$('#reqf').addEventListener('input',e=>{const t=e.target,box=t.closest('[data-rl]');
+ if(box){if(t.matches('textarea')&&t.value.includes('\n')){const a=lines(t.value),row=t.closest('.rli');t.value=a.shift()||'';let at=row;a.forEach(x=>{at.insertAdjacentHTML('afterend',rlRow(box.dataset.rl,x));at=at.nextElementSibling});rlSync(box);at.querySelector('[data-rli]').focus();box.querySelectorAll('textarea').forEach(grow);return}rlSync(box)}
+ grow(t);if(t.id==='r-description')$('[data-dtpl]').hidden=!!t.value.trim();});
+$('#reqf').addEventListener('keydown',e=>{const t=e.target;if(!t.matches('[data-rli]')||e.isComposing)return;const row=t.closest('.rli'),box=row.parentElement,go=r=>r&&r.querySelector('[data-rli]').focus();
+ if(e.key==='Enter'){e.preventDefault();if(!t.value.trim())return;const nx=row.nextElementSibling;if(nx&&nx.querySelector('[data-rli]').value.trim())row.insertAdjacentHTML('afterend',rlRow(box.dataset.rl,''));go(row.nextElementSibling)}
+ else if(e.key==='Backspace'&&!t.value&&row.previousElementSibling){e.preventDefault();const pv=row.previousElementSibling;if(row.nextElementSibling)row.remove();rlSync(box);go(pv)}});
+$('#rsf').addEventListener('change',e=>{const k=e.target.dataset.rsfile;if(!k||!e.target.files.length)return;const fs=[...e.target.files];e.target.value='';uploadResearch(k,fs)});
+['dragenter','dragover'].forEach(t=>$('#rsf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.add('over')}));
+['dragleave','drop'].forEach(t=>$('#rsf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.remove('over')}));
+$('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if('rlx' in d){const row=t.closest('.rli'),box=row.parentElement,nx=row.nextElementSibling;row.remove();rlSync(box);(nx&&nx.isConnected?nx:box.lastElementChild).querySelector('[data-rli]').focus();return}
+ if('dtpl' in d){const ta=$('#r-description');ta.value=DTPL;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();ta.setSelectionRange(5,11);return}
+});
+$('#rsf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,p=P(),li=t.closest('[data-rsid]'),x=li&&p.research.find(z=>z.id===li.dataset.rsid);
  if('rsview' in d&&x){S.rsOpen=S.rsOpen===x.id?null:x.id;renderRes();return}
  if('rsrm' in d&&x){confirmDlg(`Remove “${x.name}”? Claude will stop using it.`,()=>{p.research=p.research.filter(z=>z!==x);S.rsErr=null;markDirty();renderRes()},'Remove');return}
  if('rspaste' in d){const box=t.closest('.rbox'),ti=box.querySelector('[data-rsname]'),tx=box.querySelector('[data-rstext]');if(!tx.value.trim()){tx.focus();return}
@@ -1567,8 +1681,8 @@ cap('dictation').then(d=>{if(!d)return;dict=d;$('#mic').hidden=false;
  d.onState(({state})=>{dictOn=state==='listening';const m=$('#mic');m.classList.toggle('on',dictOn);m.setAttribute('aria-label',dictOn?'Stop dictating':'Dictate');if(!dictOn&&dictBase)$('#ci').value=dictBase})});
 $('#mic').addEventListener('click',()=>{if(!dict)return;if(dictOn){dict.stop().catch(()=>{});return}dictBase=$('#ci').value;dict.start().catch(e=>{if(e&&e.code==='not_granted'){$('#mic').hidden=true;toast('Microphone not allowed. You can still type.')}})});
 
-S.projects=[sampleProject(),...demoProjects()].filter(p=>!S.hide.has(p.id));if(!S.projects.length)S.projects.push(blank());S.cur=S.projects[0].id;renderProj();route();
-cap('sample').then(s=>{if(!s){S.noClaude=true;if(S.view==='design')renderPanels();else if(S.view==='profile')renderReady();else renderHandoff()}});
+S.projects=[sampleProject(),...demoProjects()].map(jiraReq).filter(p=>!S.hide.has(p.id));if(!S.projects.length)S.projects.push(blank());S.cur=S.projects[0].id;renderProj();route();
+cap('sample').then(s=>{if(!s){S.noClaude=true;if(S.view==='design')renderPanels();else if(S.view==='profile'||S.view==='requirements')renderReady();else if(S.view==='handoff')renderHandoff()}});
 initStore().then(list=>{S.reqFor=S.pfFor=null;S.fitFor=null;const real=(list||[]).filter(valid).map(x=>normalize(clone(x))),mine=S.projects.filter(p=>!p.sample),own=[...mine,...real],samples=S.projects.filter(p=>p.sample&&!S.hide.has(p.id)&&!own.some(o=>o.id===p.id||o.name===p.name));
  if(real.length||mine.length){S.projects=[...mine,...real.filter(r=>!mine.some(m=>m.id===r.id)),...samples];const cp=S.projects.find(p=>p.id===S.cur);if(!cp||cp.sample){S.cur=S.projects.filter(p=>!p.sample).sort((a,b)=>b.updated-a.updated)[0].id;S.sel=null;S.fitFor=null;S.reqFor=null;S.pfFor=null}}
  S.projects=S.projects.filter(p=>!(p.sample&&S.hide.has(p.id)));if(!S.projects.length)S.projects.push(blank());if(!S.projects.some(p=>p.id===S.cur)){S.cur=S.projects[0].id;S.sel=null;S.fitFor=null;S.reqFor=null;S.pfFor=null}
