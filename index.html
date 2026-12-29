@@ -11,13 +11,13 @@
 /* VOICE a working design tool: quiet chrome, the user's screens are the colour
    IDEA a designer's studio: brief on the wall, artboards on the table, a spec sheet for engineering
    PICTURE the infinite canvas itself with live frames, selection handles, prototype noodles and comment pins
-   COLOUR light header band, neutral panels, darkened logo teal for buttons with white labels, logo coral for comment and note numbers, magenta for comments and Claude
+   COLOUR light header band, neutral panels, slate #5E686F for buttons with white labels, logo coral for comment and note numbers, magenta for comments and Claude
    TYPE Red Hat Display 700 + Red Hat Text for chrome; Inter / Roboto inside designs
    LAYOUT projects: latest project large, the rest as a list; editor: full canvas with floating layers and properties; phone: stacked */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#6e6e6e,#9a9a9a);
 --line:light-dark(#e2e2e2,#2c2c2c);--panel:light-dark(#f4f4f4,#1a1a1a);--card:light-dark(#ffffff,#161616);
---cvbg:light-dark(#ebebeb,#1f1f1f);--band:#111111;--btn:#1f747a;--btnh:#1a6167;--onbtn:#ffffff;--out:light-dark(#1f747a,#5bbfc7);--outh:light-dark(#e6f3f4,#1b3335);--num:#ef6262;--onnum:#111111;
+--cvbg:light-dark(#ebebeb,#1f1f1f);--band:#111111;--btn:#5e686f;--btnh:#4c555b;--onbtn:#ffffff;--out:light-dark(#5e686f,#b4bdc3);--outh:light-dark(#eceeef,#2b3034);--num:#ef6262;--onnum:#111111;
 --acc:light-dark(#111111,#f2f2f2);--onacc:light-dark(#ffffff,#111111);--acc2:light-dark(#ececec,#262626);
 --sel:light-dark(#111111,#e0e0e0);--selb:light-dark(#e9e9e9,#2a2a2a);--wire2:light-dark(#c4c4c4,#444444);
 --fd:"Red Hat Display",system-ui,sans-serif;--ft:"Red Hat Text",system-ui,sans-serif}
@@ -477,7 +477,10 @@ button.tkrow:hover{background:var(--panel)}
 .pj-x .btn{min-height:32px;padding:0 12px;font-size:12px}
 .pj-empty{margin-top:14px;padding:56px 16px;text-align:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:12px;display:grid;gap:10px;justify-items:center}
 .star{background:none;border:0;cursor:pointer;font-size:18px;color:var(--mute);padding:0;line-height:1;width:28px;height:28px}
-.star.on{color:var(--ink)}
+.star{display:inline-grid;place-items:center}
+.star svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.star:hover,.star.on{color:var(--ink)}
+.star.on svg{fill:currentColor}
 .tag{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute)}
 body[data-view=projects] :is(.proj,.present,.tabs){display:none}
 @media(max-width:1280px){.bname{display:none}.proj select{max-width:170px}.tabs a{padding:8px 11px}.tabs a small{display:none}}
@@ -921,7 +924,8 @@ function renderProjects(){if(S.view!=='projects')return;const box=$('#pjv'),mine
  $('#pjcats').innerHTML=[['recent','Most recent'],['fav',`Favorites${nf?' '+nf:''}`]].map(([k,t])=>`<button type="button" data-pjcat="${k}" aria-pressed="${S.pj.cat===k}" class="${S.pj.cat===k?'on':''}">${t}</button>`).join('');
  renderPjGrid()}
 const narrowMQ=matchMedia('(max-width:900px)');narrowMQ.addEventListener('change',()=>{renderProjects();if(S.view==='design')fitAll()});
-function pjStar(x){const fav=S.favs.has(x.k),t=fav?'Remove from favorites':'Add to favorites';return`<button type="button" class="star${fav?' on':''}" data-pjfav="${esc(x.k)}" aria-pressed="${fav}" aria-label="${t}: ${esc(x.name)}" title="${t}">${fav?'★':'☆'}</button>`}
+const HEART='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.8S3 12.7 3 7.9A3.8 3.8 0 0 1 10 5.9a3.8 3.8 0 0 1 7 2c0 4.8-7 8.9-7 8.9z"/></svg>';
+function pjStar(x){const fav=S.favs.has(x.k),t=fav?'Remove from favorites':'Add to favorites';return`<button type="button" class="star${fav?' on':''}" data-pjfav="${esc(x.k)}" aria-pressed="${fav}" aria-label="${t}: ${esc(x.name)}" title="${t}">${HEART}</button>`}
 function pjTags(p){return(p&&p.sample?'<span class="tag">Sample</span>':'')+(p&&p.shared?'<span class="tag">Shared</span>':'')}
 const pjCount=x=>`${x.screens} ${x.screens===1?'screen':'screens'}`;
 // The latest project, shown large above the list. Search, Favorites and Other designers show the list alone.
@@ -931,7 +935,7 @@ function pjFeature(x){const k=esc(x.k),n=narrowMQ.matches;return`<section class=
 function renderPjGrid(){const g=$('#pjgrid'),ft=$('#pjfeat');if(!g)return;const mine=S.pj.tab==='mine';ft.innerHTML='';
  if(!mine&&!Array.isArray(S.others)){const st=S.others;g.innerHTML=`<div class="pj-empty">${st==='loading'||st==null?'Loading other designers’ projects…':st==='error'?'Couldn’t load other designers’ projects.<button type="button" class="btn ghost sm" data-pjretry>Try again</button>':'Other designers’ projects show here when you’re signed in to Claude and this page is shared with your team.'}</div>`;return}
  const l=pjList();
- if(!l.length){g.innerHTML=`<div class="pj-empty">${S.pj.q.trim()?'No prototypes match your search.':S.pj.cat==='fav'?'No favorites yet. Click ☆ on a project to add it here.':mine?'No projects yet.<button type="button" class="btn acc sm" data-pjnew>New project</button>':'No one has shared a project yet. Designers can share one from their own Projects page with “Share with designers”.'}</div>`;return}
+ if(!l.length){g.innerHTML=`<div class="pj-empty">${S.pj.q.trim()?'No prototypes match your search.':S.pj.cat==='fav'?'No favorites yet. Click the heart on a project to add it here.':mine?'No projects yet.<button type="button" class="btn acc sm" data-pjnew>New project</button>':'No one has shared a project yet. Designers can share one from their own Projects page with “Share with designers”.'}</div>`;return}
  const top=mine&&S.pj.cat!=='fav'&&!S.pj.q.trim()?l.shift():null;if(top)ft.innerHTML=pjFeature(top);
  g.innerHTML=l.map(x=>{const k=esc(x.k),dis=x.screens?'':'disabled';return`<article class="pj-r${mine?' mine':''}"><button type="button" class="pj-t" data-pjopen="${k}" tabindex="-1" aria-hidden="true">${thumbHTML(x.thumb,narrowMQ.matches?72:92,60,4)}</button>
  <button type="button" class="pj-n" data-pjopen="${k}" aria-label="${mine?'Open':'Play'} ${esc(x.name)}"><b title="${esc(x.name)}">${esc(x.name)}</b><span class="pj-m">${mine?'':`<span>${esc(x.author)}</span>`}${pjTags(x.p)}</span></button>
