@@ -4,6 +4,8 @@
 // variable set in the Vercel project settings. The password never lives in
 // this repository. If SITE_PASSWORD is not set, the site stays locked.
 
+declare const process: { env: Record<string, string | undefined> };
+
 const REALM = 'Aroosha Design Studio';
 
 function locked(status: number, body: string, extra: Record<string, string> = {}) {
