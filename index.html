@@ -102,9 +102,6 @@ body[data-set] #reqf{justify-content:start}
 #rsf{max-width:860px}
 #rsf fieldset{border:0;margin:20px 0 0;padding:0}
 #rsf .drop{padding:28px 12px}
-.rq-res{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:7px;padding:10px 12px;color:var(--ink);text-decoration:none}
-.rq-res:hover{border-color:var(--sel)}
-.rq-res span+span{color:var(--mute);font-size:12px}
 .scroll-v{overflow:auto}
 .req-wrap{display:grid;grid-template-columns:minmax(0,760px) 320px;gap:40px;justify-content:center;padding:36px max(4vw,16px) 64px}
 .req-h h1{font-size:28px;margin:0}
@@ -149,11 +146,9 @@ legend{font:700 16px var(--fd);letter-spacing:-.02em;padding:0 12px 0 0}
 .req-foot{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
 #ready{position:sticky;top:24px;align-self:start}
 .rq-wrap{padding:32px max(4vw,16px) 64px}
-#reqf{display:grid;grid-template-columns:minmax(0,680px) 300px;gap:24px 48px;justify-content:center;align-items:start}
+#reqf{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,760px);gap:24px 32px;justify-content:center;align-items:start}
+#lkbox{position:sticky;top:24px}
 #reqf .req-h{grid-column:1/-1}
-.rq-main{display:grid;gap:28px}
-.rq-main fieldset{border:0;margin:0;padding:0}
-.rq-main .grid{margin-top:8px}
 .rq-f{display:grid;gap:6px}
 .rq-l{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .rq-l label,.rq-l span:first-child{font:400 13px var(--fd)}
@@ -173,44 +168,52 @@ legend{font:700 16px var(--fd);letter-spacing:-.02em;padding:0 12px 0 0}
 .rli button{flex:none;width:26px;height:26px;margin-top:3px;border:0;border-radius:5px;background:none;color:var(--mute);cursor:pointer}
 .rli button:hover{background:var(--panel);color:var(--ink)}
 .rli.rli-add button{visibility:hidden}
-.rq-side{position:sticky;top:24px;display:grid;gap:16px}
-.rq-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px}
-.rq-card h3{font-size:13px;margin:0 0 8px}
-.rq-steps{list-style:none;margin:0 0 12px;padding:0;display:grid}
-.rq-steps button{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
-.rq-steps button:hover span{text-decoration:underline;text-underline-offset:2px}
-.rq-steps .done{color:var(--mute)}
-.rq-steps i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--wire2);display:grid;place-items:center}
-.rq-steps .done i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.rq-steps svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2}
-.rq-card .btn{width:100%}
-.rq-card .btn+.btn,.rq-card .btn+.small{margin:8px 0 0}
 .rqd{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px;min-height:32px}
 .rqd>span{font-size:12px;color:var(--mute)}
 .rqd input,.rqd select{border-color:transparent;background:transparent;padding:5px 6px}
 .rqd input:hover,.rqd select:hover{border-color:var(--line)}
 .rqd input:focus,.rqd select:focus{border-color:var(--sel);background:var(--card)}
+.rq-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rq-go{display:flex;gap:8px;flex-wrap:wrap}
 .lk-add{display:flex;gap:8px}
 .lk-add input{flex:1;min-height:36px}
 .lk-n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .lk-msg{margin:0;font-size:12px;color:var(--ink)}
 .lk-msg:empty{display:none}
-.lk-list{display:grid;grid-template-columns:auto auto minmax(0,1fr) 104px 28px;column-gap:8px;list-style:none;margin:4px 0 0;padding:0;border:1.5px solid var(--line);border-radius:7px;background:var(--card)}
-.lk-list li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:5px 6px 5px 12px}
-.lk-list li+li{border-top:1px solid var(--line)}
-.lk-app{font-size:12px;color:var(--mute)}
-.lk-go{display:inline-flex;align-items:center;gap:5px;min-height:28px;color:var(--ink);text-underline-offset:2px;font-weight:500;white-space:nowrap}
+.lk-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.lk-list button{display:grid;gap:2px;width:100%;border:0;border-radius:8px;background:none;padding:9px 12px;text-align:left;cursor:pointer}
+.lk-list button:hover{background:var(--panel)}
+.lk-list button[aria-current=true]{background:var(--selb)}
+.lk-list b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-list small{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-list li:first-child:not(:last-child){border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.lk-go{display:inline-flex;align-items:center;gap:5px;color:var(--ink);text-underline-offset:2px}
 .lk-go svg{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}
-.lk-list input,.lk-list select{border-color:transparent;background:transparent;padding:5px 6px}
-.lk-list input:hover,.lk-list select:hover{border-color:var(--line)}
-.lk-list input:focus,.lk-list select:focus{border-color:var(--sel);background:var(--card)}
-.lk-list ::placeholder{color:var(--mute);opacity:1}
-.lk-list button{width:28px;height:28px;border:0;border-radius:5px;background:none;color:var(--mute);cursor:pointer}
-.lk-list button:hover{background:var(--panel);color:var(--ink)}
-.lk-ho{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#rqp{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:24px;display:grid;gap:24px;align-content:start}
+.rqp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.rqp-h h2{font-size:20px;overflow-wrap:anywhere}
+.rqp-h div{display:flex;gap:16px;font-size:13px}
+.rqp-h .lnk{font-size:13px}
+#rqp h3{font-size:15px}
+.rqs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rqs li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:6px}
+.rqs .rqs-t{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:grid;gap:2px}
+.rqs .rqs-t:hover b{text-decoration:underline;text-underline-offset:2px}
+.rqs b{font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.rqs small{font-size:12px;color:var(--mute)}
+.rqs ul{margin:0;padding-left:18px;list-style:disc}
+.rqs ul li{display:list-item;border:0;padding:1px 0;overflow-wrap:anywhere}
+.rqs p{margin:0;font-size:12px;color:var(--mute)}
+.rqd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-top:8px}
+.rq-more summary{cursor:pointer;font:400 13px var(--fd)}
+.rq-more>.rq-f{margin-top:20px}
+.lk-ho{display:grid;gap:20px}
+.lk-ho h4{font-size:14px;margin:0 0 6px}
 .lk-ho a{color:var(--ink);text-underline-offset:2px;overflow-wrap:anywhere}
-@media(max-width:600px){.lk-list{grid-template-columns:minmax(0,1fr) 112px 32px}.lk-list li{padding:8px 6px 8px 10px}.lk-app{display:none}.lk-list li input{grid-column:1/-1;grid-row:2}.lk-list button{width:32px;height:32px}}
-@media(max-width:1000px){#reqf{grid-template-columns:minmax(0,680px)}.rq-side{position:static}}
+.lk-ho p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lk-ho ul{margin:0;padding-left:18px}
+@media(max-width:900px){#reqf{grid-template-columns:minmax(0,1fr)}#lkbox{position:static}#rqp{padding:18px 16px}}
+@media(max-width:600px){.rqd-g{grid-template-columns:minmax(0,1fr)}}
 .rd{background:var(--panel);border-radius:20px;padding:22px;display:grid;gap:12px}
 .rd h3{font-size:13px}
 .rd p{margin:0}
@@ -1308,7 +1311,7 @@ function screensCtx(p,max){return p.design.frames.map(f=>`- ${f.name} (${f.id}):
 function context(p){const req={};Object.keys(FL).forEach(k=>{if(String(p.req[k]||'').trim())req[FL[k].label]=p.req[k]});
  const d=p.design,des={start:d.start,frames:d.frames.map(f=>({id:f.id,name:f.name,w:f.w,h:f.h,fill:f.fill,layers:f.layers}))};
  const s=selObj(),cm=p.comments.filter(c=>!c.done&&!c.draft).map(c=>{const f=c.f&&F(c.f);return`- [${c.cat?c.cat+' · ':''}${f?`frame "${f.name}" (${f.id})${tgtCtx(c)}`:'project'}] ${c.text}${c.replies.length?' | replies: '+c.replies.map(r=>r.text).join(' / '):''}`}).join('\n');
- return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nLINKED JIRA AND CONFLUENCE (addresses only, you cannot open them):\n${lkCtx(p)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,30000)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
+ return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nREQUIREMENTS BY JIRA OR CONFLUENCE LINK (you cannot open the addresses; the text is what the designer wrote for each):\n${lkCtx(p)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,30000)}\n\nCURRENT DESIGN:\n${d.frames.length?JSON.stringify(des):'(empty, no frames yet)'}\n\nSELECTED: ${s?(s.fr?`frame "${s.f.name}" (${s.f.id})`:`layer "${s.o.name}" (${s.o.id}) in frame "${s.f.name}" (${s.f.id})`):'nothing'}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGN TOKENS:\n${tokCtx(p)}\n\nDESIGNER NOTES:\n${p.dnotes.map(n=>`- ${n.type}${n.f&&F(n.f)?` on "${F(n.f).name}" (${n.f})${tgtCtx(n)}`:' (project)'}: ${n.text}`).join('\n')||'(none)'}`}
 function sanSpec(r){if(!r||typeof r!=='object')return null;const A=v=>Array.isArray(v)?v.map(String).filter(Boolean).slice(0,12).map(x=>x.slice(0,300)):[];return{purpose:String(r.purpose||'').slice(0,500),states:A(r.states),edge:A(r.edge),ac:A(r.ac)}}
 function sanLayer(r,seen){if(!r||typeof r!=='object')return null;let id=String(r.id||'').replace(/[^\w-]/g,'').slice(0,40)||rid('l_');while(seen.has(id))id+='_'+rid();seen.add(id);
  const type=LTYPES.includes(r.type)?r.type:'rect',l={id,type,name:String(r.name||TNAME[type]).slice(0,60),x:num(r.x),y:num(r.y),w:clamp(num(r.w)||1,1,6000),h:clamp(num(r.h)||1,1,6000)};
@@ -1335,7 +1338,7 @@ Write plain text: short paragraphs, "- " bullets only when they help, no heading
 function discussCtx(p){const req={};Object.keys(FL).forEach(k=>{if(String(p.req[k]||'').trim())req[FL[k].label]=p.req[k]});const s=selObj();
  const sel=s?`frame "${s.f.name}" (${s.f.id})${s.fr?'':`, layer "${s.o.name}"`}. Its layers top to bottom: ${s.f.layers.slice().sort((a,b)=>a.y-b.y).map(l=>l.type==='text'?`text "${String(l.text).replace(/\s+/g,' ').slice(0,120)}"`:`${l.type} "${l.name}"${l.link&&F(l.link)?' → '+F(l.link).name:''}`).join('; ').slice(0,4000)}${s.f.spec&&s.f.spec.purpose?`. Purpose: ${s.f.spec.purpose}`:''}`:'nothing';
  const cm=p.comments.filter(c=>!c.done&&!c.draft).slice(-20).map(c=>`- ${c.f&&F(c.f)?F(c.f).name:'Project'}: ${c.text}`).join('\n'),nt=p.dnotes.slice(-25).map(n=>`- ${n.type}${n.f&&F(n.f)?' on '+F(n.f).name:''}: ${n.text}`).join('\n').slice(0,4000);
- return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nLINKED JIRA AND CONFLUENCE (addresses only, you cannot open them):\n${lkCtx(p)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,60000)}\n\nSCREENS (name: text on screen, top to bottom):\n${screensCtx(p,8000)}\n\nSELECTED: ${sel}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGNER NOTES AND DECISIONS:\n${nt||'(none)'}`}
+ return`REQUIREMENTS:\n${JSON.stringify(req,null,1)}\n\nREQUIREMENTS BY JIRA OR CONFLUENCE LINK (you cannot open the addresses; the text is what the designer wrote for each):\n${lkCtx(p)}\n\nPERSONAS AND USER TESTING:\n${resCtx(p,60000)}\n\nSCREENS (name: text on screen, top to bottom):\n${screensCtx(p,8000)}\n\nSELECTED: ${sel}\n\nOPEN COMMENTS:\n${cm||'(none)'}\n\nDESIGNER NOTES AND DECISIONS:\n${nt||'(none)'}`}
 async function discuss(text){const p=P(),sample=await cap('sample');S.lt='claude';
  if(!sample){S.noClaude=true;p.chat.push({id:rid('m'),role:'assistant',content:'Claude can’t be reached from this view. Open the page inside Claude to talk it through.',err:true,talk:true,ts:Date.now()});renderPanels();return}
  p.chat.push({id:rid('m'),role:'user',content:text,talk:true,ts:Date.now()});markDirty();S.busy=true;renderPanels();
@@ -1430,12 +1433,12 @@ function renderHandoff(){const p=P(),r=p.req,fs=ordered(),open=p.comments.filter
  <div class="scroll"><table><thead><tr><th>Text style (family size/line-height weight)</th><th class="num">Uses</th></tr></thead><tbody>${tk.type.map(([t,n])=>`<tr><td>${esc(t)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div></section>
  <section><h3>Screens</h3>${fs.map(frameSpec).join('')}</section>`:'<div class="empty-c"><h3>Nothing to hand off yet</h3><p class="mute">Once you have screens, this page becomes the spec for developers: every screen with its interactions, states, edge cases, acceptance criteria, colours, type and copy.</p><a class="btn acc" href="#design">Go to the design</a></div>'}
  ${p.research.length?`<section><h3>Personas and research</h3><dl class="req">${['persona','testing'].filter(k=>p.research.some(x=>x.kind===k)).map(k=>`<dt>${k==='persona'?'Personas':'Research data'}</dt><dd>${esc(p.research.filter(x=>x.kind===k).map(x=>x.name+' ('+wordsOf(x.text).toLocaleString()+' words)').join('\n'))}</dd>`).join('')}</dl></section>`:''}
- ${(p.links||[]).length?`<section><h3>Jira and Confluence</h3><ul class="lk-ho">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(lkText(l))}</a></li>`).join('')}</ul></section>`:''}
+ ${(p.links||[]).length?`<section><h3>Jira and Confluence</h3><div class="lk-ho">${p.links.map(l=>`<div><h4><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(lkText(l))}</a></h4>${lkMeta(l)?`<p class="small">${esc(lkMeta(l))}</p>`:''}${filledTxt(l.description)?`<p>${esc(l.description.trim())}</p>`:''}${lines(l.ac).length?`<h5>Acceptance criteria</h5><ul>${lines(l.ac).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div></section>`:''}
  <section><h3>Requirements</h3><dl class="req">${Object.keys(FL).filter(k=>String(r[k]||'').trim()).map(k=>`<dt>${esc(FL[k].label)}</dt><dd>${esc(r[k])}</dd>`).join('')||'<dd class="mute">No requirements written yet.</dd>'}</dl></section>
  <section><h3>Open comments and notes</h3>${open.length?`<ul>${open.map(c=>`<li><b>${esc(c.f&&F(c.f)?F(c.f).name:'Project')}${c.cat?' · '+esc(c.cat):''}:</b> ${esc(c.text)}</li>`).join('')}</ul>`:''}${p.dnotes.some(n=>!n.f)?`<h5>Project notes</h5><ul>${p.dnotes.filter(n=>!n.f).map(n=>`<li><span class="cat">${esc(n.type)}</span> ${esc(n.text)} <span class="small">(${esc(tgtLabel(n))})</span></li>`).join('')}</ul>`:''}${!open.length&&!p.dnotes.some(n=>!n.f)?'<p class="mute">Nothing open.</p>':''}</section>`}
 function markdown(){const p=P(),r=p.req,fs=ordered(),L=[],bl=a=>(a||[]).length?a.map(x=>'- '+x).join('\n'):'- Not written yet',tk=tokens(fs);
  L.push('# '+p.name,'',r.summary||'','','**Platform:** '+(r.platform||'Not set'),'');
- if((p.links||[]).length)L.push('## Jira and Confluence','',p.links.map(l=>`- [${lkText(l).replace(/[\[\]]/g,'\\$&')}](${l.url.replace(/\(/g,'%28').replace(/\)/g,'%29')})`).join('\n'),'');
+ if((p.links||[]).length)L.push('## Jira and Confluence','',p.links.map(l=>`### [${lkText(l).replace(/[\[\]]/g,'\\$&')}](${l.url.replace(/\(/g,'%28').replace(/\)/g,'%29')})${lkMeta(l)?'\n\n'+lkMeta(l):''}${filledTxt(l.description)?'\n\n'+l.description.trim().replace(/\n/g,'  \n'):''}${lines(l.ac).length?'\n\n**Acceptance criteria**\n'+lines(l.ac).map(x=>'- [ ] '+x).join('\n'):''}`).join('\n\n'),'');
  L.push('## Requirements','');
  Object.keys(FL).filter(k=>!['name','summary','platform'].includes(k)&&String(r[k]||'').trim()).forEach(k=>FL[k].type==='area'?L.push('### '+FL[k].label,'',k==='description'?String(r[k]).trim().replace(/\n/g,'  \n'):lines(r[k]).map(x=>(k==='ac'?'- [ ] ':'- ')+x).join('\n'),''):L.push(`**${FL[k].label}:** ${r[k]}`,''));
  if(p.research.length)L.push('## Personas and research','',p.research.map(x=>`- ${x.kind==='persona'?'Persona':'Research'}: ${x.name}`).join('\n'),'');
@@ -1444,7 +1447,8 @@ function markdown(){const p=P(),r=p.req,fs=ordered(),L=[],bl=a=>(a||[]).length?a
  fs.forEach(f=>{const sp=f.spec||{};L.push('### '+f.name+` (${num(f.w)}×${num(f.h)})`,'',sp.purpose||'','','**Interactions**',f.layers.filter(l=>l.link&&F(l.link)).map(l=>`- Tap ${l.name} → ${F(l.link).name}`).join('\n')||'- None','','**States**',bl(sp.states),'','**Edge cases**',bl(sp.edge),'','**Acceptance criteria**',(sp.ac||[]).map(x=>'- [ ] '+x).join('\n')||'- Not written yet','','**Copy**',f.layers.filter(l=>l.type==='text').sort((a,b)=>a.y-b.y).map(t=>'- '+String(t.text).replace(/\n/g,' ')).join('\n')||'- None','')});
  const open=p.comments.filter(c=>!c.done&&!c.draft);if(open.length)L.push('## Open comments','',open.map(c=>`- ${c.f&&F(c.f)?F(c.f).name:'Project'}${c.cat?` [${c.cat}]`:''}: ${c.text}`).join('\n'),'');if(p.dnotes.length)L.push('## Designer notes','',p.dnotes.map(n=>`- ${n.f&&F(n.f)?F(n.f).name:'Project'} · ${n.type}: ${n.text}`).join('\n'),'');return L.join('\n')}
 
-const filled=(p,k)=>{const v=String(p.req[k]||'').trim();return!!v&&!(k==='description'&&v===DTPL.trim())};
+const filledTxt=v=>{v=String(v||'').trim();return!!v&&v!==DTPL.trim()};
+const filled=(p,k)=>filledTxt(p.req[k])||['summary','description','ac'].includes(k)&&(p.links||[]).some(l=>filledTxt(l[LKF[k]||k]));
 const pct=p=>Math.round(KEYS.filter(k=>filled(p,k)).length/KEYS.length*100);
 function fieldHtml(fl,v){const id='r-'+fl.id,h=(fl.req?' <small>Required</small>':'')+(fl.hint?` <small>${fl.hint}</small>`:'');v=v||'';
  if(fl.type==='select'){const o=fl.opts.includes(v)||!v?fl.opts:[v,...fl.opts];return`<label class="fld" for="${id}">${fl.label}<select id="${id}" data-r="${fl.id}">${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`}
@@ -1516,25 +1520,36 @@ function parseLink(t){let u;t=String(t||'').trim().replace(/^[<("']+|[>)"',.;]+$
  return null}
 const lkId=l=>l.key?new URL(l.url).host+'/'+l.key:l.url.replace(/[?#].*$/,m=>/pageId=/i.test(m)?m:'').replace(/\/$/,'');
 function sanLinks(a){const o=[];(Array.isArray(a)?a:[]).forEach(x=>{const l=o.length<LKMAX&&x&&typeof x==='object'&&parseLink(x.url);if(!l||o.some(y=>lkId(y)===lkId(l)))return;
- o.push({...l,id:rid('k'),title:typeof x.title==='string'?x.title.slice(0,200):l.title,type:l.app==='jira'&&LKTYPES.includes(x.type)?x.type:''})});return o}
+ o.push({...l,id:rid('k'),title:typeof x.title==='string'?x.title.slice(0,200):l.title,type:l.app==='jira'&&LKTYPES.includes(x.type)?x.type:'',...Object.fromEntries(Object.entries(LKTXT).filter(([k])=>typeof x[k]==='string'&&x[k]).map(([k,n])=>[k,x[k].slice(0,n)]))})});return o}
 const lkName=l=>l.key||(l.app==='jira'?'Jira board':'Page');
 const lkText=l=>[LKAPP[l.app],l.type,l.key].filter(Boolean).join(' ')+(l.title?': '+l.title:l.key?'':' '+(l.app==='jira'?'board':'page'));
-const lkCtx=p=>(p.links||[]).map(l=>`- ${lkText(l)} (${l.url})`).join('\n')||'(none)';
+const lkMeta=l=>['status','priority','assignee','duedate','points','parent'].filter(k=>l[k]).map(k=>FL[k].label+': '+l[k]).join(' · ');
+const lkCtx=p=>(p.links||[]).map(l=>`- ${lkText(l)} (${l.url})${lkMeta(l)?'\n  '+lkMeta(l):''}${filledTxt(l.description)?'\n  Description: '+l.description.trim().slice(0,4000):''}${lines(l.ac).length?'\n  Acceptance criteria: '+lines(l.ac).join(' | '):''}`).join('\n')||'(none)';
+// What each link holds beyond its address. The summary lives in title and the issue type in type.
+const LKF={summary:'title',issuetype:'type'},LKTXT={description:10000,ac:4000,status:40,priority:40,assignee:120,duedate:20,points:20,parent:200};
+const lkSel=()=>S.rqSel&&(P().links||[]).find(l=>l.id===S.rqSel)||null;
+const rqGet=(l,k)=>String((l?l[LKF[k]||k]:P().req[k])||'');
+const rqSet=(l,k,v)=>{if(l)l[LKF[k]||k]=v;else P().req[k]=v};
+const lkHas=l=>['title','description','ac'].some(k=>String(l[k]||'').trim());
 const LKGO='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5L7.5 8.5"/></svg>';
+const lkRow=(id,on,b,sm)=>`<li><button type="button" data-lksel="${esc(id)}" aria-current="${on}"><b>${esc(b)}</b><small>${esc(sm)}</small></button></li>`;
+function lkListHTML(p){const a=p.links||[],cur=lkSel();
+ return lkRow('',!cur,'All requirements',a.length?`${a.length} ${a.length===1?'link':'links'} and the whole prototype`:'The whole prototype')+a.map(l=>lkRow(l.id,l===cur,l.title||(l.key?l.key:LKAPP[l.app]+' '+lkName(l).replace(/^Jira /,'').toLowerCase()),[LKAPP[l.app],l.type,l.title&&l.key,!l.title&&'No summary yet'].filter(Boolean).join(' · '))).join('')}
 function lkHTML(p){const a=p.links||[],full=a.length>=LKMAX;
- return`<div class="rq-l"><label for="lk-new" id="l-lk">Jira and Confluence links</label><span class="lk-n">${a.length} of ${LKMAX}</span></div>
- <p id="h-lk">${full?'You’ve reached 10 links. Remove one to add another.':'Paste the address of an epic, story, ticket or page to connect it to this prototype'}</p>
- <div class="lk-add"${full?' hidden':''}><input id="lk-new" type="url" inputmode="url" aria-describedby="h-lk lk-msg" placeholder="https://yourteam.atlassian.net/browse/APP-12" autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" data-lkadd>Add link</button></div>
+ return`<div class="rq-l"><label for="lk-new">Jira and Confluence links</label><span class="lk-n">${a.length} of ${LKMAX}</span></div>
+ <p id="h-lk">${full?'You’ve reached 10 links. Remove one to add another.':'Paste the address of an epic, story, ticket or page'}</p>
+ <div class="lk-add"${full?' hidden':''}><input id="lk-new" type="url" inputmode="url" aria-describedby="h-lk lk-msg" placeholder="https://yourteam.atlassian.net/…" autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" data-lkadd>Add link</button></div>
  <p class="lk-msg" id="lk-msg" role="status"></p>
- ${a.length?`<ul class="lk-list" aria-labelledby="l-lk">${a.map(l=>{const n=esc(lkName(l));return`<li data-lk="${esc(l.id)}"><span class="lk-app">${LKAPP[l.app]}</span><a class="lk-go" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(lkText(l))} in a new tab">${n}${LKGO}</a><input data-lkt aria-label="Title for ${n}" placeholder="Add a title" maxlength="200" value="${esc(l.title)}" autocomplete="off">${l.app==='jira'?`<select data-lktype aria-label="Type of ${n}"><option value="">Type</option>${LKTYPES.map(x=>`<option${x===l.type?' selected':''}>${x}</option>`).join('')}</select>`:'<span></span>'}<button type="button" data-lkx aria-label="Remove ${esc(lkText(l))}">×</button></li>`}).join('')}</ul>`:''}`}
-function renderLinks(msg,keep){const b=$('#lkbox');if(!b)return;b.innerHTML=lkHTML(P());$('#lk-msg').textContent=msg||'';const i=$('#lk-new');if(keep)i.value=keep;if(i.offsetParent)i.focus();else{const x=b.querySelector('[data-lkx]');if(x)x.focus()}}
+ <ul class="lk-list" id="lk-list" aria-label="Requirements">${lkListHTML(p)}</ul>`}
+function renderLinks(msg,keep){const b=$('#lkbox');if(!b)return;b.innerHTML=lkHTML(P());$('#lk-msg').textContent=msg||'';const i=$('#lk-new');if(keep)i.value=keep;renderPanel();if(i.offsetParent)i.focus();else $('#lk-list [aria-current=true]').focus()}
+function selLink(id){S.rqSel=id||null;$('#lk-list').innerHTML=lkListHTML(P());renderPanel();const b=$('#lk-list [aria-current=true]');if(narrowMQ.matches){const h=$('#rqp h2');h.focus({preventScroll:true});$('#rqp').scrollIntoView({block:'start'})}else{if(b)b.focus({preventScroll:true});if($('#rqp').getBoundingClientRect().top<$('#v-requirements').getBoundingClientRect().top)$('#v-requirements').scrollTop=0}}
 // Takes one address or several separated by spaces or new lines. Whatever isn't added stays in the box with the reason.
 function addLinks(text){const p=P(),a=p.links=p.links||[],left=[];let ok=0,why='';
  String(text||'').trim().split(/\s+/).filter(Boolean).forEach(t=>{const l=parseLink(t);
   if(!l){left.push(t);why=why||'That isn’t a Jira or Confluence link. Open the ticket or page and copy the address from your browser.';return}
   if(a.some(x=>lkId(x)===lkId(l))){why=why||`${l.key||'That page'} is already linked.`;return}
   if(a.length>=LKMAX){left.push(t);why='You can link up to 10. The rest weren’t added.';return}
-  a.push({...l,id:rid('k'),type:''});ok++});
+  const n={...l,id:rid('k'),type:''};a.push(n);S.rqSel=n.id;ok++});
  if(ok)markDirty();if(ok||why)renderLinks(why,left.join(' '))}
 const DTPL='As a [user], I want [goal], so that [benefit].\n\nBackground\n\n\nIn scope\n\n\nOut of scope\n';
 const LREL=['relates to','blocks','is blocked by','duplicates','is duplicated by','clones','is cloned by'];
@@ -1549,29 +1564,30 @@ function grow(el){if(!GROW||!el||el.tagName!=='TEXTAREA')return;el.style.height=
 function rlSync(box){const rows=[...box.children],k=box.dataset.rl;
  rows.forEach((r,i)=>r.classList.toggle('rli-add',i===rows.length-1&&!r.querySelector('[data-rli]').value.trim()));
  if(!box.lastElementChild.classList.contains('rli-add'))box.insertAdjacentHTML('beforeend',rlRow(k,''));
- rlId(box);P().req[k]=[...box.children].map(r=>{const v=r.querySelector('[data-rli]').value.trim(),s=r.querySelector('[data-rlrel]');return v&&(s?s.value+' '+v:v)}).filter(Boolean).join('\n');markDirty();renderReady()}
+ rlId(box);rqSet(lkSel(),k,[...box.children].map(r=>{const v=r.querySelector('[data-rli]').value.trim(),s=r.querySelector('[data-rlrel]');return v&&(s?s.value+' '+v:v)}).filter(Boolean).join('\n'));markDirty();renderReady()}
 // The empty last row is where "Still to do" links land.
 function rlId(box){box.querySelectorAll('[data-rli]').forEach(i=>i.removeAttribute('id'));box.lastElementChild.querySelector('[data-rli]').id='r-'+box.dataset.rl}
 const DMAIN=['issuetype','status','priority','assignee','duedate','points','parent'];
-function detRow(k,p){const f=FL[k],v=p.req[k]||'',at=`id="r-${k}" data-r="${k}"`;
- return`<label class="rqd" for="r-${k}"><span>${f.label}</span>${f.type==='select'?`<select ${at}>${(f.opts.includes(v)||!v?f.opts:[v,...f.opts]).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input ${at} value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.type?` type="${f.type}"`:''}${f.type==='number'?' min="0" step="any"':''} autocomplete="off">`}</label>`}
-function renderReq(){const p=P(),r=p.req;S.reqFor=p.id;
- $('#reqf').innerHTML=`<div class="req-h"><h1>Requirements</h1><p class="mute">Say what you need and how you’ll know it’s done. Claude reads this every time it designs.</p></div>
- <div class="rq-main">
- <div class="rq-f" id="lkbox">${lkHTML(p)}</div>
- <div class="rq-f"><div class="rq-l"><label for="r-summary">Summary</label></div><p id="h-sum">What needs to be done, in one line</p><input id="r-summary" data-r="summary" aria-required="true" aria-describedby="h-sum" value="${esc(r.summary||'')}" placeholder="e.g. Members can book a class from their phone" autocomplete="off"></div>
- <div class="rq-f"><div class="rq-l"><label for="r-description">Description</label><button type="button" class="lnk" data-dtpl ${String(r.description||'').trim()?'hidden':''}>Start from a template</button></div><p id="h-desc">Who it’s for, why it matters, and anything the design has to respect</p><textarea id="r-description" data-r="description" rows="8" aria-describedby="h-desc" placeholder="As a member, I want to…, so that…">${esc(r.description||'')}</textarea></div>
- <div class="rq-f" role="group" aria-labelledby="l-ac"><div class="rq-l"><span id="l-ac">Acceptance criteria</span></div><p>What must be true for this to be done</p>${rlHTML('ac',r.ac)}</div>
- <div class="rq-f"><div class="rq-l"><span>Personas and research</span></div><a class="rq-res" href="#research"><span id="rq-rs"></span><span>Open</span></a></div>
- <div class="rq-f" role="group" aria-labelledby="l-links"><div class="rq-l"><span id="l-links">Linked work items</span></div><p>Other tickets this depends on or affects</p>${rlHTML('links',r.links)}</div>
- </div>
- <aside class="rq-side"><div class="rq-card" id="rq-next"></div>
- <div class="rq-card"><h3>Details</h3>${DMAIN.map(k=>detRow(k,p)).join('')}</div></aside>`;
- $$('#reqf [data-rl]').forEach(rlId);$$('#reqf textarea').forEach(grow);renderReady()}
-function renderNext(){const el=$('#rq-next');if(!el)return;const p=P(),rc=k=>p.research.filter(x=>x.kind===k).length,np=rc('persona'),nr=rc('testing');
- $('#rq-rs').textContent=np+nr?[np&&`${np} persona ${np===1?'file':'files'}`,nr&&`${nr} research ${nr===1?'file':'files'}`].filter(Boolean).join(', '):'Nothing added yet';const ks=['summary','description','ac'],ok=k=>filled(p,k),left=ks.filter(k=>!ok(k)).length,has=p.design.frames.length;
- const h=`<h3>${left?'Before you design':'Ready to design'}</h3><ul class="rq-steps">${ks.map(k=>`<li><button type="button" class="${ok(k)?'done':''}" data-focus="${k}" aria-label="${FL[k].label}: ${ok(k)?'filled in':'still to do'}"><i>${ok(k)?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>':''}</i><span>${FL[k].label}</span></button></li>`).join('')}</ul>
- ${S.noClaude?`<a class="btn acc" href="#design">${has?'Open the design':'Start designing'}</a>`:`<button class="btn ${left===ks.length?'ghost':'acc'}" type="button" data-gen>${has?'Update the screens':'Design screens with Claude'}</button><a class="btn ghost" href="#design">${has?'Open the design':'Start on a blank canvas'}</a>`}${left?'<p class="small">You can start now and fill these in later.</p>':''}`;
+function detRow(k,l){const f=FL[k],v=rqGet(l,k),at=`id="r-${k}" data-r="${k}"`;
+ return`<label class="rqd" for="r-${k}"><span>${f.label}</span>${f.type==='select'?`<select ${at}>${l?`<option value="">Not set</option>`:''}${(f.opts.includes(v)||!v?f.opts:[v,...f.opts]).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input ${at} value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.type?` type="${f.type}"`:''}${f.type==='number'?' min="0" step="any"':''} autocomplete="off">`}</label>`}
+function rqFields(l){const v=k=>esc(rqGet(l,k));
+ return`<div class="rq-f"><div class="rq-l"><label for="r-summary">Summary</label></div><p id="h-sum">What needs to be done, in one line</p><input id="r-summary" data-r="summary" aria-describedby="h-sum"${l?' maxlength="200"':''} value="${v('summary')}" placeholder="e.g. Members can book a class from their phone" autocomplete="off"></div>
+ <div class="rq-f"><div class="rq-l"><label for="r-description">Description</label><button type="button" class="lnk" data-dtpl ${rqGet(l,'description').trim()?'hidden':''}>Start from a template</button></div><p id="h-desc">Who it’s for, why it matters, and anything the design has to respect</p><textarea id="r-description" data-r="description" rows="8" aria-describedby="h-desc"${l?` maxlength="${LKTXT.description}"`:''} placeholder="As a member, I want to…, so that…">${v('description')}</textarea></div>
+ <div class="rq-f" role="group" aria-labelledby="l-ac"><div class="rq-l"><span id="l-ac">Acceptance criteria</span></div><p>What must be true for this to be done</p>${rlHTML('ac',rqGet(l,'ac'))}</div>`}
+function rqSumHTML(a){return`<ul class="rqs">${a.map(l=>{const ac=lines(l.ac);return`<li><button type="button" class="rqs-t" data-lksel="${esc(l.id)}"><small>${esc([LKAPP[l.app],l.type,l.key].filter(Boolean).join(' · '))}</small><b>${esc(l.title||'No summary yet')}</b></button>${ac.length?`<ul>${ac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>No acceptance criteria yet</p>'}</li>`}).join('')}</ul>`}
+function renderPanel(){const el=$('#rqp');if(!el)return;const p=P(),l=lkSel(),a=p.links||[];
+ el.innerHTML=l?`<div class="rqp-h"><h2 tabindex="-1">${esc([l.type,l.key].filter(Boolean).join(' ')||(l.app==='jira'?'Jira board':'Confluence page'))}</h2><div><a class="lk-go" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">Open in ${LKAPP[l.app]}${LKGO}</a><button type="button" class="lnk" data-lkx>Remove link</button></div></div>
+ ${rqFields(l)}${l.app==='jira'?`<div><h3>Details</h3><div class="rqd-g">${DMAIN.map(k=>detRow(k,l)).join('')}</div></div>`:''}`
+ :`<div class="rqp-h"><h2 tabindex="-1">All requirements</h2></div>${a.length?rqSumHTML(a)+'<h3>The whole prototype</h3>':''}
+ ${rqFields(null)}<details class="rq-more"><summary>Details and linked work items</summary><div class="rqd-g">${DMAIN.map(k=>detRow(k,null)).join('')}</div>
+ <div class="rq-f" role="group" aria-labelledby="l-links"><div class="rq-l"><span id="l-links">Linked work items</span></div><p>Other tickets this depends on or affects</p>${rlHTML('links',p.req.links)}</div></details>`;
+ el.querySelectorAll('[data-rl]').forEach(rlId);el.querySelectorAll('textarea').forEach(grow)}
+function renderReq(){const p=P();S.reqFor=p.id;
+ $('#reqf').innerHTML=`<div class="req-h rq-top"><div><h1>Requirements</h1><p class="mute">Add your tickets and pages, then say what each one needs. Claude reads all of it every time it designs.</p></div><div class="rq-go" id="rq-next"></div></div>
+ <div class="rq-f" id="lkbox">${lkHTML(p)}</div><div id="rqp"></div>`;
+ renderPanel();renderReady()}
+function renderNext(){const el=$('#rq-next');if(!el)return;const p=P(),has=p.design.frames.length,any=['summary','description','ac'].some(k=>filled(p,k));
+ const h=S.noClaude?`<a class="btn acc" href="#design">${has?'Open the design':'Start designing'}</a>`:`<a class="btn ghost" href="#design">${has?'Open the design':'Start on a blank canvas'}</a><button class="btn ${any?'acc':'ghost'}" type="button" data-gen>${has?'Update the screens':'Design screens with Claude'}</button>`;
  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 function renderReady(){renderNext();const p=P(),miss=KEYS.filter(k=>!filled(p,k)),v=pct(p),has=p.design.frames.length;
  $('#ready').innerHTML=`<div class="rd"><h3>Ready to design</h3><div class="meter"><i style="width:${v}%"></i></div><p><b>${v}%</b> of the key fields are filled.</p>
@@ -1592,7 +1608,7 @@ function show(){VIEWS.forEach(v=>$('#v-'+v).hidden=v!==S.view);document.body.dat
  else if(S.view==='requirements'){if(S.reqFor!==S.cur)renderReq();else renderReady()}
  else if(S.view==='research')renderResearch()
  else if(S.view==='design'){setTool(S.tool);renderDesign();if(S.fitFor!==S.cur)fitAll();else applyView()}else renderHandoff()}
-function openProject(id){S.figMsg=S.tkMsg=S.figUrl=null;S.lastF=null;S.pend={comment:null,note:null};S.pinFor=null;S.hl=null;S.ckOn=null;S.cthread=null;S.editNote=null;S.noteHi=null;S.ctext=S.ntext='';S.cur=id;S.sel=null;S.openC=null;S.fitFor=null;S.reqFor=null;S.pfFor=null;renderProj();show()}
+function openProject(id){S.figMsg=S.tkMsg=S.figUrl=null;S.lastF=null;S.pend={comment:null,note:null};S.pinFor=null;S.hl=null;S.ckOn=null;S.cthread=null;S.editNote=null;S.noteHi=null;S.ctext=S.ntext='';S.cur=id;S.sel=null;S.openC=null;S.fitFor=null;S.reqFor=null;S.pfFor=null;S.rqSel=null;renderProj();show()}
 function confirmDlg(msg,ok,yes){const d=$('#dlg');$('#dlg-t').textContent=msg;$('#dlg-x').hidden=true;$('#dlg-ok').hidden=false;$('#dlg-ok').textContent=yes||'Delete';$('#dlg-no').textContent='Cancel';$('#dlg-ok').onclick=()=>{d.close();ok()};$('#dlg-no').onclick=()=>d.close();d.showModal()}
 function copyText(t,label){const fb=()=>{const dl=$('#dlg');$('#dlg-t').textContent='Copy the text below.';const x=$('#dlg-x');x.value=t;x.hidden=false;$('#dlg-ok').hidden=true;$('#dlg-no').textContent='Close';$('#dlg-no').onclick=()=>dl.close();dl.showModal();x.select()};
  try{navigator.clipboard.writeText(t).then(()=>toast(label+' copied'),fb)}catch(e){fb()}}
@@ -1615,13 +1631,11 @@ $('#proj').addEventListener('change',e=>openProject(e.target.value));
 $('#newp').addEventListener('click',()=>{const p=blank();S.projects.push(p);S.cur=p.id;markDirty();openProject(p.id);if(location.hash!=='#profile')location.hash='#profile';setTimeout(()=>{const i=$('#r-name');if(i){i.select();i.focus()}},50)});
 ['#reqf','#rsf'].forEach(f=>$(f).addEventListener('submit',e=>e.preventDefault()));
 $('#pjv').addEventListener('input',e=>{if(e.target.id==='pjq'){S.pj.q=e.target.value;renderPjGrid()}});
-const reqIn=e=>{const k=e.target.dataset.r;if(!k)return;const p=P();p.req[k]=e.target.value;if(k==='name'){p.name=e.target.value.trim()||'Untitled project';renderProj()}markDirty();renderReady();renderTabs()};
+const reqIn=e=>{const k=e.target.dataset.r;if(!k)return;const p=P(),l=e.currentTarget.id==='reqf'?lkSel():null;rqSet(l,k,e.target.value);if(l&&(k==='summary'||k==='issuetype')){$('#lk-list').innerHTML=lkListHTML(p);if(k==='issuetype')$('#rqp h2').textContent=[l.type,l.key].filter(Boolean).join(' ')||'Jira board'}if(k==='name'){p.name=e.target.value.trim()||'Untitled project';renderProj()}markDirty();renderReady();renderTabs()};
 $('#reqf').addEventListener('input',reqIn);
 $('#reqf').addEventListener('submit',e=>e.preventDefault());
 $('#reqf').addEventListener('paste',e=>{const t=e.target;if(t.id!=='lk-new'||t.value.trim())return;const x=e.clipboardData&&e.clipboardData.getData('text/plain');if(!x||!x.trim())return;e.preventDefault();addLinks(x)});
 $('#reqf').addEventListener('keydown',e=>{if(e.target.id==='lk-new'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();addLinks(e.target.value)}});
-const lkIn=e=>{const t=e.target,li=t.closest('[data-lk]'),l=li&&(P().links||[]).find(x=>x.id===li.dataset.lk);if(!l)return;if('lkt' in t.dataset)l.title=t.value;else if('lktype' in t.dataset)l.type=t.value;else return;markDirty()};
-$('#reqf').addEventListener('input',lkIn);
 $('#reqf').addEventListener('input',e=>{const t=e.target,box=t.closest('[data-rl]');
  if(box){if(t.matches('textarea')&&t.value.includes('\n')){const a=lines(t.value),row=t.closest('.rli');t.value=a.shift()||'';let at=row;a.forEach(x=>{at.insertAdjacentHTML('afterend',rlRow(box.dataset.rl,x));at=at.nextElementSibling});rlSync(box);at.querySelector('[data-rli]').focus();box.querySelectorAll('textarea').forEach(grow);return}rlSync(box)}
  grow(t);if(t.id==='r-description')$('[data-dtpl]').hidden=!!t.value.trim();});
@@ -1633,7 +1647,8 @@ $('#rsf').addEventListener('change',e=>{const k=e.target.dataset.rsfile;if(!k||!
 ['dragleave','drop'].forEach(t=>$('#rsf').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.remove('over')}));
 $('#reqf').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('lkadd' in d){const i=$('#lk-new');if(i.value.trim())addLinks(i.value);else i.focus();return}
- if('lkx' in d){const p=P(),id=t.closest('[data-lk]').dataset.lk;p.links=p.links.filter(x=>x.id!==id);markDirty();renderLinks('Link removed.');return}
+ if('lksel' in d){selLink(d.lksel);return}
+ if('lkx' in d){const p=P(),l=lkSel();if(!l)return;const go=()=>{p.links=p.links.filter(x=>x!==l);S.rqSel=null;markDirty();renderLinks('Link removed.');renderReady()};if(lkHas(l))confirmDlg(`Remove ${l.key||'this link'} and the requirements written for it? The ${LKAPP[l.app]} ${l.app==='jira'?'ticket':'page'} itself isn’t changed.`,go,'Remove');else go();return}
  if('rlx' in d){const row=t.closest('.rli'),box=row.parentElement,nx=row.nextElementSibling;row.remove();rlSync(box);(nx&&nx.isConnected?nx:box.lastElementChild).querySelector('[data-rli]').focus();return}
  if('dtpl' in d){const ta=$('#r-description');ta.value=DTPL;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();ta.setSelectionRange(5,11);return}
 });
@@ -1647,7 +1662,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  const cl=e.target.closest('[data-cl]');if(cl){const id=cl.dataset.cl;S.lyr.set(id,!lyrOpen(id));renderLayers();return}
  if('gen' in d){const has=D().frames.length;if(location.hash!=='#design')location.hash='#design';send(has?'The requirements have changed. Update the screens to match them, keeping what still fits.':'Design the first screens from the requirements: the main path as linked frames in one consistent visual style, with handoff specs.');return}
- if(d.focus){const v=REQ[0].fields.some(f=>f.id===d.focus)?'profile':'requirements',go=()=>{const i=$('#r-'+d.focus);if(i){i.focus();i.scrollIntoView({block:'center'})}};if(S.view!==v){location.hash='#'+v;setTimeout(go,60)}else go();return}
+ if(d.focus){const v=REQ[0].fields.some(f=>f.id===d.focus)?'profile':'requirements',go=()=>{if(v==='requirements'&&S.rqSel)selLink('');const i=$('#r-'+d.focus);if(i){i.focus();i.scrollIntoView({block:'center'})}};if(S.view!==v){location.hash='#'+v;setTimeout(go,60)}else go();return}
  if('pjnew' in d){$('#newp').click();return}
  if(d.pjshow){const k=d.pjshow;S.pj.cat=k==='fav'?'fav':'recent';S.pj.tab=k==='others'?'others':'mine';renderProjects();const b=$(`[data-pjshow="${k}"]`);if(b)b.focus();if(k!=='mine')loadOthers();return}
  if('pjretry' in d){loadOthers(true);return}
