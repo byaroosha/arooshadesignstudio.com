@@ -356,7 +356,12 @@ details.sec summary{cursor:pointer;color:var(--mute)}
 code.css{display:block;white-space:pre;font:11px/1.55 ui-monospace,Menlo,monospace;background:var(--panel);border-radius:10px;padding:10px 12px;overflow-x:auto}
 .fstat{position:relative;overflow:hidden;flex:none}
 .fstat .fr{left:0;top:0;transform-origin:0 0;box-shadow:none}
-.hs{position:absolute;border-radius:6px}
+.hs{position:absolute;border-radius:6px;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.pl-dev{position:relative}
+.pl-dev:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+.pl-dev .hs:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 6px #111111}
+.pl-a{position:absolute;margin:0;overflow:hidden;opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pl-top :focus-visible{outline-color:#fff}
 .hot .hs,.flash .hs{background:rgb(0 0 0/.12);outline:2px solid #111111}
 .flash .hs{animation:pulse .3s 2 alternate}
 #player{position:fixed;inset:0;background:#111111;z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:#fff}
@@ -472,6 +477,7 @@ button.tkrow:hover{background:var(--panel)}
 .ck .st.rv{border-color:#f5b800;background:rgb(245 184 0/.18)}
 .ck code{grid-column:1/-1;font:11px ui-monospace,Menlo,monospace;color:var(--mute)}
 .ck small{grid-column:1/-1;color:var(--mute);font-size:12px}
+.ck small .ckc{display:inline-block;vertical-align:-1px}
 .ckc{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.2)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pj{max-width:1240px;margin:0 auto;padding:28px 32px 64px}
@@ -632,7 +638,7 @@ body[data-view=projects] :is(.proj,.present,.tabs){display:none}
   <section id="v-handoff" class="view scroll-v" hidden><div id="ho"></div></section>
   <section id="v-projects" class="view scroll-v" hidden><div class="pj" id="pjv"></div></section>
 </main>
-<div id="player" hidden></div>
+<div id="player" role="dialog" aria-modal="true" aria-label="Prototype player" hidden></div>
 <dialog id="dlg"><p id="dlg-t"></p><textarea id="dlg-x" hidden readonly aria-label="Copy text"></textarea><div class="dlg-b"><button class="btn ghost" id="dlg-no" type="button">Cancel</button><button class="btn acc" id="dlg-ok" type="button">Delete</button></div></dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -843,7 +849,7 @@ function lcss(l){const a=[`left:${num(l.x)}px`,`top:${num(l.y)}px`,`width:${num(
  return a.join(';')}
 const layerHTML=l=>`<div class="ly ly-${esc(l.type)}" data-l="${esc(l.id)}" style="${lcss(l)}">${l.type==='text'?esc(l.text||''):l.type==='image'?esc(l.text||'Image'):''}</div>`;
 const frameHTML=f=>`<div class="fr" data-f="${esc(f.id)}" style="left:${num(f.x)}px;top:${num(f.y)}px;width:${num(f.w)}px;height:${num(f.h)}px;background:${col(f.fill,'#ffffff')}">${f.layers.map(layerHTML).join('')}</div>`;
-function frameStatic(f,s,hs){return`<div class="fstat" style="width:${num(f.w*s)}px;height:${num(f.h*s)}px"><div class="fr" style="width:${num(f.w)}px;height:${num(f.h)}px;background:${col(f.fill,'#ffffff')};transform:scale(${s})">${f.layers.map(layerHTML).join('')}${hs?f.layers.filter(l=>l.link&&F(l.link)).map(l=>`<div class="hs" style="left:${num(l.x)}px;top:${num(l.y)}px;width:${num(l.w)}px;height:${num(l.h)}px"></div>`).join(''):''}</div></div>`}
+function frameStatic(f,s){return`<div class="fstat" style="width:${num(f.w*s)}px;height:${num(f.h*s)}px"><div class="fr" style="width:${num(f.w)}px;height:${num(f.h)}px;background:${col(f.fill,'#ffffff')};transform:scale(${s})">${f.layers.map(layerHTML).join('')}</div></div>`}
 
 const vp=$('#vp'),world=$('#world'),ov=$('#ov');
 function s2w(cx,cy){const r=vp.getBoundingClientRect();return[(cx-r.left-S.px)/S.z,(cy-r.top-S.py)/S.z]}
@@ -1164,7 +1170,42 @@ function moveNote(id,before,after){const a=P().dnotes,i=a.findIndex(x=>x.id===id
 function toRGB(c){c=String(c||'').trim();let m=c.match(/^#([0-9a-f]{3,8})$/i);if(m){let h=m[1];if(h.length<6)h=h.slice(0,3).split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);return m?[+m[1],+m[2],+m[3]]:null}
 const cdist=(a,b)=>{const x=toRGB(a),y=toRGB(b);return x&&y?Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]):1e9};
 const nc=c=>String(c||'').trim().toLowerCase();
-function checkItems(f,kind){const p=P(),t=p.tokens,tc=t?t.colors:[],items=[];
+// Contrast, measured the WCAG 2 way. Colours are [r,g,b,alpha].
+function toRGBA(c){c=String(c||'').trim();if(c==='transparent')return[0,0,0,0];const v=toRGB(c);if(!v)return null;let a=1,m=c.match(/^#(?:[0-9a-f]{3}([0-9a-f])|[0-9a-f]{6}([0-9a-f]{2}))$/i);if(m)a=parseInt(m[1]?m[1]+m[1]:m[2],16)/255;else if(m=c.match(/^rgba?\([^)]*,[^)]*,[^)]*,\s*([\d.]+)\s*\)$/i))a=clamp(+m[1],0,1);return[...v.map(x=>clamp(x,0,255)),a]}
+const over=(t,b,o)=>{const a=t[3]*(o==null?1:o);return[0,1,2].map(i=>t[i]*a+b[i]*(1-a)).concat(1)};
+const lum=c=>{const[r,g,b]=c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const hex=c=>'#'+c.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+// Rounded down, so 4.49 never reads as a pass at 4.5.
+const ratioTxt=r=>(Math.floor(r*100+1e-6)/100).toFixed(2).replace(/\.?0+$/,'')+':1';
+function inShape(l,x,y){if(x<l.x||y<l.y||x>l.x+l.w||y>l.y+l.h)return false;
+ const rx=l.type==='ellipse'?l.w/2:Math.min(l.r||0,l.w/2,l.h/2),ry=l.type==='ellipse'?l.h/2:rx;if(!rx||!ry)return true;
+ const dx=Math.max(l.x+rx-x,x-(l.x+l.w-rx),0)/rx,dy=Math.max(l.y+ry-y,y-(l.y+l.h-ry),0)/ry;return dx*dx+dy*dy<=1}
+let mctx;function textBox(l){mctx=mctx||document.createElement('canvas').getContext('2d');const fs=l.fs||16;mctx.font=`${num(l.fw||400)} ${num(fs)}px ${ffCss(l.ff)}`;
+ const ls=String(l.text||'').split('\n').map(t=>mctx.measureText(t).width),w=Math.min(l.w,Math.max(1,...ls)),n=ls.reduce((a,v)=>a+Math.max(1,Math.ceil(v/Math.max(1,l.w))),0),h=n*fs*(l.lh||1.3);
+ return{x:l.align==='center'?l.x+(l.w-w)/2:l.align==='right'?l.x+l.w-w:l.x,y:l.y,w,h}}
+// What is painted behind and over a text layer, at a grid of points across its words.
+function textSpots(f,l){const b=textBox(l),i=f.layers.indexOf(l),base=over(toRGBA(col(f.fill,'#ffffff'))||[255,255,255,1],[255,255,255,1]),out=[];
+ for(let a=0;a<7;a++)for(let c=0;c<3;c++){const x=b.x+b.w*(.02+.16*a),y=b.y+b.h*(.2+.3*c);if(x<0||y<0||x>f.w||y>f.h)continue;
+  let bg=base,img=false,hid=false;const top=[];
+  f.layers.forEach((o,k)=>{if(o===l||o.type==='text'||!inShape(o,x,y))return;const v=toRGBA(col(o.fill,o.type==='image'?'#e5e7eb':'#d9d9d9')),op=o.opacity==null?1:o.opacity;if(!v||!(v[3]*op))return;
+   if(k<i){bg=over(v,bg,op);if(o.type==='image')img=true;else if(v[3]*op>.99)img=false}else if(o.type==='image'||v[3]*op>.99)hid=true;else top.push([v,op])});
+  if(!hid)out.push({bg,img,top})}
+ return out}
+const onSpot=(c,op,q)=>{const lay=z=>q.top.reduce((b,[v,o])=>over(v,b,o),z),bg=lay(q.bg);return{fg:lay(over(c,q.bg,op)),bg}};
+const worst=(c,op,qs)=>qs.reduce((w,q)=>{const{fg,bg}=onSpot(c,op,q),r=ratio(fg,bg);return!w||r<w.r?{r,fg,bg}:w},null);
+function contrastItems(f){const p=P(),tc=p.tokens?p.tokens.colors:[],pal=tc.length?tc.map(x=>({n:x.name,v:x.value})):tokens(D().frames).colors.map(([v])=>({v})),m=new Map();
+ f.layers.forEach(l=>{const op=l.opacity==null?1:l.opacity,c=toRGBA(col(l.color,'#111111'));if(l.type!=='text'||!String(l.text||'').trim()||!op||!c||!c[3])return;
+  const qs=textSpots(f,l);if(!qs.length)return;const fs=l.fs||16,big=fs>=24||(fs>=18.66&&(l.fw||400)>=700),need=big?3:4.5,img=qs.some(q=>q.img),w=worst(c,op,qs),key=[img,need,nc(l.color),op,hex(w.bg)].join('|');
+  if(!m.has(key))m.set(key,{img,need,big,c,op,w,raw:col(l.color,'#111111'),ls:[],qs:[]});const e=m.get(key);e.ls.push(l);e.qs.push(...qs);if(w.r<e.w.r)e.w=w});
+ return[...m.values()].map((e,i)=>{const n=e.ls.length,name=trunc(String(e.ls[0].text).replace(/\s+/g,' '),28)+(n>1?` +${n-1} more`:''),hl=e.ls.map(l=>({f:f.id,l:l.id})),size=e.big?'large text':'text this size';
+  if(e.img)return{i,name,c:e.raw,value:`${e.raw} on an image`,st:'rv',lab:'By eye',note:`An image is behind this text, so contrast can’t be measured. It needs ${e.need}:1.`,hl};
+  const ok=e.w.r>=e.need,it={i,name,c:e.raw,c2:hex(e.w.bg),value:`${ratioTxt(e.w.r)} · ${e.raw} on ${hex(e.w.bg)}`,st:ok?'ok':'rv',lab:ok?'Pass':'Fail',r:e.w.r,hl};
+  if(ok){it.note=`Meets ${e.need}:1 for ${size}`;return it}
+  const fix=pal.map(x=>{const v=toRGBA(col(x.v,''));if(!v||!v[3])return null;const w=worst(v,e.op,e.qs);return w.r>=e.need?{...x,r:w.r,d:Math.hypot(...[0,1,2].map(k=>v[k]-e.c[k]))}:null}).filter(Boolean).sort((a,b)=>a.d-b.d)[0];
+  it.note=`Needs ${e.need}:1 for ${size}. `+(fix?`Closest passing ${fix.n?`token: ${fix.n} (${fix.v})`:`colour in this design: ${fix.v}`}, ${ratioTxt(fix.r)}`:`No ${tc.length?'token':'colour in this design'} passes as the text colour here. Change the background instead.`);if(fix)it.fix=fix.v;return it})
+ .sort((a,b)=>(a.st==='rv'?0:1)-(b.st==='rv'?0:1)||(a.r||0)-(b.r||0)||a.i-b.i)}
+function checkItems(f,kind){if(kind==='contrast')return contrastItems(f);const p=P(),t=p.tokens,tc=t?t.colors:[],items=[];
  if(kind==='colors'){const m=new Map(),add=(c,o,k)=>{c=col(c,'');if(!c||c==='transparent')return;const key=nc(c);if(!m.has(key))m.set(key,{v:c,ls:[],bound:new Set()});const e=m.get(key);e.ls.push({f:f.id,l:o===f?null:o.id});if(o.tok&&o.tok[k])e.bound.add(o.tok[k])};
   add(f.fill,f,'fill');f.layers.forEach(l=>{if(l.type==='text')add(l.color,l,'color');else add(l.fill,l,'fill');if(l.sw>0)add(l.stroke,l,'stroke')});
   m.forEach((e,key)=>{const tk=tc.find(x=>nc(x.value)===key);let st='rv',note;
@@ -1195,10 +1236,11 @@ function checkItems(f,kind){const p=P(),t=p.tokens,tc=t?t.colors:[],items=[];
    if(rv&&l.type!=='ellipse'&&!rv.includes(Math.round(l.r||0)))is.push('Radius isn’t a radius token');
    items.push({name:l.name||k,value:`${k} · ${Math.round(l.w)}×${Math.round(l.h)}${l.type!=='ellipse'?` · radius ${num(l.r||0)}`:''}`,st:is.length?'rv':'ok',note:is.length?is.join('. ')+'.':mh.tot>1?`Consistent with the other ${kl}`:'Passes the size checks',hl:[{f:f.id,l:l.id}]})})}
  return items.map((x,i)=>Object.assign(x,{i})).sort((a,b)=>(a.st==='rv'?0:1)-(b.st==='rv'?0:1)||a.i-b.i)}
+const ctSum=a=>{if(!a.length)return'No text on this screen to check.';const n=k=>a.filter(x=>x.lab===k).length,e=n('By eye');return`${n('Fail')} fail · ${n('Pass')} pass${e?` · ${e} to check by eye`:''}. Text against what’s behind it, at the WCAG AA level. Icons and borders aren’t checked, and disabled text and logos are exempt.${tkN(P().tokens)&&P().tokens.colors.length?'':' No colour tokens yet, so suggestions come from the colours in this design.'}`};
 function checkPanel(){const f=curFrame()||F(D().start)||D().frames[0];if(!f)return'<div class="sec"><p class="small">Add a screen to check it.</p></div>';
  const items=checkItems(f,S.chk),rv=items.filter(x=>x.st==='rv').length,tk=P().tokens;S.ckItems=items;
- return`<div class="sec"><h5>Screen · ${esc(f.name)}</h5><div class="g3">${[['colors','Colours'],['spacing','Spacing'],['components','Components']].map(([k,l])=>`<button type="button" class="ib${S.chk===k?' on':''}" data-chk="${k}" aria-pressed="${S.chk===k}">${l}</button>`).join('')}</div><p class="small">${items.length?`${rv} to review · ${items.length-rv} match. Click an item to highlight it on the screen.`:'Nothing to check here.'}${!tkN(tk)&&S.chk==='colors'?' No tokens yet, so colours are checked for near-duplicates and one-offs. Add tokens to check against your system.':''}${!(tk&&tk.spacing.length)&&S.chk==='spacing'?' Without spacing tokens, values are checked against a 4px grid.':''}</p></div>
- <div class="sec"><div class="cklist">${items.map((x,i)=>`<button type="button" class="ck${x.st==='rv'?' review':''}${S.ckOn===i?' on':''}" data-ck="${i}"><span>${x.c?`<i class="ckc" style="background:${col(x.c,'#000')}"></i>`:''}${esc(x.name)}</span><span class="st${x.st==='rv'?' rv':''}">${x.st==='rv'?'Review':'Matches'}</span><code>${esc(x.value)}</code>${x.note?`<small>${esc(x.note)}</small>`:''}</button>`).join('')}</div></div>`}
+ return`<div class="sec"><h5>Screen · ${esc(f.name)}</h5><div class="g2">${[['colors','Colours'],['contrast','Contrast'],['spacing','Spacing'],['components','Components']].map(([k,l])=>`<button type="button" class="ib${S.chk===k?' on':''}" data-chk="${k}" aria-pressed="${S.chk===k}">${l}</button>`).join('')}</div><p class="small">${S.chk==='contrast'?ctSum(items):items.length?`${rv} to review · ${items.length-rv} match. Click an item to highlight it on the screen.`:'Nothing to check here.'}${!tkN(tk)&&S.chk==='colors'?' No tokens yet, so colours are checked for near-duplicates and one-offs. Add tokens to check against your system.':''}${!(tk&&tk.spacing.length)&&S.chk==='spacing'?' Without spacing tokens, values are checked against a 4px grid.':''}</p></div>
+ <div class="sec"><div class="cklist">${items.map((x,i)=>`<button type="button" class="ck${x.st==='rv'?' review':''}${S.ckOn===i?' on':''}" data-ck="${i}"><span>${x.c?`<i class="ckc" style="background:${col(x.c,'#000')}"></i>`:''}${x.c2?`<i class="ckc" style="background:${col(x.c2,'#fff')}"></i>`:''}${esc(x.name)}</span><span class="st${x.st==='rv'?' rv':''}">${x.lab||(x.st==='rv'?'Review':'Matches')}</span><code>${esc(x.value)}</code>${x.note?`<small>${x.fix?`<i class="ckc" style="background:${col(x.fix,'#000')}"></i> `:''}${esc(x.note)}</small>`:''}</button>`).join('')}</div></div>`}
 
 const WMAP={thin:100,hairline:100,extralight:200,ultralight:200,light:300,regular:400,normal:400,book:400,roman:400,medium:500,semibold:600,demibold:600,bold:700,extrabold:800,ultrabold:800,black:900,heavy:900};
 function fw2n(v){if(typeof v==='number')return clamp(Math.round(v/100)*100,100,900);const s=String(v||'').toLowerCase().replace(/[\s_-]|italic/g,'');if(/^\d+$/.test(s))return fw2n(+s);return WMAP[s]||400}
@@ -1387,19 +1429,34 @@ function renderChat(){if(S.lt!=='claude'||S.view!=='design')return;const p=P(),b
  $('#sugg').innerHTML=S.busy||S.noClaude?'':(dm?dsuggs():suggs()).map(([l,t])=>`<button type="button" data-sugg="${esc(t)}">${esc(l)}</button>`).join('');
  $('#send').disabled=S.busy||S.noClaude;$('#stop').hidden=!S.busy;$('#ci').disabled=S.noClaude;$('#cf-note').textContent=S.noClaude?'Claude chat is off in this view':''}
 
-const PL={at:null,hist:[],hot:false};
-function closePlayer(){$('#player').hidden=true;if(PL.prev){S.projects=S.projects.filter(x=>!x.ext);S.cur=PL.prev;PL.prev=null;renderProj();show()}}
-function present(fid){const d=D(),f=F(fid)||F(d.start)||d.frames[0];if(!f){toast('Add a frame first');return}PL.at=f.id;PL.hist=[];renderPlayer()}
+const PL={at:null,hist:[],hot:false,from:null};
+const BEHIND=['header.top','main'];
+document.addEventListener('click',e=>{const t=e.target.closest('[data-present],[data-pjplay]');if(t)PL.from=t.hasAttribute('data-present')?`[data-present="${CSS.escape(t.dataset.present)}"]`:`[data-pjplay="${CSS.escape(t.dataset.pjplay)}"]`},true);
+function closePlayer(){$('#player').hidden=true;BEHIND.forEach(q=>$(q).inert=false);if(PL.prev){S.projects=S.projects.filter(x=>!x.ext);S.cur=PL.prev;PL.prev=null;renderProj();show()}
+ const b=PL.from&&$$(PL.from).find(x=>x.getClientRects().length);if(b)b.focus()}
+function present(fid){const d=D(),f=F(fid)||F(d.start)||d.frames[0];if(!f){toast('Add a frame first');return}PL.hist=[];BEHIND.forEach(q=>$(q).inert=true);goScreen(f.id)}
+// Moving focus to the new screen makes a screen reader say its name, and puts Tab at its first link.
+function goScreen(id){PL.at=id;renderPlayer();const v=$('#pl-dev');if(v)v.focus({preventScroll:true})}
+function plBack(){if(PL.hist.length)goScreen(PL.hist.pop())}
+// Rows top to bottom, then left to right.
+function readOrder(a){const o=a.slice().sort((p,q)=>p.y+p.h/2-q.y-q.h/2),rows=[];o.forEach(x=>{const c=x.y+x.h/2,r=rows[rows.length-1];if(r&&c-r.c<=12)r.a.push(x);else rows.push({c,a:[x]})});return rows.flatMap(r=>r.a.sort((p,q)=>p.x-q.x))}
+// The screen as real buttons and text, laid over the drawing, which screen readers skip.
+function playLayer(f,s){const has=(b,l)=>{const x=l.x+l.w/2,y=l.y+l.h/2;return x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h},on=l=>l.x<f.w&&l.y<f.h&&l.x+l.w>0&&l.y+l.h>0;
+ let lk=f.layers.filter(l=>l.link&&F(l.link)&&on(l));lk=lk.filter(l=>!lk.some(m=>m!==l&&m.link===l.link&&m.w*m.h>l.w*l.h&&m.x<=l.x&&m.y<=l.y&&m.x+m.w>=l.x+l.w&&m.y+m.h>=l.y+l.h));
+ const say=new Map(lk.map(l=>[l,[]])),rest=[];
+ f.layers.forEach(l=>{if(lk.includes(l)&&l.type!=='text'||!on(l))return;const txt=l.type==='text'?String(l.text||'').trim():'';if(!txt&&l.type!=='image')return;const h=lk.includes(l)?l:lk.filter(b=>has(b,l)).pop();if(h){if(txt)say.get(h).push(l)}else rest.push(l)});
+ return readOrder(lk.concat(rest)).map(l=>{const x=Math.max(0,l.x),y=Math.max(0,l.y),st=`left:${num(x*s)}px;top:${num(y*s)}px;width:${num((Math.min(f.w,l.x+l.w)-x)*s)}px;height:${num((Math.min(f.h,l.y+l.h)-y)*s)}px`;
+  if(!say.has(l))return l.type==='image'?`<div class="pl-a" role="img" aria-label="${esc(l.name||l.text||'Image')}" style="${st}"></div>`:`<p class="pl-a" style="${st}">${esc(l.text)}</p>`;
+  return`<button type="button" class="hs" data-go="${esc(l.link)}" aria-label="${esc(readOrder(say.get(l)).map(t=>String(t.text).trim()).join(', ')||l.name||F(l.link).name)}" style="${st};z-index:${f.layers.indexOf(l)+1}"></button>`}).join('')}
 function renderPlayer(){const f=F(PL.at),box=$('#player');if(!f){box.hidden=true;return}box.hidden=false;
- const s=Math.min(1,(innerWidth-32)/f.w,(innerHeight-140)/f.h);
+ const s=Math.min(1,(innerWidth-32)/f.w,(innerHeight-140)/f.h),inner=playLayer(f,s);
  box.innerHTML=`<div class="pl-top"><button type="button" class="btn sm" data-pl="close">Close</button><button type="button" class="btn sm" data-pl="back" ${PL.hist.length?'':'disabled'}>Back</button><button type="button" class="btn sm" data-pl="restart">Restart</button><b>${esc(f.name)}</b><label><input type="checkbox" id="pl-hot" ${PL.hot?'checked':''}>Show hotspots</label></div>
- <div class="pl-stage"><div class="pl-dev${PL.hot?' hot':''}" id="pl-dev" data-s="${s}" style="width:${f.w*s}px;height:${f.h*s}px;overflow:hidden">${frameStatic(f,s,true)}</div></div><p class="pl-hint">Click the screen to follow links. Esc closes, ← goes back.</p>`}
+ <div class="pl-stage"><div class="pl-dev${PL.hot?' hot':''}" id="pl-dev" role="region" tabindex="-1" aria-label="Screen: ${esc(f.name)}" style="width:${f.w*s}px;height:${f.h*s}px;overflow:hidden"><div aria-hidden="true">${frameStatic(f,s)}</div>${inner}</div></div><p class="pl-hint">${inner.includes('data-go=')?'Click the screen, or press Tab then Enter, to follow links.':'This screen has no links.'} Esc closes, ← goes back.</p>`}
 $('#player').addEventListener('click',e=>{const t=e.target.closest('[data-pl]');
- if(t){const k=t.dataset.pl;if(k==='close')closePlayer();else if(k==='back'){PL.at=PL.hist.pop()||PL.at;renderPlayer()}else{PL.hist=[];PL.at=D().start||PL.at;renderPlayer()}return}
- const dv=e.target.closest('#pl-dev');if(!dv)return;const r=dv.getBoundingClientRect(),s=+dv.dataset.s,x=(e.clientX-r.left)/s,y=(e.clientY-r.top)/s,f=F(PL.at);
- const hit=f.layers.slice().reverse().find(l=>l.link&&F(l.link)&&x>=l.x&&x<=l.x+l.w&&y>=l.y&&y<=l.y+l.h);
- if(hit){PL.hist.push(PL.at);PL.at=hit.link;renderPlayer()}else{dv.classList.remove('flash');void dv.offsetWidth;dv.classList.add('flash')}});
-$('#player').addEventListener('change',e=>{if(e.target.id==='pl-hot'){PL.hot=e.target.checked;renderPlayer()}});
+ if(t){const k=t.dataset.pl;if(k==='close')closePlayer();else if(k==='back')plBack();else{PL.hist=[];goScreen(D().start&&F(D().start)?D().start:PL.at)}return}
+ const g=e.target.closest('[data-go]');if(g){PL.hist.push(PL.at);goScreen(g.dataset.go);return}
+ const dv=e.target.closest('#pl-dev');if(dv){dv.classList.remove('flash');void dv.offsetWidth;dv.classList.add('flash')}});
+$('#player').addEventListener('change',e=>{if(e.target.id==='pl-hot'){PL.hot=e.target.checked;$('#pl-dev').classList.toggle('hot',PL.hot)}});
 
 const ordered=()=>{const d=D();return d.frames.slice().sort((a,b)=>(b.id===d.start)-(a.id===d.start)||a.y-b.y||a.x-b.x)};
 const specGap=f=>!f.spec||!f.spec.purpose||!(f.spec.ac||[]).length;
@@ -1746,7 +1803,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&S.sheet&&!S.pinFor&&!S.openC&&S.tool==='move'&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))&&$('#player').hidden){const k=S.sheet;openSheet(null);const b=$(`[data-sheet=${k}]`);if(b)b.focus();return}
  if(e.target.matches('[data-reply] textarea')){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const host=e.target.closest('[data-c]'),cs=host&&host.querySelector('select[data-ccat]');addReply(e.target.closest('[data-reply]').dataset.reply,e.target.value,cs&&cs.value)}else if(e.key==='Escape'){S.openC=null;dropDrafts();renderOverlay()}return}
  if(e.target.id==='ci'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#cf').requestSubmit();return}
- if(!$('#player').hidden){if(e.key==='Escape')closePlayer();else if(e.key==='ArrowLeft'&&PL.hist.length){PL.at=PL.hist.pop();renderPlayer()}return}
+ if(!$('#player').hidden){if(e.key==='Escape')closePlayer();else if(e.key==='ArrowLeft'&&PL.hist.length){e.preventDefault();plBack()}return}
  if(S.editing){if(e.key==='Escape')document.activeElement.blur();return}
  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable||S.view!=='design'||$('#dlg').open)return;
  const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
